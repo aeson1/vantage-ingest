@@ -1,0 +1,25 @@
+{
+  "force_id": "ai-driven-enterprise-software-credit-deterioration-as-concentrated-risk-in-priva",
+  "force_name": "AI-driven enterprise software credit deterioration as concentrated risk in private equity and private credit portfolios",
+  "anchoring_statistic": "Apollo CEO Marc Rowan stated that 30% of PE activity over the past decade was concentrated in enterprise software, which now faces 60-70% equity valuation declines and potential default risk from AI disruption; Apollo originated $310B in new investments in 2025, 80% investment-grade",
+  "why_now": "AI coding tools are now capable enough to directly threaten enterprise software revenue models; this is becoming visible in spread widening (software-only, not broad) and represents the concentrated stress point for a decade of private equity deal-making \u2014 'it was knowable 8 weeks ago that enterprise software was vulnerable to AI'",
+  "mechanisms": [
+    "AI-generated code reducing enterprise software pricing power and switching costs as customers rebuild functionality internally",
+    "Enterprise software valuation compression flowing through to private credit collateral values and loan-to-value ratios",
+    "Private equity portfolios concentrated in enterprise software facing simultaneous revenue, margin, and exit multiple pressure"
+  ],
+  "visible_actors": [
+    "Apollo Global Management",
+    "Marc Rowan"
+  ],
+  "value_chain_impact": "Private credit spreads widen selectively in enterprise software exposure; PE firms with concentrated software portfolios face vintage deterioration and impairments; secondary market in private credit software assets creates distressed opportunity; enterprise software companies face dual pressure of AI competition and rising financing costs",
+  "source_references": [
+    {
+      "transcript_id": "apollo-global-interviews-2026-04-15",
+      "speaker": "Marc Rowan",
+      "claim": "Enterprise software is at risk of technological change, valuation change, and default risk as a result of AI; PE spent 30% of activity over a decade in enterprise software, now facing 60-70% equity declines."
+    }
+  ],
+  "last_updated": "2026-05-17",
+  "confidence": "high"
+}

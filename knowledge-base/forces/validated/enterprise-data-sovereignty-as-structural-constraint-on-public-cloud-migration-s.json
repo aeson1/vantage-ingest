@@ -1,0 +1,30 @@
+{
+  "force_id": "enterprise-data-sovereignty-as-structural-constraint-on-public-cloud-migration-s",
+  "force_name": "Enterprise data sovereignty as structural constraint on full public-cloud migration sustaining hybrid infrastructure demand",
+  "anchoring_statistic": "IBM rebuilt ~50% of revenue in hybrid cloud and AI software from 2019-2026 based on the conviction that enterprises will not trust a single public cloud provider with all their data; Arvind Krishna confirmed in May 2026 that this sovereignty thesis has proved correct across financial, healthcare, and government enterprise verticals",
+  "why_now": "AI proliferation is intensifying data sovereignty concerns rather than resolving them: AI training data, inference output, and model weights all create new jurisdiction-specific control requirements; geopolitical fragmentation post-2022 is increasing enterprise risk aversion about hyperscaler dependency, particularly in Europe and regulated industries",
+  "mechanisms": [
+    "National regulatory frameworks (GDPR, financial regulation, healthcare) create structural demand for on-premise and private cloud",
+    "AI workloads create new data sovereignty surface \u2014 training data, model weights, inference output all require jurisdiction control",
+    "Post-2022 geopolitical fragmentation increasing enterprise risk aversion about single-provider dependency",
+    "IBM's consulting layer converting sovereignty anxiety into hybrid cloud deployment contracts"
+  ],
+  "visible_actors": [
+    "IBM",
+    "AWS",
+    "Microsoft Azure",
+    "Google Cloud",
+    "European regulators",
+    "Enterprise CIOs in financial services and healthcare"
+  ],
+  "value_chain_impact": "Hyperscaler pure-public-cloud growth faces structural ceiling in enterprise B2B; sustained demand for hybrid cloud infrastructure, managed services, and consulting in regulated industries; IBM, HPE, and private cloud providers gain durable pricing power vs hyperscalers in compliance-intensive verticals",
+  "source_references": [
+    {
+      "transcript_id": "in-good-company-nbim-2026-05-08",
+      "speaker": "Arvind Krishna",
+      "claim": "Data sovereignty \u2014 the belief that enterprises and nations will not trust a single public cloud provider with all their data \u2014 was IBM's core strategic conviction in 2019 and has proved correct"
+    }
+  ],
+  "last_updated": "2026-05-18",
+  "confidence": "high"
+}

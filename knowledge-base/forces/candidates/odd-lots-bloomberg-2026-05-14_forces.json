@@ -1,0 +1,28 @@
+{
+  "source_transcript_id": "odd-lots-bloomberg-2026-05-14",
+  "extracted_at": "2026-05-17T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "US dollar financial exclusion capability as weaponised geopolitical infrastructure reshaping global capital flows",
+      "anchoring_statistic": "Martin Wolf, FT chief economics commentator, characterised the US ability to exclude actors from dollar clearing and global financial networks as a 'terrifying superpower' with no historical parallel, activated against Iran and Russia in 2025-2026 and functioning as the primary lever of US coercive geopolitical power",
+      "why_now": "The US-Israel-Iran war and Russia-Ukraine conflict have forced explicit activation of the dollar exclusion mechanism at scale, making the weaponisation of financial infrastructure a visible and tested reality rather than a theoretical risk; non-Western powers are now accelerating de-dollarisation in direct response",
+      "mechanisms": [
+        "SWIFT exclusion and correspondent banking denial cutting off targeted states from global trade finance",
+        "Dollar clearing monopoly creating existential leverage over any economy with significant dollar-denominated trade or debt",
+        "Visible weaponisation accelerating BRICS+ de-dollarisation efforts and bilateral settlement agreements outside US financial infrastructure"
+      ],
+      "visible_actors": [
+        "United States",
+        "Federal Reserve",
+        "SWIFT",
+        "Martin Wolf",
+        "Financial Times"
+      ],
+      "value_chain_impact": "Dollar-denominated assets face long-duration demand uncertainty as reserve diversification accelerates; non-dollar payment infrastructure (mBridge, CIPS, bilateral settlement) gains strategic investment rationale; emerging market financial institutions face structural bifurcation between dollar-aligned and non-dollar-aligned networks",
+      "source_speaker": "Martin Wolf",
+      "source_claim": "The US wields a terrifying financial superpower through the dollar and its control of global financial clearing infrastructure \u2014 the ability to exclude any actor from the global financial system is unprecedented as a geopolitical weapon.",
+      "confidence": "high",
+      "force_slug": "us-dollar-financial-exclusion-capability-as-weaponised-geopolitical-infrastructu"
+    }
+  ]
+}

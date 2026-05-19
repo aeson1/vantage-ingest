@@ -1,0 +1,28 @@
+{
+  "source_transcript_id": "invest-like-the-best-2026-05-13",
+  "extracted_at": "2026-05-17T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "AI compute infrastructure as sovereign-scale capital allocation asset class replacing traditional fixed income",
+      "anchoring_statistic": "Anthropic CFO Krishna Rao disclosed $100B+ in committed AI compute infrastructure, including TPU deals with Google/Broadcom beginning 2027 and Trainium deal with Amazon; compute described as 'the canvas on which everything gets built' \u2014 the primary capital allocation decision for frontier AI firms",
+      "why_now": "Frontier AI model development now requires multi-year, multi-hundred-billion-dollar infrastructure commitments that exceed the capex cycles of most industrial sectors; this is concentrating capital flows into a new infrastructure asset class that did not exist 5 years ago",
+      "mechanisms": [
+        "Compute commitments locking in multi-year hyperscaler relationships, creating a new 'infrastructure as asset class' dynamic",
+        "Dynamic allocation of compute across model training, internal use, and customer-facing API demand creating new financial management disciplines",
+        "90%+ of frontier AI firm's own code written by AI \u2014 validating the productivity claim and bootstrapping further compute demand"
+      ],
+      "visible_actors": [
+        "Anthropic",
+        "Krishna Rao",
+        "Google",
+        "Broadcom",
+        "Amazon"
+      ],
+      "value_chain_impact": "Traditional data centre REITs and fixed income infrastructure investors face competition from AI compute as an alternative capital deployment vehicle; energy infrastructure demand accelerates as compute density grows; financial services firms gain a new asset class to underwrite and structure",
+      "source_speaker": "Krishna Rao",
+      "source_claim": "Anthropic has committed over $100 billion in AI infrastructure, including large-scale TPU deals with Google and Broadcom beginning in 2027 and a Trainium agreement with Amazon, with compute described as the canvas on which everything gets built.",
+      "confidence": "high",
+      "force_slug": "ai-compute-infrastructure-as-sovereign-scale-capital-allocation-asset-class-repl"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "source_transcript_id": "in-good-company-nbim-2026-03-24",
+  "extracted_at": "2026-04-30T18:24:26Z",
+  "candidates": [
+    {
+      "force_name": "Coordinated erosion of central bank independence across OECD jurisdictions",
+      "anchoring_statistic": "ECB brought eurozone CPI from >10% to ~2% target via fastest rate-hiking cycle in ECB history \u2014 Lagarde frames this credibility as contingent on independence now under simultaneous political pressure in multiple jurisdictions",
+      "why_now": "Post-pandemic fiscal expansion has left governments with incentives to pressure central banks for accommodative policy; the 2022\u20132024 inflation cycle demonstrated independence works, but the same political dynamics that drove fiscal excess now threaten the institutional guardrails",
+      "mechanisms": [
+        "Executive pressure on central bank mandates and governor appointments",
+        "Legislative threats to narrow or redirect mandates toward growth/employment objectives",
+        "Erosion of public trust in technocratic institutions reducing political cost of interference"
+      ],
+      "visible_actors": [
+        "ECB",
+        "Federal Reserve",
+        "Christine Lagarde",
+        "multiple European finance ministries"
+      ],
+      "value_chain_impact": "Long-duration sovereign and corporate bond markets; any loss of CB credibility reprices the inflation risk premium embedded in every fixed income instrument in the eurozone and potentially globally",
+      "source_speaker": "Christine Lagarde",
+      "source_claim": "Central bank independence is under political pressure across multiple jurisdictions simultaneously \u2014 framed as among the most serious structural risks to monetary policy effectiveness in the current cycle",
+      "confidence": "high"
+    },
+    {
+      "force_name": "European capital markets fragmentation as structural AI-era competitiveness drag",
+      "anchoring_statistic": "Lagarde explicitly identifies incomplete capital markets union and banking union as the key structural bottleneck preventing European firms from scaling at AI-required speed \u2014 no single European firm has matched US hyperscaler investment pace",
+      "why_now": "AI infrastructure investment cycles require rapid, large-scale capital deployment; fragmented national capital markets force European firms to cross-border fund in US markets or accept smaller balance sheets, creating a structural funding disadvantage that compounds as AI capex requirements grow",
+      "mechanisms": [
+        "28 distinct national regulatory regimes for capital markets limiting cross-border equity flows",
+        "Absence of a unified European safe asset limits ECB's tools and sovereign spread dynamics",
+        "Banking union incompleteness prevents pan-European bank consolidation needed for large-ticket lending"
+      ],
+      "visible_actors": [
+        "ECB",
+        "European Commission",
+        "Christine Lagarde",
+        "European Parliament"
+      ],
+      "value_chain_impact": "European tech, industrial, and energy-transition sectors; firms needing >\u20ac500m equity raises face structurally higher costs and slower execution than US or Chinese peers, compounding over a 5\u201310 year AI investment cycle",
+      "source_speaker": "Christine Lagarde",
+      "source_claim": "Europe's next competitive leap requires completing the capital markets union and the banking union \u2014 fragmented national capital markets remain a structural drag on European firms' ability to scale and invest at the pace AI requires",
+      "confidence": "high"
+    },
+    {
+      "force_name": "European fossil energy import dependency as geopolitical leverage vector",
+      "anchoring_statistic": "Lagarde characterises Europe as the most open advanced economy with near-zero domestic fossil energy production outside renewables \u2014 making every trade or sanctions shock a dual energy-plus-trade hit unavailable to more self-sufficient economies",
+      "why_now": "US tariff regime and Russia energy shock have simultaneously stress-tested both vulnerabilities; the green transition is the structural fix but operates on a 10\u201320 year horizon, leaving a multi-year window of acute exposure",
+      "mechanisms": [
+        "LNG import dependence creates spot price exposure and geopolitical leverage for supplier nations",
+        "Energy costs flow directly into industrial input costs, compressing European manufacturing competitiveness",
+        "Renewable buildout requires imported critical minerals \u2014 substituting one dependency for another in the near term"
+      ],
+      "visible_actors": [
+        "European Commission",
+        "ECB",
+        "Christine Lagarde",
+        "Norway (NBIM)",
+        "US",
+        "Gulf LNG exporters"
+      ],
+      "value_chain_impact": "European heavy industry, chemicals, steel; energy-intensive manufacturing faces structural cost disadvantage vs US (cheap shale) and China (subsidised domestic energy) until renewable transition reaches scale",
+      "source_speaker": "Christine Lagarde",
+      "source_claim": "Europe is the most open of all advanced economies making it disproportionately exposed to trade shocks, compounded by near-total reliance on imported fossil energy outside of renewables",
+      "confidence": "medium"
+    }
+  ]
+}

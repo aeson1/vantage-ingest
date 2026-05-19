@@ -1,0 +1,29 @@
+{
+  "force_id": "sovereign-retirement-system-privatisation-as-global-capital-market-development-m",
+  "force_name": "Sovereign retirement system privatisation as global capital market development mechanism",
+  "anchoring_statistic": "Saudi Arabia has hired BlackRock to help transition from a government-sponsored retirement system to a personal defined contribution model; Japan's Nissa account doubling drove a 2x re-rating of the Japanese stock market from October 2023 \u2014 providing a replicable proof point for the mechanism",
+  "why_now": "Sovereign debt constraints are limiting governments' ability to fund pay-as-you-go pension obligations; simultaneously, Japan's Nissa success and India's capital market growth have created a political economy argument for privatisation that is resonating in GCC, South Asia, and Southeast Asia",
+  "mechanisms": [
+    "Government pension assets converted to self-directed retail accounts, channelling new flows into domestic equities and alternatives",
+    "Domestic capital market depth increases, reducing sovereign reliance on foreign capital and improving local equity valuations",
+    "Global asset managers win sovereign-scale mandates to design and administer national retirement infrastructure"
+  ],
+  "visible_actors": [
+    "BlackRock",
+    "Larry Fink",
+    "Kingdom of Saudi Arabia",
+    "Reliance Industries",
+    "India",
+    "Japan"
+  ],
+  "value_chain_impact": "BlackRock and Brookfield gain access to previously inaccessible sovereign-scale retail capital pools; domestic stock markets in GCC, India, and emerging Asia re-rate as retail flows institutionalise; international banks lose deposit float as retail capital redirects into managed accounts; asset management industry AUM expands structurally",
+  "source_references": [
+    {
+      "transcript_id": "milken-institute-conference-2026-05-05",
+      "speaker": "Larry Fink",
+      "claim": "Saudi Arabia has hired BlackRock to help navigate the transition from a government-sponsored retirement system to a direct personal defined contribution plan; Japan's Nissa doubling drove a 2x stock market re-rating from October 2023."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

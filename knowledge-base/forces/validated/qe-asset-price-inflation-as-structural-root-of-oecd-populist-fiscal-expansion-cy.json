@@ -1,0 +1,29 @@
+{
+  "force_id": "qe-asset-price-inflation-as-structural-root-of-oecd-populist-fiscal-expansion-cy",
+  "force_name": "QE asset price inflation as structural root of OECD populist fiscal expansion cycle",
+  "anchoring_statistic": "QE 2010-2020 created large-scale inflation in housing and equities while consumer prices stayed subdued; inter-generational wealth divergence widened across US and Europe; the political backlash from asset-locked younger generations is now the primary driver of the MMT-adjacent fiscal expansion that is re-creating consumer price inflation, per Albert Edwards (SocGen)",
+  "why_now": "The full political cycle has completed: QE \u2192 asset price inflation \u2192 inter-generational inequality \u2192 populist electoral mandate \u2192 fiscal expansion \u2192 consumer price inflation. The current inflationary episode cannot be resolved without addressing the asset price inequality that created the political conditions for it, making traditional CB inflation-fighting tools insufficient on their own",
+  "mechanisms": [
+    "Asset owners benefited disproportionately from QE 2010-2020; non-asset younger cohorts organised politically",
+    "Populist governments responded with fiscal expansion (helicopter money, tax cuts) \u2014 validating the inflation they promised to fight",
+    "Electoral cycle prevents fiscal contraction: governments cannot unwind once capacity constraints hit",
+    "Ice Age secular stagnation thesis inverted \u2014 bond yields structurally higher as fiscal dominance premium prices in"
+  ],
+  "visible_actors": [
+    "Federal Reserve",
+    "ECB",
+    "Bank of England",
+    "SocGen (Albert Edwards)",
+    "Younger voter cohorts across OECD"
+  ],
+  "value_chain_impact": "Long-duration sovereign bond holders face structural repricing; real estate and equity valuations lose policy support that created them; financial institutions exposed to repricing of long-duration assets as CB credibility weakens",
+  "source_references": [
+    {
+      "transcript_id": "odd-lots-bloomberg-2026-05-15",
+      "speaker": "Albert Edwards",
+      "claim": "QE created enormous inflation but in asset prices (housing, equities), not consumer prices \u2014 driving inter-generational inequality and the populism now reshaping fiscal policy globally"
+    }
+  ],
+  "last_updated": "2026-05-18",
+  "confidence": "medium"
+}

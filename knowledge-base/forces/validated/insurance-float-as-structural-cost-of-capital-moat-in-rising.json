@@ -1,0 +1,28 @@
+{
+  "force_id": "insurance-float-as-structural-cost-of-capital-moat-in-rising",
+  "force_name": "Insurance float as structural cost-of-capital moat in rising-risk environment",
+  "anchoring_statistic": "Greg Abel explicitly identifies Berkshire's insurance float as the primary structural engine of long-term value creation \u2014 float provides near-zero-cost leverage unavailable to most capital allocators, compounding advantage as interest rates remain elevated",
+  "why_now": "Rising geopolitical risk (Middle East conflict) is increasing insurance premiums globally, expanding the float opportunity for disciplined underwriters like Berkshire while pricing out weaker competitors; simultaneously, elevated rates make float returns structurally more valuable than in the 2010s zero-rate era",
+  "mechanisms": [
+    "Premium hardening in commercial P&C lines increases float inflow",
+    "Higher investment yields on float assets improve return without additional underwriting risk",
+    "Weaker reinsurers exiting markets expand Berkshire's share of high-quality risk"
+  ],
+  "visible_actors": [
+    "Greg Abel",
+    "Berkshire Hathaway",
+    "Ajit Jain",
+    "Lloyd's of London",
+    "Swiss Re"
+  ],
+  "value_chain_impact": "Insurance and reinsurance industry structure; capital allocation benchmarks for conglomerates; value of scale and balance sheet strength in underwriting vs technology-driven insurtech competitors",
+  "source_references": [
+    {
+      "transcript_id": "berkshire-annual-meeting-2026-05-02",
+      "speaker": "Greg Abel",
+      "claim": "Berkshire's insurance float gives it a structural cost-of-capital advantage over almost every competitor \u2014 Abel intends to protect and grow this float as the primary engine of long-term value creation"
+    }
+  ],
+  "last_updated": "2026-05-02",
+  "confidence": "high"
+}

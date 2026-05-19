@@ -1,0 +1,28 @@
+{
+  "force_id": "bitcoin-institutionalisation-as-primary-inflation-hedge-disp",
+  "force_name": "Bitcoin institutionalisation as primary inflation hedge displacing gold",
+  "anchoring_statistic": "Paul Tudor Jones \u2014 a 50-year macro investor who called the 1987 crash \u2014 states Bitcoin is 'unequivocally the best inflation hedge' over gold, citing its mathematically enforced supply cap and market size now too large for state confiscation",
+  "why_now": "Bitcoin ETF approvals (2024) brought institutional-grade access; market cap now exceeds $2T making it comparable to gold; sovereign wealth funds and endowments are allocating; the instrument has survived multiple 80%+ drawdowns establishing a track record that institutional risk committees can underwrite",
+  "mechanisms": [
+    "Institutional allocation flow from gold ETFs and commodity mandates",
+    "Inflation expectation repricing as fiat money supply expands globally",
+    "El Salvador / emerging market sovereign adoption creating new demand base"
+  ],
+  "visible_actors": [
+    "Paul Tudor Jones",
+    "Tudor Investment Corporation",
+    "BlackRock (Bitcoin ETF)",
+    "Sovereign wealth funds",
+    "US corporate treasury allocators"
+  ],
+  "value_chain_impact": "Gold market (substitution at the margin from institutional inflation-hedge allocations); long-duration bond market (both are inflation proxies competing for the same risk budget); digital asset infrastructure (custody, trading, clearing)",
+  "source_references": [
+    {
+      "transcript_id": "invest-like-the-best-2026-04-28",
+      "speaker": "Paul Tudor Jones",
+      "claim": "Bitcoin is unequivocally the best inflation hedge available \u2014 superior to gold because supply cap is mathematically enforced and market is too large and liquid to be confiscated or regulated away"
+    }
+  ],
+  "last_updated": "2026-04-30",
+  "confidence": "medium"
+}

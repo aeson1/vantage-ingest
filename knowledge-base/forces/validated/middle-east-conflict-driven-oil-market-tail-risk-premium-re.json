@@ -1,0 +1,33 @@
+{
+  "force_id": "middle-east-conflict-driven-oil-market-tail-risk-premium-re",
+  "force_name": "Middle East conflict-driven oil market tail risk premium re-emergence",
+  "anchoring_statistic": "Birol flags potential Strait of Hormuz disruption as most acute near-term energy security risk globally; disruption would push oil prices to 2008-level highs \u2014 ~$140+/bbl \u2014 with asymmetric impact on energy-import dependent economies | ECB's April 30 Governing Council explicitly cited Strait of Hormuz commodity flows as primary upside inflation risk, elevating a rate hike to the agenda for the first time in this cycle.",
+  "why_now": "US-Iran conflict and Gulf regional instability has reached a threshold not seen since the early 2000s; the Strait of Hormuz carries ~20% of global oil supply and has no viable alternative routing at scale",
+  "mechanisms": [
+    "Shipping insurance costs spike on disruption risk, choking physical oil flow before a strike occurs",
+    "Strategic petroleum reserve releases from IEA members provide only 2-3 months of coverage",
+    "European and Asian refiners with no domestic alternatives face acute spot market competition"
+  ],
+  "visible_actors": [
+    "IEA",
+    "Fatih Birol",
+    "US military",
+    "Gulf oil exporters (Saudi Arabia, UAE, Iraq)",
+    "European energy importers"
+  ],
+  "value_chain_impact": "Global refining margins, petrochemicals, aviation fuel, European industrial input costs; energy-import dependent emerging markets face balance-of-payments stress",
+  "source_references": [
+    {
+      "transcript_id": "in-good-company-nbim-2026-04-01",
+      "speaker": "Fatih Birol",
+      "claim": "Middle East conflict and potential Strait of Hormuz disruption represent most acute near-term energy security risk; major disruption would push oil to levels not seen since 2008"
+    },
+    {
+      "transcript_id": "ecb-press-conferences-2026-04-30",
+      "speaker": "Christine Lagarde",
+      "claim": "Commodity price pressures are being channelled notably through the Strait of Hormuz \u2014 covering oil, gas, and all derivative flows \u2014 cited as the primary near-term upside inflation risk factor in the ECB's April 30 Governing Council assessment."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "odd-lots-bloomberg-2026-05-14",
+  "source_id": "odd-lots-bloomberg",
+  "title": "Martin Wolf on the 'Terrifying' Superpower That the US Wields | Odd Lots",
+  "url": "https://www.youtube.com/watch?v=YU-8GcToycg",
+  "published_date": "2026-05-14",
+  "speakers": [
+    "Joe Weisenthal",
+    "Tracy Alloway",
+    "Martin Wolf"
+  ],
+  "duration_minutes": 52,
+  "topics": [
+    "geopolitics",
+    "US dollar dominance",
+    "trade war",
+    "macro",
+    "Iran war",
+    "financial system"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "single_speaker",
+  "summary": "Martin Wolf, chief economics commentator for the Financial Times, described the US dollar and financial system as a 'terrifying' geopolitical weapon \u2014 its power to exclude adversaries from dollar clearing and financial networks unprecedented in history. He characterised the current global moment as one of complete ideological exhaustion and confusion, with markets bizarrely disconnected from economic reality (hitting record levels even as the US-Israel-Iran war drives oil prices higher), and argued that Trump's administration has deepened the fracture between the US and Europe while paradoxically warming toward China.",
+  "key_claims": [
+    {
+      "speaker": "Martin Wolf",
+      "claim": "The US wields a 'terrifying' financial superpower through the dollar and its control of global financial clearing infrastructure \u2014 the ability to exclude any actor from the global financial system is unprecedented as a geopolitical weapon and has no historical parallel.",
+      "timestamp_approx": "00:08:00",
+      "topic_tag": "US dollar dominance"
+    },
+    {
+      "speaker": "Martin Wolf",
+      "claim": "Markets are at record levels even as the US-Israel-Iran war drives commodity prices higher \u2014 a disconnect from economic logic that Wolf describes as 'bewildering'; the market's optimism is not grounded in any coherent macro narrative.",
+      "timestamp_approx": "00:22:00",
+      "topic_tag": "markets"
+    },
+    {
+      "speaker": "Martin Wolf",
+      "claim": "The Trump administration appears to prefer China over Europe as a geopolitical partner, fracturing the traditional Western alliance structure; Europe faces existential questions about its post-ideological project that it has not yet answered.",
+      "timestamp_approx": "00:31:00",
+      "topic_tag": "geopolitics"
+    },
+    {
+      "speaker": "Martin Wolf",
+      "claim": "The US and the world are in a state of complete intellectual and moral confusion \u2014 the old economic order has been dismantled without a replacement ideology, and no actor including the US itself has a coherent alternative framework.",
+      "timestamp_approx": "00:18:00",
+      "topic_tag": "macro"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-17T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/odd-lots-bloomberg-2026-05-14.md"
+}

@@ -1,0 +1,49 @@
+{
+  "source_transcript_id": "imf-youtube-2026-04-09",
+  "extracted_at": "2026-04-30T18:41:33Z",
+  "candidates": [
+    {
+      "force_name": "Trade fragmentation permanent GDP reduction \u2014 7% output loss in full-decoupling scenario",
+      "anchoring_statistic": "IMF models show full decoupling of world into two trading blocs permanently reduces global GDP by approximately 7%, with losses concentrated in smaller open economies; Georgieva presented this at Spring Meetings 2026",
+      "why_now": "US-China decoupling has accelerated since 2018; Trump tariff escalation in 2025-2026 has added European trade friction; the IMF is now treating fragmentation as a structural scenario rather than a tail risk",
+      "mechanisms": [
+        "Supply chain reorientation from efficiency to resilience raises input costs structurally",
+        "Technology export controls fragment R&D and IP flows reducing global innovation productivity",
+        "Capital account restrictions emerging alongside trade restrictions reduce investment efficiency"
+      ],
+      "visible_actors": [
+        "IMF",
+        "Kristalina Georgieva",
+        "US (tariff policy)",
+        "China",
+        "EU",
+        "WTO (increasingly sidelined)"
+      ],
+      "value_chain_impact": "Global manufacturing value chains (reshoring cost premium); multinational corporate margins (input cost inflation and duplicate compliance); trade finance and cross-border payments infrastructure",
+      "source_speaker": "Kristalina Georgieva",
+      "source_claim": "IMF models indicate full decoupling into two trading blocs would permanently reduce global GDP by approximately 7%, with losses concentrated in smaller open economies",
+      "confidence": "high"
+    },
+    {
+      "force_name": "Sovereign debt fiscal constraint eliminating emergency policy space",
+      "anchoring_statistic": "Georgieva at IMF Spring Meetings 2026: sovereign debt levels in both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019 \u2014 the last pre-crisis baseline",
+      "why_now": "Post-COVID fiscal expansions have not been unwound; elevated interest rates mean debt servicing costs are rising faster than primary balances; the next recessionary shock hits governments with far less room to deploy stimulus than in 2008 or 2020",
+      "mechanisms": [
+        "Higher debt servicing crowds out productive public investment",
+        "Sovereign credit rating downgrades raise borrowing costs non-linearly",
+        "Political constraints on austerity make fiscal consolidation slower than market timelines require"
+      ],
+      "visible_actors": [
+        "IMF",
+        "Kristalina Georgieva",
+        "G20 finance ministries",
+        "US Treasury",
+        "European Commission"
+      ],
+      "value_chain_impact": "Sovereign bond markets globally; fiscal multiplier effectiveness; public infrastructure and defence investment capacity; ratings agency influence on government borrowing costs",
+      "source_speaker": "Kristalina Georgieva",
+      "source_claim": "Sovereign debt levels across both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "force_id": "european-capital-markets-fragmentation-as-structural-ai-era",
+  "force_name": "European capital markets fragmentation as structural AI-era competitiveness drag",
+  "anchoring_statistic": "Lagarde explicitly identifies incomplete capital markets union and banking union as the key structural bottleneck preventing European firms from scaling at AI-required speed \u2014 no single European firm has matched US hyperscaler investment pace",
+  "why_now": "AI infrastructure investment cycles require rapid, large-scale capital deployment; fragmented national capital markets force European firms to cross-border fund in US markets or accept smaller balance sheets, creating a structural funding disadvantage that compounds as AI capex requirements grow",
+  "mechanisms": [
+    "28 distinct national regulatory regimes for capital markets limiting cross-border equity flows",
+    "Absence of a unified European safe asset limits ECB's tools and sovereign spread dynamics",
+    "Banking union incompleteness prevents pan-European bank consolidation needed for large-ticket lending"
+  ],
+  "visible_actors": [
+    "ECB",
+    "European Commission",
+    "Christine Lagarde",
+    "European Parliament"
+  ],
+  "value_chain_impact": "European tech, industrial, and energy-transition sectors; firms needing >\u20ac500m equity raises face structurally higher costs and slower execution than US or Chinese peers, compounding over a 5\u201310 year AI investment cycle",
+  "source_references": [
+    {
+      "transcript_id": "in-good-company-nbim-2026-03-24",
+      "speaker": "Christine Lagarde",
+      "claim": "Europe's next competitive leap requires completing the capital markets union and the banking union \u2014 fragmented national capital markets remain a structural drag on European firms' ability to scale and invest at the pace AI requires"
+    }
+  ],
+  "last_updated": "2026-03-24",
+  "confidence": "high"
+}

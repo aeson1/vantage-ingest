@@ -1,0 +1,28 @@
+{
+  "force_id": "ai-compute-infrastructure-as-sovereign-scale-capital-allocation-asset-class-disp",
+  "force_name": "AI compute infrastructure as sovereign-scale capital allocation asset class displacing traditional fixed income",
+  "anchoring_statistic": "Anthropic CFO Krishna Rao disclosed $100B+ in committed AI compute infrastructure (Google/Broadcom TPU deals from 2027, Amazon Trainium); 90%+ of Anthropic's own code written by Claude Code; compute described as 'the canvas on which everything gets built'",
+  "why_now": "Frontier AI model development now requires multi-year, multi-hundred-billion-dollar infrastructure commitments that exceed the capex cycles of most industrial sectors; compute lock-in deals are creating a new infrastructure asset class with sovereign-scale capital requirements",
+  "mechanisms": [
+    "Multi-year compute commitments locking in hyperscaler relationships and creating a new infrastructure-as-asset-class dynamic",
+    "Dynamic allocation of compute across model training, internal use, and customer API demand creating financial management disciplines not yet fully understood by markets",
+    "AI firms self-bootstrapping compute demand: 90%+ of their own code written by AI validates the productivity claim and compounds further compute requirements"
+  ],
+  "visible_actors": [
+    "Anthropic",
+    "Krishna Rao",
+    "Google",
+    "Broadcom",
+    "Amazon"
+  ],
+  "value_chain_impact": "Traditional data centre REITs and fixed income infrastructure face competition for capital from AI compute as an alternative deployment vehicle; energy infrastructure demand accelerates as compute density grows; financial services firms gain a new asset class to underwrite and structure; sovereign wealth funds and pension allocators face a new infrastructure sub-category requiring specialised valuation frameworks",
+  "source_references": [
+    {
+      "transcript_id": "invest-like-the-best-2026-05-13",
+      "speaker": "Krishna Rao",
+      "claim": "Anthropic has committed over $100B in AI infrastructure including large-scale TPU deals with Google/Broadcom from 2027 and Trainium with Amazon; 90%+ of Anthropic's code now written by Claude Code."
+    }
+  ],
+  "last_updated": "2026-05-17",
+  "confidence": "high"
+}

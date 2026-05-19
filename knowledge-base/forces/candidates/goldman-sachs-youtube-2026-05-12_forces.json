@@ -1,0 +1,25 @@
+{
+  "source_transcript_id": "goldman-sachs-youtube-2026-05-12",
+  "extracted_at": "2026-05-14T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "Goldman Sachs 3.0 AI process automation reinvestment cycle as bellwether for financial services productivity repricing",
+      "anchoring_statistic": "Goldman Sachs issued a firm-wide 'Goldman Sachs 3.0' memo identifying six core processes to be reimagined with AI automation, with Solomon stating productivity per person is expected to be materially higher in 25 years than today \u2014 continuing a 40-year technology-driven productivity escalation",
+      "why_now": "After 2+ years of AI tooling experimentation, Goldman is now moving from pilot to process-level transformation; the issuance of a named memo with six identified processes signals the shift from exploratory to structural integration across the firm's core businesses",
+      "mechanisms": [
+        "Process-level AI automation reducing headcount-intensity of research, compliance, documentation, and client reporting",
+        "Operating efficiency gains reinvested into growth businesses (advisory, asset management) rather than returned as margin",
+        "Productivity-per-person escalation enabling revenue growth with flat or declining operational headcount"
+      ],
+      "visible_actors": [
+        "Goldman Sachs",
+        "David Solomon"
+      ],
+      "value_chain_impact": "Financial services firms that cannot match Goldman's pace of AI process integration face relative productivity disadvantage; technology vendors serving financial services (workflow AI, document automation) gain; employment in mid-level financial services roles (research associates, junior analysts, compliance staff) faces structural pressure",
+      "source_speaker": "David Solomon",
+      "source_claim": "Goldman Sachs issued a 'Goldman Sachs 3.0' memo identifying six core business processes to be reimagined with AI, targeting automation-driven operating efficiency that will be reinvested in growth.",
+      "confidence": "high",
+      "force_slug": "goldman-sachs-30-ai-process-automation-reinvestment-cycle-as-bellwether-for-fina"
+    }
+  ]
+}

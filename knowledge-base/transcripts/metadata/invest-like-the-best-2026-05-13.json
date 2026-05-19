@@ -1,0 +1,51 @@
+{
+  "id": "invest-like-the-best-2026-05-13",
+  "source_id": "invest-like-the-best",
+  "title": "Krishna Rao \u2013 Anthropic's CFO on Compute, Scaling to $30B, and Claude Writing 90%+ of Code [ILTB EP.471]",
+  "url": "https://www.youtube.com/watch?v=wEEZPpx8qow",
+  "published_date": "2026-05-13",
+  "speakers": [
+    "Patrick O'Shaughnessy",
+    "Krishna Rao"
+  ],
+  "duration_minutes": 76,
+  "topics": [
+    "AI infrastructure",
+    "compute",
+    "capital allocation",
+    "frontier models",
+    "AI scaling"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Krishna Rao, CFO of Anthropic, described the firm's approach to compute procurement and allocation across three chip platforms (Trainium, TPUs, and GPUs), with $100B+ in committed infrastructure deals including agreements with Google/Broadcom for TPU deployments from 2027 and Amazon for Trainium. Rao disclosed that over 90% of Anthropic's code is now written using Claude Code, and described a dynamic allocation mechanism splitting compute across model development, internal use, and external customer demand. He also discussed the platform versus application layer strategic tension \u2014 whether Anthropic should remain a pure API/model provider or extend into applications.",
+  "key_claims": [
+    {
+      "speaker": "Krishna Rao",
+      "claim": "More than 90% of Anthropic's code is now written using Claude Code \u2014 its own AI coding product \u2014 marking a structural shift in how the company itself operates and validating the product's capability at the frontier.",
+      "timestamp_approx": "00:12:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "Krishna Rao",
+      "claim": "Anthropic has committed over $100 billion in AI infrastructure, including large-scale TPU deals with Google and Broadcom beginning in 2027 and a Trainium agreement with Amazon, with compute described as 'the canvas on which everything else gets built'.",
+      "timestamp_approx": "00:28:00",
+      "topic_tag": "AI infrastructure"
+    },
+    {
+      "speaker": "Krishna Rao",
+      "claim": "The three chip platforms Anthropic uses (Trainium, TPUs, GPUs) each have different operational characteristics and idiosyncrasies; compute can now be spun up and deployed across use cases much more rapidly than earlier, which Rao identifies as a competitive advantage.",
+      "timestamp_approx": "00:35:00",
+      "topic_tag": "compute"
+    },
+    {
+      "speaker": "Krishna Rao",
+      "claim": "Anthropic faces a fundamental platform vs. application layer strategic tension: whether to remain a pure intelligence and API provider or extend into the application layer \u2014 the same tension that has defined every major platform business at scale.",
+      "timestamp_approx": "00:44:00",
+      "topic_tag": "corporate strategy"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-17T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/invest-like-the-best-2026-05-13.md"
+}

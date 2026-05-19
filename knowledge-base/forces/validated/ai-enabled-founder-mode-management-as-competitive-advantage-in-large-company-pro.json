@@ -1,0 +1,25 @@
+{
+  "force_id": "ai-enabled-founder-mode-management-as-competitive-advantage-in-large-company-pro",
+  "force_name": "AI-enabled founder-mode management as competitive advantage in large-company product strategy",
+  "anchoring_statistic": "Brian Chesky states at Invest Like the Best (May 2026) that AI now enables a CEO to maintain granular, founder-mode attention across the full organisation at a scale previously impossible \u2014 Airbnb at $80B+ market cap handling $1 of every $1,000 spent globally as the live proof point",
+  "why_now": "AI tools (code generation, synthesis, workflow automation) are collapsing the information asymmetry that forced CEOs to delegate and lose product granularity as companies scaled; this is a 2025-2026 inflection as AI tooling matures from experimental to operational at the executive level",
+  "mechanisms": [
+    "AI-assisted synthesis of customer feedback, product telemetry, and operational data enabling CEO-level pattern recognition at scale",
+    "Reduction in management layers as AI handles coordination and reporting, shortening the signal path from front-line to CEO",
+    "Founder-mode product attention creating compounding quality differentiation over competitors managed by professionalised delegating CEOs"
+  ],
+  "visible_actors": [
+    "Airbnb",
+    "Brian Chesky"
+  ],
+  "value_chain_impact": "Founder-led technology companies with strong AI tooling gain structural product quality advantage over incumbent peers; management consulting demand for multi-year transformation programmes declines; talent market rewards AI-augmented individual contributors over middle management; executive coaching and leadership development industries reorient around AI-augmented operating models",
+  "source_references": [
+    {
+      "transcript_id": "invest-like-the-best-2026-05-05",
+      "speaker": "Brian Chesky",
+      "claim": "AI now enables a CEO to operate in founder mode \u2014 granular, detail-oriented attention across every part of the product and organisation \u2014 at a scale that was previously impossible, fundamentally changing what good CEO behaviour looks like in the AI era."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "odd-lots-bloomberg-2026-05-15",
+  "source_id": "odd-lots-bloomberg",
+  "title": "Why SocGen's Albert Edwards Sees Double-Digit Inflation Coming Back",
+  "url": "https://www.youtube.com/watch?v=u02gFmboIsg",
+  "published_date": "2026-05-15",
+  "speakers": [
+    "Joe Weisenthal",
+    "Tracy Alloway",
+    "Albert Edwards"
+  ],
+  "duration_minutes": 65,
+  "topics": [
+    "inflation",
+    "fiscal dominance",
+    "monetary policy",
+    "populism",
+    "sovereign debt",
+    "central bank independence"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Albert Edwards of SocGen argues his long-running 'Ice Age' thesis \u2014 secular stagnation and falling bond yields \u2014 has structurally inverted into a fiscal dominance regime. He contends that democratically elected governments are constitutionally incapable of unwinding fiscal expansion once capacity constraints are hit, making double-digit consumer price inflation not a tail risk but a base case over the next cycle. He also notes QE created massive asset price inflation \u2014 in housing and financial assets \u2014 which generated the inter-generational inequality fuelling populism.",
+  "key_claims": [
+    {
+      "speaker": "Albert Edwards",
+      "claim": "Democratically elected governments are congenitally incapable of unwinding fiscal expansion once they hit capacity constraints \u2014 this is the structural flaw that makes double-digit inflation the base case for the next cycle, not a tail risk",
+      "timestamp_approx": "00:32:00",
+      "topic_tag": "fiscal dominance"
+    },
+    {
+      "speaker": "Albert Edwards",
+      "claim": "The US budget deficit detached itself from economic reality before Covid hit, in Trump's first term, already heading towards 6% of GDP \u2014 the inflationary foundation was laid pre-pandemic, the pandemic simply accelerated it",
+      "timestamp_approx": "00:35:00",
+      "topic_tag": "US fiscal deficit"
+    },
+    {
+      "speaker": "Albert Edwards",
+      "claim": "QE did create enormous inflation \u2014 but in asset prices (housing, equities) not consumer prices \u2014 which drove inter-generational wealth inequality and is the structural root cause of the populism now reshaping fiscal policy globally",
+      "timestamp_approx": "00:28:00",
+      "topic_tag": "QE asset inflation inequality"
+    },
+    {
+      "speaker": "Albert Edwards",
+      "claim": "Europe clearly fell into the Japan-ification trap during the 2010s with negative bond yields; his 'Ice Age' thesis predicted this but he did not foresee the MMT-adjacent fiscal response to Covid that inverted the regime",
+      "timestamp_approx": "00:25:00",
+      "topic_tag": "Ice Age thesis inversion"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-18T18:40:31Z",
+  "transcript_file": "knowledge-base/transcripts/raw/odd-lots-bloomberg-2026-05-15.md"
+}

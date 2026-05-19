@@ -1,0 +1,45 @@
+{
+  "source_transcript_id": "ecb-press-conferences-2026-04-30",
+  "extracted_at": "2026-05-14T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "ECB rate-hike option re-activation as energy shock tests 2% deposit rate floor",
+      "anchoring_statistic": "ECB deposit rate held at 2% with a rate hike explicitly tabled and debated at the April 30 Governing Council meeting \u2014 the first time a hike has been formally discussed since the tightening cycle ended",
+      "why_now": "Middle East conflict driving oil and gas price rises through the Strait of Hormuz creates an energy-led inflation resurgence; ECB's lower-bound deposit rate leaves less room to ease, forcing the Governing Council to consider the opposite direction",
+      "mechanisms": [
+        "Energy price pass-through to headline CPI via Strait of Hormuz commodity flows",
+        "Governing Council shift from easing bias to symmetric assessment of next move",
+        "Second-round effect monitoring (wages, selling prices) as the trigger threshold for a hike"
+      ],
+      "visible_actors": [
+        "European Central Bank",
+        "Christine Lagarde",
+        "Luis de Guindos"
+      ],
+      "value_chain_impact": "European bank funding costs and fixed income markets repriced if hike probability rises; sovereign bond spreads in peripheral eurozone widen as rate uncertainty increases; mortgage and SME lending rates re-anchor higher",
+      "source_speaker": "Christine Lagarde",
+      "source_claim": "The Governing Council discussed a rate hike as one of the options at this meeting, but held steady given that current inflation is energy-driven and second-round effects have not yet materialised.",
+      "confidence": "high",
+      "force_slug": "ecb-rate-hike-option-re-activation-as-energy-shock-tests-2-deposit-rate-floor"
+    },
+    {
+      "force_name": "Strait of Hormuz conflict-driven European energy cost re-escalation",
+      "anchoring_statistic": "Lagarde explicitly cited commodity price pressures channelled through the Strait of Hormuz \u2014 covering oil, gas, and all derivative flows \u2014 as the primary near-term upside risk factor in the ECB's inflation assessment at April 30",
+      "why_now": "Middle East military escalation (Iran conflict referenced in contemporaneous coverage) is creating a renewed supply-side energy shock to Europe, which imports a disproportionate share of its gas and oil through Gulf shipping routes",
+      "mechanisms": [
+        "Physical supply restriction through Strait of Hormuz constraining LNG and crude tanker flows to Europe",
+        "Energy futures repricing feeding into industrial input costs, transport, and retail utilities",
+        "ECB forced to weigh supply-side inflation against weakening demand baseline"
+      ],
+      "visible_actors": [
+        "European Central Bank",
+        "Christine Lagarde"
+      ],
+      "value_chain_impact": "European industrial energy costs rise; utilities and energy-intensive manufacturers face margin compression; LNG spot prices reprice; ECB policy rate path becomes more uncertain, tightening financial conditions for corporates",
+      "source_speaker": "Christine Lagarde",
+      "source_claim": "Commodity price pressures are being channelled notably through the Strait of Hormuz, covering both oil and gas and all derivative flows, and will factor into future assessments.",
+      "confidence": "high",
+      "force_slug": "strait-of-hormuz-conflict-driven-european-energy-cost-re-escalation"
+    }
+  ]
+}

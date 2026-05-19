@@ -1,0 +1,50 @@
+{
+  "source_transcript_id": "milken-institute-conference-2026-05-05",
+  "extracted_at": "2026-05-14T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "AI-driven K-economy concentration forcing industry consolidation as capex burden eliminates mid-tier competitors",
+      "anchoring_statistic": "Larry Fink stated at Milken 2026 that AI will create 'a K economy in every industry globally \u2014 one or two or three winners in each sector' while many smaller firms are forced to merge or restructure, driven by the universal AI capex burden",
+      "why_now": "AI infrastructure capex requirements (compute, data, talent) are now large enough to create structural cost advantages for scale players that mid-tier firms cannot match; this dynamic is activating in 2025-2026 as hyperscaler spending exceeds $300B annually",
+      "mechanisms": [
+        "AI capex as a fixed cost that creates breakeven scale thresholds eliminating sub-scale competitors",
+        "Winner-takes-most network effects in AI-enhanced products accelerating customer concentration",
+        "M&A as the only viable exit for firms that cannot sustain competitive AI investment"
+      ],
+      "visible_actors": [
+        "BlackRock",
+        "Larry Fink",
+        "Brookfield Asset Management",
+        "Bruce Flatt"
+      ],
+      "value_chain_impact": "M&A advisory and restructuring markets accelerate; private equity consolidation strategies gain a structural tailwind; mid-cap public markets compress as consolidation reduces the population of independent listed companies",
+      "source_speaker": "Larry Fink",
+      "source_claim": "AI will create a K-economy in every industry globally \u2014 one or two or three winners in each sector capturing dominant value while many smaller firms are forced to merge or restructure, driven by the AI capex burden every company now faces.",
+      "confidence": "high",
+      "force_slug": "ai-driven-k-economy-concentration-forcing-industry-consolidation-as-capex-burden"
+    },
+    {
+      "force_name": "Sovereign retirement system privatisation as global capital market development mechanism",
+      "anchoring_statistic": "Saudi Arabia has hired BlackRock to help navigate the shift from a government-sponsored retirement system to a personal defined contribution model; Japan's Nissa account doubling drove a 2x re-rating of the Japanese stock market from October 2023",
+      "why_now": "Governments globally are facing sovereign debt constraints that limit ability to fund pay-as-you-go pension systems; simultaneously, the success of Japan's Nissa experiment provides a replicable proof point for domestic capital market deepening via retail investment incentives",
+      "mechanisms": [
+        "Government-sponsored pension assets converted to self-directed retail accounts, channelling flows into domestic equities and alternatives",
+        "Domestic capital market depth increases, reducing sovereign reliance on foreign capital and improving local equity valuations",
+        "Asset managers (BlackRock, Brookfield) win mandates to design and manage national retirement infrastructure"
+      ],
+      "visible_actors": [
+        "BlackRock",
+        "Larry Fink",
+        "Kingdom of Saudi Arabia",
+        "Reliance Industries",
+        "India",
+        "Japan"
+      ],
+      "value_chain_impact": "Global asset managers gain access to previously inaccessible sovereign-scale retail capital pools; domestic stock markets in GCC, India, and emerging markets re-rate as retail flows institutionalise; international banks lose deposit float as retail capital is redirected into managed accounts",
+      "source_speaker": "Larry Fink",
+      "source_claim": "Saudi Arabia has hired BlackRock to help navigate the transition from a government-sponsored retirement system to a direct personal defined contribution plan, as part of a global trend toward domestic capital market development.",
+      "confidence": "high",
+      "force_slug": "sovereign-retirement-system-privatisation-as-global-capital-market-development-m"
+    }
+  ]
+}

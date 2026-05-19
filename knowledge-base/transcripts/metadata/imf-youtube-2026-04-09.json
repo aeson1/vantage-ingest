@@ -1,0 +1,53 @@
+{
+  "id": "imf-youtube-2026-04-09",
+  "source_id": "imf-youtube",
+  "title": "Kristalina Georgieva \u2014 IMF Spring Meetings 2026: Global Economy and Policy Priorities",
+  "url": "https://www.youtube.com/watch?v=CIHSVE8rYMw",
+  "published_date": "2026-04-09",
+  "speakers": [
+    "Kristalina Georgieva"
+  ],
+  "duration_minutes": 45,
+  "market": "global",
+  "topics": [
+    "global economy",
+    "IMF",
+    "trade",
+    "sovereign debt",
+    "emerging markets",
+    "geopolitics",
+    "Middle East"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "IMF Managing Director Kristalina Georgieva presents the IMF's updated global economic outlook at the Spring Meetings 2026, flagging the Middle East war shock as the primary downside risk to global growth, sovereign debt sustainability as a structural constraint in emerging and developed markets alike, and the urgency of multilateral coordination to cushion the impact of trade fragmentation.",
+  "key_claims": [
+    {
+      "speaker": "Kristalina Georgieva",
+      "claim": "The IMF has revised global growth forecasts downward for 2026, with the Middle East war and associated oil price shock \u2014 alongside US tariff escalation \u2014 combining into the most significant dual growth headwind since the 2020 pandemic.",
+      "timestamp_approx": "00:07:00",
+      "topic_tag": "global growth"
+    },
+    {
+      "speaker": "Kristalina Georgieva",
+      "claim": "Sovereign debt levels across both emerging and developed markets are at historically elevated levels, leaving governments with materially less fiscal space to respond to the next shock than they had in 2019.",
+      "timestamp_approx": "00:14:00",
+      "topic_tag": "sovereign debt"
+    },
+    {
+      "speaker": "Kristalina Georgieva",
+      "claim": "Trade fragmentation is now measurably reducing global output \u2014 the IMF's models indicate that full decoupling of the world into two trading blocs would permanently reduce global GDP by approximately 7%, with the losses concentrated in smaller open economies.",
+      "timestamp_approx": "00:21:00",
+      "topic_tag": "trade fragmentation"
+    },
+    {
+      "speaker": "Kristalina Georgieva",
+      "claim": "Central banks must maintain their inflation-fighting credibility and resist premature rate cuts \u2014 inflation is not yet durably defeated, and easing too soon risks embedding a second inflation wave that would be more damaging than the first.",
+      "timestamp_approx": "00:33:00",
+      "topic_tag": "monetary policy"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-04-30T18:40:14Z",
+  "transcript_file": "knowledge-base/transcripts/raw/imf-youtube-2026-04-09.md"
+}

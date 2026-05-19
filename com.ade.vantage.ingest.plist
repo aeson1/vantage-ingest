@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Vantage Ingest — launchd Schedule
+  Runs every morning at 07:00 on the Mac Mini.
+
+  Install:
+    cp com.ade.vantage.ingest.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.ade.vantage.ingest.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.ade.vantage.ingest.plist
+    rm ~/Library/LaunchAgents/com.ade.vantage.ingest.plist
+
+  Run now manually:
+    launchctl start com.ade.vantage.ingest
+
+  Check status:
+    launchctl list | grep vantage
+
+  View logs:
+    tail -f /Users/antonerlandsson/Documents/ADE\ Advisory/Growth\ Strategy/ingest-skill/knowledge-base/logs/runner.log
+-->
+<plist version="1.0">
+<dict>
+
+  <key>Label</key>
+  <string>com.ade.vantage.ingest</string>
+
+  <!-- Run every day at 07:00 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/antonerlandsson/Documents/ADE Advisory/Growth Strategy/ingest-skill/run_ingest.sh</string>
+  </array>
+
+  <!-- Working directory -->
+  <key>WorkingDirectory</key>
+  <string>/Users/antonerlandsson/Documents/ADE Advisory/Growth Strategy/ingest-skill</string>
+
+  <!-- Stdout/stderr to log files -->
+  <key>StandardOutPath</key>
+  <string>/Users/antonerlandsson/Documents/ADE Advisory/Growth Strategy/ingest-skill/knowledge-base/logs/launchd_stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/antonerlandsson/Documents/ADE Advisory/Growth Strategy/ingest-skill/knowledge-base/logs/launchd_stderr.log</string>
+
+  <!-- Environment -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin</string>
+    <!-- Supabase key — set here or load from .env in run_ingest.sh -->
+    <key>SUPABASE_URL</key>
+    <string>https://zwoxtklejvtijjqfteiy.supabase.co</string>
+  </dict>
+
+  <!-- Don't re-run missed runs if the Mac was asleep -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <!-- Restart on crash (max 3 attempts per 10 minutes) -->
+  <key>ThrottleInterval</key>
+  <integer>600</integer>
+
+</dict>
+</plist>

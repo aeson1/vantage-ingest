@@ -1,0 +1,54 @@
+{
+  "id": "odd-lots-bloomberg-2026-05-18",
+  "source_id": "odd-lots-bloomberg",
+  "title": "Why the Price of Oil, Beef, Electricity, and Everything Else Makes No Sense",
+  "url": "https://www.youtube.com/watch?v=NLOEE_qM0rs",
+  "published_date": "2026-05-18",
+  "speakers": [
+    "Joe Weisenthal",
+    "Tracy Alloway",
+    "Javier Blas",
+    "Lorcan Roche Kelly"
+  ],
+  "duration_minutes": 55,
+  "topics": [
+    "commodities",
+    "oil",
+    "energy prices",
+    "food inflation",
+    "supply chains",
+    "OPEC"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Recorded live in London on May 7th at Wilton's Music Hall, Javier Blas and Lorcan Roche Kelly discuss why commodity prices are behaving paradoxically \u2014 oil down despite geopolitical risk, electricity near pre-crisis levels in Europe despite structural supply constraints, and food markets distorted by novel commodity chains such as whey protein monetisation. Blas argues demand destruction is concentrated in lower-income countries, masking structural supply fragility.",
+  "key_claims": [
+    {
+      "speaker": "Javier Blas",
+      "claim": "German wholesale electricity wholesale averaged \u20ac50-75/MWh pre-2022, peaked at \u20ac1,000/MWh in the 2022 crisis, and is now near \u20ac80/MWh \u2014 back close to pre-crisis levels, masking the structural supply fragility that caused the spike",
+      "timestamp_approx": "00:21:00",
+      "topic_tag": "energy prices"
+    },
+    {
+      "speaker": "Javier Blas",
+      "claim": "US oil production in 2026 will be higher than expected 6-12 months ago, but any supply response is 'a couple of hundred thousand barrels a day extra' against a global market hole of 10 million barrels \u2014 not enough to move the needle on prices",
+      "timestamp_approx": "00:44:00",
+      "topic_tag": "oil supply"
+    },
+    {
+      "speaker": "Javier Blas",
+      "claim": "Demand destruction from current oil prices is falling on Pakistan and Bangladesh, not Germany or Europe as in 2022 \u2014 which is why the global economy and stock markets feel insulated despite the same nominal price shock",
+      "timestamp_approx": "00:19:00",
+      "topic_tag": "demand destruction"
+    },
+    {
+      "speaker": "Javier Blas",
+      "claim": "A French baker's monthly electricity bill went from \u20ac70-100 to \u20ac7,000 in 2022 \u2014 illustrating that electricity inflation, not oil, was the 2022 crisis mechanism; the absence of that repeat is what's keeping inflation subdued today",
+      "timestamp_approx": "00:23:00",
+      "topic_tag": "energy inflation mechanism"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-18T18:40:31Z",
+  "transcript_file": "knowledge-base/transcripts/raw/odd-lots-bloomberg-2026-05-18.md"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "berkshire-annual-meeting-2026-05-02",
+  "source_id": "berkshire-annual-meeting",
+  "title": "Greg Abel \u2014 First Berkshire Hathaway Annual Meeting as CEO (CNBC, May 2026)",
+  "url": "https://www.youtube.com/watch?v=DWk8d2aSL-E",
+  "published_date": "2026-05-02",
+  "speakers": [
+    "Greg Abel",
+    "Becky Quick"
+  ],
+  "duration_minutes": 25,
+  "market": "us",
+  "topics": [
+    "capital allocation",
+    "Berkshire Hathaway",
+    "insurance",
+    "energy",
+    "Middle East",
+    "corporate strategy",
+    "succession"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Greg Abel's first Berkshire Hathaway annual meeting as CEO \u2014 CNBC pre-meeting and full interview with Becky Quick. Abel outlines his capital allocation philosophy, Berkshire's approach to the energy sector, the impact of the Middle East conflict on Berkshire's insurance and energy businesses, and how he intends to preserve and evolve Buffett's culture while bringing his own operational emphasis.",
+  "key_claims": [
+    {
+      "speaker": "Greg Abel",
+      "claim": "Berkshire's insurance float gives it a structural cost-of-capital advantage over almost every competitor \u2014 Abel intends to protect and grow this float as the primary engine of long-term value creation, exactly as Buffett did.",
+      "timestamp_approx": "00:08:00",
+      "topic_tag": "capital allocation"
+    },
+    {
+      "speaker": "Greg Abel",
+      "claim": "The Middle East conflict is creating material uncertainty for Berkshire's energy businesses and insurance underwriting \u2014 he declined to quantify the exposure but flagged it as a top near-term risk requiring active monitoring.",
+      "timestamp_approx": "00:14:00",
+      "topic_tag": "geopolitics"
+    },
+    {
+      "speaker": "Greg Abel",
+      "claim": "Berkshire will continue to hold large cash reserves \u2014 he explicitly defended the cash position as optionality rather than inaction, arguing that the right large acquisition at the right price is worth waiting years for.",
+      "timestamp_approx": "00:19:00",
+      "topic_tag": "capital allocation"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-05-02T09:05:25Z",
+  "transcript_file": "knowledge-base/transcripts/raw/berkshire-annual-meeting-2026-05-02.md"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "in-good-company-nbim-2026-03-24",
+  "source_id": "in-good-company-nbim",
+  "title": "Christine Lagarde: Central Bank Independence, Geopolitical Fragmentation and What It Takes to Lead the ECB",
+  "url": "https://www.youtube.com/watch?v=SgawP7BdFew",
+  "published_date": "2026-03-24",
+  "speakers": [
+    "Nicolai Tangen",
+    "Christine Lagarde"
+  ],
+  "market": "global",
+  "duration_minutes": 42,
+  "topics": [
+    "monetary policy",
+    "central bank independence",
+    "geopolitical fragmentation",
+    "AI",
+    "energy transition",
+    "trade",
+    "eurozone",
+    "macro"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Tangen interviews outgoing ECB President Christine Lagarde in Frankfurt, covering geopolitical fragmentation and its parallels with the 1920s, Europe's energy and trade vulnerabilities, the ECB's inflation-fighting record since 2022, and the importance of maintaining central bank independence. Lagarde warns that the current combination of AI-driven technological disruption and trade fragmentation echoes pre-1929 conditions, and argues that Europe must accelerate fiscal integration, the green transition, and capital markets union to remain competitive.",
+  "key_claims": [
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "The current moment parallels the 1920s: simultaneous AI-driven technological breakthroughs and trade fragmentation, conditions that historically preceded the 1929 financial crisis and subsequent global conflict if mismanaged by policymakers.",
+      "timestamp_approx": "00:03:30",
+      "topic_tag": "geopolitical fragmentation"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "Europe is the most open of all advanced economies \u2014 particularly the Nordic countries \u2014 making it disproportionately exposed to any trade shock, compounded by its near-total reliance on imported fossil energy outside of renewables.",
+      "timestamp_approx": "00:08:45",
+      "topic_tag": "European vulnerability"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "The ECB brought inflation in the eurozone from a peak of over 10% back toward the 2% target using the most rapid and substantial rate-hiking cycle in ECB history, demonstrating that central bank credibility and independence are the essential precondition for that mandate to work.",
+      "timestamp_approx": "00:16:00",
+      "topic_tag": "monetary policy"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "Central bank independence is under political pressure across multiple jurisdictions simultaneously \u2014 she framed this as among the most serious structural risks to monetary policy effectiveness in the current cycle.",
+      "timestamp_approx": "00:20:30",
+      "topic_tag": "central bank independence"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "Europe's next competitive leap requires completing the capital markets union and the banking union \u2014 fragmented national capital markets remain a structural drag on European firms' ability to scale and invest at the pace AI requires.",
+      "timestamp_approx": "00:31:00",
+      "topic_tag": "European capital markets"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-04-30T18:23:55Z",
+  "transcript_file": "knowledge-base/transcripts/raw/in-good-company-nbim-2026-03-24.md"
+}

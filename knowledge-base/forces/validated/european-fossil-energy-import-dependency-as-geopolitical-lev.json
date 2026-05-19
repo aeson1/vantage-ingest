@@ -1,0 +1,37 @@
+{
+  "force_id": "european-fossil-energy-import-dependency-as-geopolitical-lev",
+  "force_name": "European fossil energy import dependency as geopolitical leverage vector",
+  "anchoring_statistic": "German wholesale electricity peaked at \u20ac1,000/MWh in 2022 vs \u20ac50-75/MWh pre-crisis; now ~\u20ac80/MWh \u2014 near normal \u2014 while demand destruction has shifted to lower-income countries (Pakistan, Bangladesh), masking unresolved structural supply fragility in Europe",
+  "why_now": "US tariff regime and Russia energy shock have simultaneously stress-tested both vulnerabilities; the green transition is the structural fix but operates on a 10\u201320 year horizon, leaving a multi-year window of acute exposure",
+  "mechanisms": [
+    "Energy costs flow directly into industrial input costs, compressing European manufacturing competitiveness",
+    "Post-crisis price normalisation reducing political urgency for structural energy reform",
+    "Renewable buildout requires imported critical minerals \u2014 substituting one dependency for another in the near term",
+    "US shale supply response insufficient \u2014 adds only ~200K barrels/day vs 10M barrel market gaps",
+    "LNG import dependence creates spot price exposure and geopolitical leverage for supplier nations",
+    "Demand destruction concentrated in lower-income countries, not OECD, masking true supply tightness"
+  ],
+  "visible_actors": [
+    "European Commission",
+    "ECB",
+    "Christine Lagarde",
+    "Norway (NBIM)",
+    "US",
+    "Gulf LNG exporters"
+  ],
+  "value_chain_impact": "European heavy industry, chemicals, steel; energy-intensive manufacturing faces structural cost disadvantage vs US (cheap shale) and China (subsidised domestic energy) until renewable transition reaches scale",
+  "source_references": [
+    {
+      "transcript_id": "in-good-company-nbim-2026-03-24",
+      "speaker": "Christine Lagarde",
+      "claim": "Europe is the most open of all advanced economies making it disproportionately exposed to trade shocks, compounded by near-total reliance on imported fossil energy outside of renewables"
+    },
+    {
+      "transcript_id": "odd-lots-bloomberg-2026-05-18",
+      "speaker": "Javier Blas",
+      "claim": "German electricity went from \u20ac50-75/MWh pre-2022 to \u20ac1,000/MWh peak, now ~\u20ac80/MWh; demand destruction falling on Pakistan/Bangladesh not Germany masks supply fragility"
+    }
+  ],
+  "last_updated": "2026-05-18",
+  "confidence": "medium"
+}

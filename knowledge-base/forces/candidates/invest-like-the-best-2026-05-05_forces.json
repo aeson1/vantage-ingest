@@ -1,0 +1,25 @@
+{
+  "source_transcript_id": "invest-like-the-best-2026-05-05",
+  "extracted_at": "2026-05-14T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "AI-enabled founder-mode management as competitive advantage in large-company product strategy",
+      "anchoring_statistic": "Brian Chesky stated at Milken 2026 that AI now enables a CEO to maintain granular, founder-mode attention across the full organisation and product at a scale previously impossible \u2014 fundamentally changing what good CEO behaviour looks like; Airbnb at $80B+ market cap and $1 of every $1,000 spent globally as the operating proof point",
+      "why_now": "AI tools (code generation, synthesis, workflow automation) are collapsing the information asymmetry that forced CEOs to delegate and lose granularity as companies scaled; for the first time, a founder can maintain design-level product involvement at an 80B-dollar company",
+      "mechanisms": [
+        "AI-assisted synthesis of customer feedback, product telemetry, and operational data enabling CEO-level pattern recognition at scale",
+        "Reduction in management layers as AI handles coordination and reporting work, shortening signal path from front-line to CEO",
+        "Founder-mode product attention creating compounding quality advantages over professionalised management competitors"
+      ],
+      "visible_actors": [
+        "Airbnb",
+        "Brian Chesky"
+      ],
+      "value_chain_impact": "Founder-led technology companies with strong AI tooling gain structural product quality advantage over incumbent peers managed by professional CEOs; management consulting demand for transformation programmes declines as founders extend direct control; talent market rewards AI-augmented individual contributors over mid-level managers",
+      "source_speaker": "Brian Chesky",
+      "source_claim": "AI now enables a CEO to operate in founder mode \u2014 granular, detail-oriented attention across every part of the product and organisation \u2014 at a scale that was previously impossible; this fundamentally changes what good CEO behaviour looks like in the AI era.",
+      "confidence": "high",
+      "force_slug": "ai-enabled-founder-mode-management-as-competitive-advantage-in-large-company-pro"
+    }
+  ]
+}

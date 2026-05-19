@@ -1,0 +1,51 @@
+{
+  "id": "milken-institute-conference-2026-05-05",
+  "source_id": "milken-institute-conference",
+  "title": "Conversation with BlackRock CEO Larry Fink & Brookfield Corp CEO Bruce Flatt | Milken Global Conference 2026",
+  "url": "https://www.youtube.com/watch?v=UaAH9_3MwXc",
+  "published_date": "2026-05-05",
+  "speakers": [
+    "Larry Fink",
+    "Bruce Flatt"
+  ],
+  "duration_minutes": 38,
+  "topics": [
+    "infrastructure",
+    "AI",
+    "capital markets democratization",
+    "private markets",
+    "retirement savings"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Larry Fink and Bruce Flatt discussed BlackRock and Brookfield's emergence as the two largest infrastructure investors globally, the structural shift toward individual and retail investors as the next growth pool for alternatives, and how AI is creating a K-economy in which one or two winners per industry capture disproportionate value while smaller firms are forced to merge. Fink disclosed that Saudi Arabia hired BlackRock to help transition from a government-sponsored retirement system to a defined contribution model, and pointed to Japan's Nissa doubling as evidence that domestic capital market development drives sustained equity re-rating.",
+  "key_claims": [
+    {
+      "speaker": "Larry Fink",
+      "claim": "AI will create a K-economy in every industry globally \u2014 one or two or three winners in each sector capturing dominant value while many smaller firms are forced to merge or restructure, driven by the AI capex burden every company now faces.",
+      "timestamp_approx": "00:33:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "Larry Fink",
+      "claim": "Saudi Arabia has hired BlackRock to help navigate the transition from a government-sponsored retirement system to a direct personal defined contribution plan, as part of a global trend toward domestic capital market development.",
+      "timestamp_approx": "00:18:00",
+      "topic_tag": "capital markets democratization"
+    },
+    {
+      "speaker": "Larry Fink",
+      "claim": "Japan's stock market doubled in valuation from October 2023 after Prime Minister Kishida doubled the tax exemption on the Nissa self-directed retirement account \u2014 a direct causal link between domestic retail investment incentives and equity market re-rating.",
+      "timestamp_approx": "00:20:00",
+      "topic_tag": "capital markets"
+    },
+    {
+      "speaker": "Bruce Flatt",
+      "claim": "Investors have allocated over $100 billion of balance sheet to Brookfield with lock-up periods of up to 27 years, reflecting a structural demand for long-duration capital deployment that cannot be satisfied by bank-funded vehicles.",
+      "timestamp_approx": "00:16:00",
+      "topic_tag": "private markets"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-14T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/milken-institute-conference-2026-05-05.md"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "goldman-sachs-youtube-2026-05-12",
+  "source_id": "goldman-sachs-youtube",
+  "title": "Goldman Sachs CEO on US-China Relations, M&A Activity, AI Integration",
+  "url": "https://www.youtube.com/watch?v=v1lMkR5vstk",
+  "published_date": "2026-05-12",
+  "speakers": [
+    "David Solomon"
+  ],
+  "duration_minutes": 15,
+  "topics": [
+    "M&A",
+    "AI",
+    "US-China",
+    "banking",
+    "capital markets",
+    "productivity"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "single_speaker",
+  "summary": "David Solomon discussed Goldman Sachs' strategic positioning following the US-China presidential summit, describing a favourable M&A and equity capital market environment and Goldman's active Greater China franchise. He outlined Goldman Sachs 3.0, a firm-wide AI integration initiative targeting six core processes for automation-driven efficiency gains, with the stated goal of reinvesting operating savings into growth rather than headcount reduction, while acknowledging that the pace of AI-driven job change is faster than prior technology transitions.",
+  "key_claims": [
+    {
+      "speaker": "David Solomon",
+      "claim": "Goldman Sachs issued a 'Goldman Sachs 3.0' memo identifying six core business processes to be reimagined with AI, targeting automation-driven operating efficiency that will be reinvested in growth \u2014 not used to shrink the firm.",
+      "timestamp_approx": "00:10:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "David Solomon",
+      "claim": "Goldman Sachs productivity per person is materially higher today than 25 years ago, and Solomon expects it will be materially higher again 25 years from now \u2014 framing AI as the next iteration of a 40-year technology-driven productivity escalation.",
+      "timestamp_approx": "00:12:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "David Solomon",
+      "claim": "Goldman's competitive advantage in Greater China and globally is not product or balance sheet alone but access to people, information, and capital markets across the full global footprint \u2014 a network that narrow-market competitors cannot replicate.",
+      "timestamp_approx": "00:07:00",
+      "topic_tag": "US-China"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-14T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/goldman-sachs-youtube-2026-05-12.md"
+}

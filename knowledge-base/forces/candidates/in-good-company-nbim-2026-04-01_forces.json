@@ -1,0 +1,48 @@
+{
+  "source_transcript_id": "in-good-company-nbim-2026-04-01",
+  "extracted_at": "2026-04-30T18:41:33Z",
+  "candidates": [
+    {
+      "force_name": "Solar and EV learning-curve driven fossil energy demand displacement",
+      "anchoring_statistic": "IEA projects solar will account for majority of all new global power capacity additions through 2030; EVs projected to exceed 50% of new car sales globally by 2030 in IEA base case \u2014 costs falling faster than any prior forecast",
+      "why_now": "Solar and battery costs have crossed below fossil fuel alternatives in most major markets, triggering exponential adoption curves that are now self-sustaining regardless of policy support; the tipping point was crossed in 2023-2024",
+      "mechanisms": [
+        "Learning curve: each doubling of solar/battery production reduces unit cost by ~20% (Wright's Law)",
+        "Stranded asset risk accelerates fossil fuel divestment by institutional investors",
+        "Electricity demand growth from AI datacenters and EV charging creates new offtake anchoring renewable investment"
+      ],
+      "visible_actors": [
+        "IEA",
+        "Fatih Birol",
+        "China (dominant solar/battery manufacturer)",
+        "European utilities",
+        "Oil majors facing stranded asset risk"
+      ],
+      "value_chain_impact": "Upstream oil and gas (demand destruction long-term), utility sector (capacity mix transformation), automotive OEMs (ICE volume decline), battery materials supply chain (structural growth)",
+      "source_speaker": "Fatih Birol",
+      "source_claim": "Solar is now cheapest electricity source in history in most markets; IEA projects majority of new capacity additions from solar through 2030; EVs to exceed 50% of new car sales by 2030",
+      "confidence": "high"
+    },
+    {
+      "force_name": "Middle East conflict-driven oil market tail risk premium re-emergence",
+      "anchoring_statistic": "Birol flags potential Strait of Hormuz disruption as most acute near-term energy security risk globally; disruption would push oil prices to 2008-level highs \u2014 ~$140+/bbl \u2014 with asymmetric impact on energy-import dependent economies",
+      "why_now": "US-Iran conflict and Gulf regional instability has reached a threshold not seen since the early 2000s; the Strait of Hormuz carries ~20% of global oil supply and has no viable alternative routing at scale",
+      "mechanisms": [
+        "Shipping insurance costs spike on disruption risk, choking physical oil flow before a strike occurs",
+        "Strategic petroleum reserve releases from IEA members provide only 2-3 months of coverage",
+        "European and Asian refiners with no domestic alternatives face acute spot market competition"
+      ],
+      "visible_actors": [
+        "IEA",
+        "Fatih Birol",
+        "US military",
+        "Gulf oil exporters (Saudi Arabia, UAE, Iraq)",
+        "European energy importers"
+      ],
+      "value_chain_impact": "Global refining margins, petrochemicals, aviation fuel, European industrial input costs; energy-import dependent emerging markets face balance-of-payments stress",
+      "source_speaker": "Fatih Birol",
+      "source_claim": "Middle East conflict and potential Strait of Hormuz disruption represent most acute near-term energy security risk; major disruption would push oil to levels not seen since 2008",
+      "confidence": "medium"
+    }
+  ]
+}

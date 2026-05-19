@@ -1,0 +1,44 @@
+{
+  "id": "apollo-global-interviews-2026-04-15",
+  "source_id": "apollo-global-interviews",
+  "title": "Apollo Global CEO Marc Rowan: Investors Actually Don't Know What They Own",
+  "url": "https://www.youtube.com/watch?v=UZ0TFRZvKTk",
+  "published_date": "2026-04-15",
+  "speakers": [
+    "Marc Rowan"
+  ],
+  "duration_minutes": 8,
+  "topics": [
+    "private credit",
+    "alternative investments",
+    "AI risk",
+    "enterprise software",
+    "banking"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Marc Rowan argued that private credit has been a structural de-risking mechanism since 2008, as regulators deliberately pushed levered lending out of the banking system into the investment marketplace. He identified AI-driven disruption of enterprise software as the concentrated risk now embedded in private equity and private credit portfolios \u2014 not the structural integrity of private credit as an asset class \u2014 noting that 30% of PE activity over the past decade was enterprise software, now facing 60-70% equity valuation declines and potential default risk.",
+  "key_claims": [
+    {
+      "speaker": "Marc Rowan",
+      "claim": "Enterprise software is at risk of technological change, valuation change, and default risk as a result of AI \u2014 and private equity spent 30% of its activity over the past decade concentrated in enterprise software, which is now the real stress point in private credit portfolios.",
+      "timestamp_approx": "00:07:00",
+      "topic_tag": "AI risk"
+    },
+    {
+      "speaker": "Marc Rowan",
+      "claim": "Apollo originated $310 billion in new investments last year, 80% of which was investment-grade financing \u2014 rebutting the narrative that private credit is synonymous with high-yield or speculative risk.",
+      "timestamp_approx": "00:03:00",
+      "topic_tag": "private credit"
+    },
+    {
+      "speaker": "Marc Rowan",
+      "claim": "Institutional investors are responding to spread widening in private credit by deploying more capital \u2014 not withdrawing \u2014 meaning the stress is confined to enterprise software concentration, not the broader asset class.",
+      "timestamp_approx": "00:07:30",
+      "topic_tag": "private credit"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-17T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/apollo-global-interviews-2026-04-15.md"
+}

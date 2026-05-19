@@ -1,0 +1,32 @@
+{
+  "force_id": "coordinated-erosion-of-central-bank-independence-across-oecd",
+  "force_name": "Coordinated erosion of central bank independence across OECD jurisdictions",
+  "anchoring_statistic": "US budget deficit reached 6% of GDP in Trump's first term pre-Covid, establishing fiscal expansion as a structural baseline; post-Covid tightening failed to unwind helicopter money; Albert Edwards (SocGen) argues double-digit inflation is the base case for the next cycle as democracies prove constitutionally incapable of unwinding fiscal expansion",
+  "why_now": "Post-pandemic fiscal expansion has left governments with incentives to pressure central banks for accommodative policy; the 2022\u20132024 inflation cycle demonstrated independence works, but the same political dynamics that drove fiscal excess now threaten the institutional guardrails",
+  "mechanisms": [
+    "Executive pressure on central bank mandates and governor appointments",
+    "Legislative threats to narrow or redirect mandates toward growth/employment objectives",
+    "Erosion of public trust in technocratic institutions reducing political cost of interference"
+  ],
+  "visible_actors": [
+    "ECB",
+    "Federal Reserve",
+    "Christine Lagarde",
+    "multiple European finance ministries"
+  ],
+  "value_chain_impact": "Long-duration sovereign and corporate bond markets; any loss of CB credibility reprices the inflation risk premium embedded in every fixed income instrument in the eurozone and potentially globally",
+  "source_references": [
+    {
+      "transcript_id": "in-good-company-nbim-2026-03-24",
+      "speaker": "Christine Lagarde",
+      "claim": "Central bank independence is under political pressure across multiple jurisdictions simultaneously \u2014 framed as among the most serious structural risks to monetary policy effectiveness in the current cycle"
+    },
+    {
+      "transcript_id": "odd-lots-bloomberg-2026-05-15",
+      "speaker": "Albert Edwards",
+      "claim": "Democratically elected governments are congenitally incapable of unwinding fiscal expansion once capacity constraints are hit \u2014 making double-digit inflation the base case, not a tail risk"
+    }
+  ],
+  "last_updated": "2026-05-18",
+  "confidence": "high"
+}

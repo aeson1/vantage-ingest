@@ -1,0 +1,52 @@
+{
+  "id": "federal-reserve-youtube-2026-04-29",
+  "source_id": "federal-reserve-youtube",
+  "title": "Jerome Powell \u2014 FOMC Press Conference, April 29 2026 (Final)",
+  "url": "https://www.youtube.com/watch?v=zKBz1WGsn6g",
+  "published_date": "2026-04-29",
+  "speakers": [
+    "Jerome Powell"
+  ],
+  "duration_minutes": 55,
+  "market": "us",
+  "topics": [
+    "monetary policy",
+    "interest rates",
+    "US economy",
+    "Fed independence",
+    "inflation",
+    "FOMC"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Jerome Powell's final FOMC press conference as Fed Chair \u2014 the Fed holds rates steady in a 7-2 vote, the most divided since 1992, citing solid employment but persistent uncertainty from trade policy and geopolitical disruption. Powell reaffirms the Fed's data-dependent stance and independence from political pressure, amid the confirmation process for his nominated successor Kevin Warsh.",
+  "key_claims": [
+    {
+      "speaker": "Jerome Powell",
+      "claim": "The Fed voted 7-2 to hold rates steady \u2014 the most divided FOMC vote since 1992 \u2014 reflecting genuine disagreement among governors about the pace of disinflation and the appropriate policy path under current trade uncertainty.",
+      "timestamp_approx": "00:03:00",
+      "topic_tag": "monetary policy"
+    },
+    {
+      "speaker": "Jerome Powell",
+      "claim": "The US economy is expanding at a solid pace with unemployment remaining low, but trade policy uncertainty has introduced a material new risk to the outlook that the Committee is closely monitoring.",
+      "timestamp_approx": "00:06:30",
+      "topic_tag": "US economy"
+    },
+    {
+      "speaker": "Jerome Powell",
+      "claim": "The Fed will remain data-dependent and will not pre-commit to a rate-cutting timeline; any shift will require sustained evidence that inflation is durably moving toward 2%.",
+      "timestamp_approx": "00:12:00",
+      "topic_tag": "rates"
+    },
+    {
+      "speaker": "Jerome Powell",
+      "claim": "The Fed's independence is non-negotiable and legally mandated \u2014 he stated clearly that political pressure from the executive branch has 'left him no choice' but to remain in post until his term expires.",
+      "timestamp_approx": "00:38:00",
+      "topic_tag": "Fed independence"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-04-30T18:40:14Z",
+  "transcript_file": "knowledge-base/transcripts/raw/federal-reserve-youtube-2026-04-29.md"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ecb-press-conferences-2026-04-30",
+  "source_id": "ecb-press-conferences",
+  "title": "ECB Governing Council Press Conference \u2013 30 April 2026",
+  "url": "https://www.youtube.com/watch?v=a6nWvKcTa_c",
+  "published_date": "2026-04-30",
+  "speakers": [
+    "Christine Lagarde",
+    "Luis de Guindos"
+  ],
+  "duration_minutes": 85,
+  "topics": [
+    "monetary policy",
+    "ECB",
+    "inflation",
+    "eurozone",
+    "rates",
+    "energy prices"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Lagarde held all three key ECB rates unchanged at the April 30 Governing Council meeting, with the deposit rate remaining at 2%. The Governing Council explicitly debated a rate hike but concluded the current energy-driven inflation shock does not yet exhibit second-round wage and price effects characteristic of 1970s stagflation. Lagarde flagged Strait of Hormuz commodity flow disruptions as the primary near-term upside risk to inflation.",
+  "key_claims": [
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "The Governing Council discussed a rate hike as one of the options at this meeting, but held steady given that current inflation is energy-driven and second-round effects have not yet materialised.",
+      "timestamp_approx": "00:22:00",
+      "topic_tag": "monetary policy"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "Stagflation is a term that belongs in the 1970s; the current situation lacks the persistent inflation, high unemployment, and weak monetary-fiscal framework that characterised that era.",
+      "timestamp_approx": "00:35:00",
+      "topic_tag": "inflation"
+    },
+    {
+      "speaker": "Christine Lagarde",
+      "claim": "Commodity price pressures are being channelled notably through the Strait of Hormuz, covering both oil and gas and all derivative flows, and will factor into future assessments.",
+      "timestamp_approx": "01:12:00",
+      "topic_tag": "energy"
+    },
+    {
+      "speaker": "Luis de Guindos",
+      "claim": "The ECB press conference is one of the most useful instruments for communicating policy decisions; after 8 years as Vice President he views the journalists' questions as central to the ECB's accountability framework.",
+      "timestamp_approx": "01:19:00",
+      "topic_tag": "central bank communication"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-14T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/ecb-press-conferences-2026-04-30.md"
+}

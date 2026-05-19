@@ -1,0 +1,51 @@
+{
+  "id": "invest-like-the-best-2026-05-05",
+  "source_id": "invest-like-the-best",
+  "title": "Brian Chesky \u2013 AI Founder Mode [Invest Like the Best, EP.470]",
+  "url": "https://www.youtube.com/watch?v=eURcW5_uS60",
+  "published_date": "2026-05-05",
+  "speakers": [
+    "Patrick O'Shaughnessy",
+    "Brian Chesky"
+  ],
+  "duration_minutes": 68,
+  "topics": [
+    "corporate strategy",
+    "AI",
+    "product management",
+    "leadership",
+    "founder mode"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Brian Chesky argued that being a great CEO is a learned skill distinct from being a great founder, and that AI now enables a return to 'founder mode' \u2014 granular, detail-oriented attention across the entire organisation \u2014 at a scale previously impossible. He outlined Airbnb's product philosophy of making 100 people love a product before scaling to millions, the distinction between product-market fit and industrialisation as separate problems requiring separate mindsets, and the psychological journey from impostor syndrome to self-belief as a prerequisite for building compounding organisations.",
+  "key_claims": [
+    {
+      "speaker": "Brian Chesky",
+      "claim": "AI now enables a CEO to operate in 'founder mode' \u2014 granular, detail-oriented attention across every part of the product and organisation \u2014 at a scale that was previously impossible; this fundamentally changes what good CEO behaviour looks like in the AI era.",
+      "timestamp_approx": "00:08:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "Brian Chesky",
+      "claim": "Better to have 100 people love your product than a million who sort of like it \u2014 product-market fit requires going deep with a tiny, concentrated user base before any scaling; the sample size of genuine love is enough to signal mass appeal.",
+      "timestamp_approx": "00:38:00",
+      "topic_tag": "product management"
+    },
+    {
+      "speaker": "Brian Chesky",
+      "claim": "Product-market fit and industrialisation are distinct problems requiring distinct mindsets; confusing the two \u2014 trying to scale before achieving genuine product love \u2014 is the most common cause of wasted resources in startups and large company product teams.",
+      "timestamp_approx": "00:41:00",
+      "topic_tag": "corporate strategy"
+    },
+    {
+      "speaker": "Brian Chesky",
+      "claim": "Airbnb now handles nearly $1 of every $1,000 spent globally \u2014 at over $80 billion in market value \u2014 built on an operating model that prioritises network trust and experiential quality over transactional volume.",
+      "timestamp_approx": "00:05:00",
+      "topic_tag": "corporate strategy"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-14T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/invest-like-the-best-2026-05-05.md"
+}

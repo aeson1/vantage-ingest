@@ -1,0 +1,27 @@
+{
+  "force_id": "ai-driven-k-economy-concentration-forcing-industry-consolidation-as-capex-burden",
+  "force_name": "AI-driven K-economy concentration forcing industry consolidation as AI capex burden eliminates mid-tier competitors",
+  "anchoring_statistic": "Larry Fink at Milken 2026 stated AI will create 'a K economy in every industry globally \u2014 one or two or three winners in each sector' while many smaller firms are forced to merge or restructure; hyperscaler AI capex exceeds $300B annually in 2025-2026 as the structural driver",
+  "why_now": "AI infrastructure capex has crossed a threshold where the cost of staying competitive is structurally prohibitive for sub-scale firms; this dynamic is now visible across financial services, technology, retail, and industrial sectors simultaneously",
+  "mechanisms": [
+    "AI capex as a fixed cost creating breakeven scale thresholds that eliminate sub-scale competitors",
+    "Winner-takes-most network effects in AI-enhanced products accelerating customer concentration",
+    "M&A as the only viable path for firms that cannot independently sustain competitive AI investment"
+  ],
+  "visible_actors": [
+    "BlackRock",
+    "Larry Fink",
+    "Brookfield Asset Management",
+    "Bruce Flatt"
+  ],
+  "value_chain_impact": "M&A advisory and restructuring markets accelerate structurally; private equity consolidation strategies gain a long-duration tailwind; mid-cap public market shrinks as independent companies merge; investment banks with M&A capability gain revenue share from accelerated deal flow",
+  "source_references": [
+    {
+      "transcript_id": "milken-institute-conference-2026-05-05",
+      "speaker": "Larry Fink",
+      "claim": "AI will create a K-economy in every industry globally \u2014 one or two or three winners in each sector \u2014 while many smaller firms are forced to merge or restructure, driven by the AI capex burden every company now faces."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

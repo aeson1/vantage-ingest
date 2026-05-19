@@ -1,0 +1,25 @@
+{
+  "source_transcript_id": "in-good-company-nbim-2026-04-29",
+  "extracted_at": "2026-05-14T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "Relational knowledge network moat in banking as structural AI-resistance during transition period",
+      "anchoring_statistic": "Jamie Dimon explicitly stated that JPMorgan's global relationship network \u2014 where any banker can instantly access colleagues across currencies, balance sheets, and geographies \u2014 functions like a neural network that AI cannot replicate 'at least not for a long time'",
+      "why_now": "AI tools are becoming capable enough that banks are being asked whether relationship banking is commoditisable; Dimon's explicit defence of the network moat at an NBIM investment conference is a signal that the largest universal banks are positioning their relational capital as the primary differentiator against AI-first challengers",
+      "mechanisms": [
+        "Tacit knowledge embedded in long-tenure global client relationships is non-transferable to AI training data",
+        "Cross-border deal structuring requires real-time coordination across jurisdictions that AI systems cannot yet orchestrate",
+        "Trust and accountability in high-stakes transactions (M&A, capital raises) remain human-mediated"
+      ],
+      "visible_actors": [
+        "JPMorgan Chase",
+        "Jamie Dimon"
+      ],
+      "value_chain_impact": "Universal banks with deep global networks retain pricing power and share in advisory/capital markets; AI-first financial services challengers face a longer-than-expected adoption curve in complex corporate banking; boutique advisers with strong networks maintain relevance against AI commoditisation",
+      "source_speaker": "Jamie Dimon",
+      "source_claim": "JPMorgan's global client network operates like a neural network \u2014 any banker globally can instantly access colleagues with local knowledge, balance sheet, and product expertise \u2014 and this relational fabric cannot be replicated by AI, at least not for a long time.",
+      "confidence": "high",
+      "force_slug": "relational-knowledge-network-moat-in-banking-as-structural-ai-resistance-during"
+    }
+  ]
+}

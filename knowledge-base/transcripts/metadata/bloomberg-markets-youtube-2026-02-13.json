@@ -1,0 +1,42 @@
+{
+  "id": "bloomberg-markets-youtube-2026-02-13",
+  "source_id": "bloomberg-markets-youtube",
+  "title": "David Solomon (Goldman Sachs CEO): The Macro Setup for 2026 Is Quite Good",
+  "url": "https://www.youtube.com/watch?v=aXrDka0ASg8",
+  "published_date": "2026-02-13",
+  "speakers": [
+    "David Solomon",
+    "Joe Kernen"
+  ],
+  "duration_minutes": 12,
+  "market": "us",
+  "topics": [
+    "macro",
+    "US economy",
+    "Goldman Sachs",
+    "fiscal deficit",
+    "equities",
+    "banking",
+    "investment banking"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Goldman Sachs CEO David Solomon at Pebble Beach outlines his 2026 macro view: the underlying US economy is strong, Goldman's performance is strong across trading and investment banking, but Solomon flags the US fiscal deficit as the most significant unaddressed long-term risk, warning that failure to address the debt trajectory will eventually force a 'painful readjustment'.",
+  "key_claims": [
+    {
+      "speaker": "David Solomon",
+      "claim": "The macro setup for 2026 is quite good \u2014 Goldman is seeing strong activity across investment banking, M&A advisory, and trading, and the economic backdrop for deal-making is the best it has been since 2021.",
+      "timestamp_approx": "00:03:00",
+      "topic_tag": "investment banking"
+    },
+    {
+      "speaker": "David Solomon",
+      "claim": "The US fiscal deficit is the most significant unaddressed long-term structural risk in the US economy \u2014 if growth rates don't improve and the debt trajectory isn't brought under control, there will eventually be shocks that force a painful fiscal readjustment.",
+      "timestamp_approx": "00:09:00",
+      "topic_tag": "fiscal deficit"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-05-02T09:05:25Z",
+  "transcript_file": "knowledge-base/transcripts/raw/bloomberg-markets-youtube-2026-02-13.md"
+}

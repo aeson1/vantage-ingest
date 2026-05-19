@@ -1,0 +1,28 @@
+{
+  "force_id": "fed-balance-sheet-contraction-acceleration-under-warsh-era-s",
+  "force_name": "Fed balance sheet contraction acceleration under Warsh-era 'sound money' doctrine",
+  "anchoring_statistic": "Warsh has publicly criticised QE as contributing to asset price inflation and wealth inequality; Bloomberg Big Take reports bond markets already pricing regime shift via yield curve steepening with 10-year Treasury yields rising in anticipation",
+  "why_now": "Warsh confirmation is progressing; his stated philosophy explicitly targets unwinding the $7T+ Fed balance sheet more aggressively than Powell's QT programme; the 2026 FOMC composition is shifting toward hawkish members aligned with this view",
+  "mechanisms": [
+    "Faster QT reduces bank reserves, tightening credit conditions",
+    "Higher term premium as Fed ceases being the marginal buyer of long-duration Treasuries",
+    "Dollar strengthens as global reserve managers price in tighter US monetary conditions"
+  ],
+  "visible_actors": [
+    "Kevin Warsh",
+    "Donald Trump",
+    "US Senate Banking Committee",
+    "Federal Reserve Board",
+    "Primary dealer banks"
+  ],
+  "value_chain_impact": "Long-duration bond portfolios; mortgage-backed securities market; commercial real estate (most rate-sensitive sector); bank net interest margins; emerging market debt (USD funding costs)",
+  "source_references": [
+    {
+      "transcript_id": "bloomberg-markets-youtube-2026-04-27",
+      "speaker": "Bloomberg Narrator",
+      "claim": "Warsh has repeatedly criticised QE; his confirmation would signal balance sheet reduction far more aggressive than Powell's; bond markets already repricing via yield curve steepening"
+    }
+  ],
+  "last_updated": "2026-04-30",
+  "confidence": "high"
+}

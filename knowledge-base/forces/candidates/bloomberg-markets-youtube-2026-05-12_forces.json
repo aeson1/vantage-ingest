@@ -1,0 +1,25 @@
+{
+  "source_transcript_id": "bloomberg-markets-youtube-2026-05-12",
+  "extracted_at": "2026-05-17T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "AI CapEx inflation-before-productivity sequence risk as unpriced market tail",
+      "anchoring_statistic": "Jamie Dimon explicitly raised the concern that AI CapEx may create inflation before it creates productivity \u2014 describing this as an underpriced tail risk \u2014 in a Bloomberg interview on May 12, 2026, while markets were at or near record levels",
+      "why_now": "AI infrastructure spending is accelerating rapidly (hyperscalers committing $300B+ annually) while AI productivity gains in the real economy remain diffuse and hard to measure; if CapEx drives energy, labour, and component inflation faster than productivity compounds, the macro environment flips from disinflationary to inflationary",
+      "mechanisms": [
+        "AI infrastructure buildout creating near-term demand for energy, components, and skilled labour that drives cost inflation",
+        "Productivity gains from AI dispersed across the economy and slow to compound at macro scale",
+        "Central banks unable to distinguish between supply-side productivity investment and inflationary demand pressure in AI CapEx data"
+      ],
+      "visible_actors": [
+        "JPMorgan Chase",
+        "Jamie Dimon"
+      ],
+      "value_chain_impact": "Fixed income markets reprice if inflation stays elevated longer than consensus expects; AI infrastructure stocks and energy providers benefit from sustained capex demand; central bank rate paths become more volatile as the inflation-productivity sequencing plays out",
+      "source_speaker": "Jamie Dimon",
+      "source_claim": "AI CapEx may create inflation before it creates productivity \u2014 a specific sequence risk that market participants are not pricing.",
+      "confidence": "medium",
+      "force_slug": "ai-capex-inflation-before-productivity-sequence-risk-as-unpriced-market-tail"
+    }
+  ]
+}

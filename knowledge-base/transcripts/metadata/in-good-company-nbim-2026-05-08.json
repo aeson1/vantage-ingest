@@ -1,0 +1,53 @@
+{
+  "id": "in-good-company-nbim-2026-05-08",
+  "source_id": "in-good-company-nbim",
+  "title": "Arvind Krishna: IBM's Reinvention, AI Bets and Quantum",
+  "url": "https://www.youtube.com/watch?v=IxqrSXiRja4",
+  "published_date": "2026-05-08",
+  "speakers": [
+    "Nicolai Tangen",
+    "Arvind Krishna"
+  ],
+  "duration_minutes": 55,
+  "topics": [
+    "AI",
+    "hybrid cloud",
+    "enterprise AI",
+    "quantum computing",
+    "IBM",
+    "data sovereignty",
+    "corporate turnaround"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Arvind Krishna, Chairman and CEO of IBM, explains the company's transformation from a declining hardware company to a hybrid cloud and AI software firm \u2014 now approximately 50% software, 33% consulting, 20% hardware. He argues enterprise data sovereignty will remain a structural constraint on full public-cloud adoption, vindicating IBM's hybrid cloud bet. Krishna also reflects on Watson's failure (wrong vertical, monolithic architecture) and why today's AI is industrially scalable where Watson was not.",
+  "key_claims": [
+    {
+      "speaker": "Arvind Krishna",
+      "claim": "IBM's revenue is now approximately 50% hybrid cloud and AI software, 33% consulting, and 20% hardware \u2014 the company has structurally repositioned away from hardware even though most people still think of it as a hardware company",
+      "timestamp_approx": "00:06:00",
+      "topic_tag": "IBM business model"
+    },
+    {
+      "speaker": "Arvind Krishna",
+      "claim": "Watson failed because IBM chose healthcare \u2014 the hardest vertical \u2014 and built monolithic applications on a single corpus of data; today's AI can handle multiple use cases without relearning, which is the qualitative shift making it industrially deployable",
+      "timestamp_approx": "00:32:00",
+      "topic_tag": "AI vs Watson failure modes"
+    },
+    {
+      "speaker": "Arvind Krishna",
+      "claim": "Data sovereignty \u2014 the belief that enterprises and nations will not trust a single public cloud provider with all their data \u2014 was IBM's core strategic conviction in 2019 when they made the hybrid cloud bet, and this conviction has proved correct",
+      "timestamp_approx": "00:16:00",
+      "topic_tag": "data sovereignty hybrid cloud"
+    },
+    {
+      "speaker": "Arvind Krishna",
+      "claim": "AI's total economic impact will be in the same category as the internet \u2014 which enabled direct revenue 'in the trillions' to tech providers and made possible cloud, social media, and global supply chain participation \u2014 IBM made this bet on AI in 2019, before ChatGPT",
+      "timestamp_approx": "00:28:00",
+      "topic_tag": "AI economic scale"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-18T18:40:31Z",
+  "transcript_file": "knowledge-base/transcripts/raw/in-good-company-nbim-2026-05-08.md"
+}

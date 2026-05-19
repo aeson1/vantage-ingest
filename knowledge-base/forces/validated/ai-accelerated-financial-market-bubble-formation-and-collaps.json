@@ -1,0 +1,34 @@
+{
+  "force_id": "ai-accelerated-financial-market-bubble-formation-and-collaps",
+  "force_name": "AI-accelerated financial market bubble formation and collapse cycles",
+  "anchoring_statistic": "PTJ identifies AI as 'the single greatest risk multiplier in financial markets history' \u2014 it will compress bubble formation and burst timescales, create systemic risks existing frameworks cannot model, and operate faster than human judgment can respond | May 2026: Dimon warns AI CapEx may create inflation before productivity \u2014 a sequencing risk unpriced by markets at record levels.",
+  "why_now": "AI trading systems are now the dominant market participant by volume in US equities; feedback loops between AI price signals and AI trading decisions are untested at scale; the 2025-2026 AI infrastructure investment cycle has created sector concentrations comparable to the 2000 dot-com peak",
+  "mechanisms": [
+    "AI momentum strategies amplify trend moves beyond fundamental justification",
+    "LLM-driven sentiment analysis creates correlated positioning across nominally independent funds",
+    "Speed asymmetry: AI systems can deleverage in milliseconds while central banks and regulators operate on weeks/months timescales"
+  ],
+  "visible_actors": [
+    "Tudor Investment Corporation",
+    "Paul Tudor Jones",
+    "Renaissance Technologies",
+    "Citadel",
+    "Two Sigma",
+    "SEC"
+  ],
+  "value_chain_impact": "Risk management infrastructure across all asset management; regulatory technology; exchange market microstructure; prime brokerage margin models (all require re-engineering for AI-speed market events)",
+  "source_references": [
+    {
+      "transcript_id": "invest-like-the-best-2026-04-28",
+      "speaker": "Paul Tudor Jones",
+      "claim": "AI is the single greatest risk multiplier in financial markets history \u2014 it will accelerate bubble formation/burst cycles and create systemic risks that existing risk management frameworks cannot anticipate"
+    },
+    {
+      "transcript_id": "bloomberg-markets-youtube-2026-05-12",
+      "speaker": "Jamie Dimon",
+      "claim": "AI CapEx may create inflation before it creates productivity \u2014 a specific sequence risk that market participants are not pricing; markets showing too much exuberance about Middle East resolution and AI upside."
+    }
+  ],
+  "last_updated": "2026-05-17",
+  "confidence": "high"
+}

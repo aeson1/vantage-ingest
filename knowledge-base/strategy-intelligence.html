@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Forces Intelligence — ADE Advisory</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f3f0;--surface:#fff;--surface2:#f9f8f6;
+  --b1:rgba(0,0,0,0.07);--b2:rgba(0,0,0,0.13);--b3:rgba(0,0,0,0.22);
+  --t1:#141210;--t2:#5a5855;--t3:#98968f;
+  --r:12px;--rs:8px;--hh:60px;--pw:430px;
+  --monetary:#185FA5;--monetary-bg:#deeaf8;
+  --fiscal:#534AB7;--fiscal-bg:#eceafb;
+  --ai:#0F6E56;--ai-bg:#d9f2ea;
+  --energy:#854F0B;--energy-bg:#faeeda;
+  --capital:#993556;--capital-bg:#fce8f0;
+  --high:#3B6D11;--high-bg:#e6f1d8;
+  --med:#854F0B;--med-bg:#faeeda;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#131210;--surface:#1c1b19;--surface2:#222120;
+  --b1:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.13);--b3:rgba(255,255,255,0.22);
+  --t1:#f0ede6;--t2:#a8a5a0;--t3:#686662;
+  --monetary:#85B7EB;--monetary-bg:#0c3a6e;
+  --fiscal:#AFA9EC;--fiscal-bg:#2d2a78;
+  --ai:#5DCAA5;--ai-bg:#083d2e;
+  --energy:#EF9F27;--energy-bg:#492c06;
+  --capital:#ED93B1;--capital-bg:#511a34;
+  --high:#C0DD97;--high-bg:#1c3d08;
+  --med:#FAC775;--med-bg:#492c06;
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t1);font-size:14px;line-height:1.5;min-height:100vh}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--surface);border-bottom:0.5px solid var(--b2);display:flex;align-items:center;padding:0 24px;gap:20px;z-index:50}
+.brand{flex:1}
+.brand h1{font-size:14px;font-weight:500;letter-spacing:-0.2px}
+.brand p{font-size:11px;color:var(--t3);margin-top:1px}
+nav{display:flex;gap:3px}
+.tab{padding:6px 14px;border-radius:var(--rs);border:none;background:transparent;color:var(--t2);font-size:12px;cursor:pointer;font-family:inherit;transition:all 0.1s;white-space:nowrap}
+.tab:hover{background:var(--bg);color:var(--t1)}
+.tab.active{background:var(--t1);color:var(--surface)}
+/* LAYOUT */
+.body{margin-top:var(--hh);transition:padding-right 0.25s ease}
+.body.open{padding-right:var(--pw)}
+.panel{display:none;padding:24px;max-width:1400px;animation:fi 0.18s ease}
+.panel.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:16px 18px}
+.stat-label{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px}
+.stat-val{font-size:26px;font-weight:500;letter-spacing:-0.5px}
+.stat-sub{font-size:11px;color:var(--t3);margin-top:2px}
+/* SECTION */
+.sec-hd{font-size:11px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px}
+/* OVERVIEW */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:800px){.ov-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:20px}
+.card-title{font-size:12px;color:var(--t2);margin-bottom:14px}
+/* CATEGORY BAR */
+.cat-bar-row{display:flex;flex-direction:column;gap:10px}
+.cat-bar-item{cursor:pointer;padding:6px 8px;border-radius:var(--rs);transition:background 0.1s}
+.cat-bar-item:hover{background:var(--bg)}
+.cat-bar-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cat-name{font-size:12px;color:var(--t1);flex:1}
+.cat-count{font-size:11px;color:var(--t3);font-weight:500}
+.cat-track{height:4px;background:var(--b1);border-radius:2px}
+.cat-fill{height:100%;border-radius:2px;transition:width 0.3s ease}
+/* SIGNAL CARDS */
+.signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.signal-card{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color 0.15s;position:relative;overflow:hidden}
+.signal-card:hover{border-color:var(--b2)}
+.signal-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.signal-card[data-cat=monetary]::before{background:var(--monetary)}
+.signal-card[data-cat=fiscal]::before{background:var(--fiscal)}
+.signal-card[data-cat=ai]::before{background:var(--ai)}
+.signal-card[data-cat=energy]::before{background:var(--energy)}
+.signal-card[data-cat=capital]::before{background:var(--capital)}
+.signal-name{font-size:12px;font-weight:500;line-height:1.4;margin-bottom:5px}
+.signal-stat{font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.signal-ft{display:flex;gap:6px;align-items:center}
+/* BADGES */
+.badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;white-space:nowrap;display:inline-block}
+.b-high{background:var(--high-bg);color:var(--high)}
+.b-med{background:var(--med-bg);color:var(--med)}
+.b-cat{}.b-cat[data-cat=monetary]{background:var(--monetary-bg);color:var(--monetary)}
+.b-cat[data-cat=fiscal]{background:var(--fiscal-bg);color:var(--fiscal)}
+.b-cat[data-cat=ai]{background:var(--ai-bg);color:var(--ai)}
+.b-cat[data-cat=energy]{background:var(--energy-bg);color:var(--energy)}
+.b-cat[data-cat=capital]{background:var(--capital-bg);color:var(--capital)}
+.b-dim{background:var(--b1);color:var(--t3)}
+/* MATRIX */
+.matrix-wrap{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:20px}
+.mx-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;align-items:center}
+.mx-leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.mx-leg-dot{width:10px;height:10px;border-radius:50%}
+.mx-leg-size{display:flex;align-items:center;gap:6px;margin-left:8px;padding-left:8px;border-left:0.5px solid var(--b2)}
+.mx-container{position:relative;width:100%;aspect-ratio:16/9;border:0.5px solid var(--b2);border-radius:var(--rs);background:var(--surface2);overflow:visible;min-height:380px}
+/* Axis lines */
+.mx-ax-h{position:absolute;top:50%;left:3%;right:3%;height:0.5px;background:var(--b2);pointer-events:none}
+.mx-ax-v{position:absolute;left:47%;top:3%;bottom:3%;width:0.5px;background:var(--b2);pointer-events:none}
+/* Quadrant fills */
+.mx-q{position:absolute;pointer-events:none;border-radius:2px}
+.mx-q.tl{top:0;left:0;right:53%;bottom:50%;background:rgba(200,30,30,0.03)}
+.mx-q.tr{top:0;left:47%;right:0;bottom:50%;background:rgba(30,100,200,0.03)}
+/* Quadrant labels */
+.mx-ql{position:absolute;font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.6px;pointer-events:none}
+.mx-ql.tl{top:8px;left:10px;color:rgba(180,30,30,0.7)}
+.mx-ql.tr{top:8px;right:10px;color:rgba(30,80,180,0.5)}
+.mx-ql.bl{bottom:8px;left:10px}
+.mx-ql.br{bottom:8px;right:10px}
+/* Axis annotations */
+.mx-ann{position:absolute;font-size:10px;color:var(--t3);pointer-events:none}
+.mx-ann.left{top:50%;left:3%;transform:translateY(-50%)}
+.mx-ann.right{top:50%;right:3%;transform:translateY(-50%)}
+.mx-ann.top{top:3%;left:47%;transform:translateX(-50%)}
+.mx-ann.bottom{bottom:3%;left:47%;transform:translateX(-50%)}
+/* Bubbles */
+.mxb{position:absolute;transform:translate(-50%,-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2;transition:transform 0.15s}
+.mxb:hover,.mxb.sel{z-index:10}
+.mxb:hover{transform:translate(-50%,-50%) scale(1.15)}
+.mxb-dot{border-radius:50%;border:1.5px solid rgba(255,255,255,0.5);flex-shrink:0;transition:box-shadow 0.15s}
+.mxb.sel .mxb-dot{box-shadow:0 0 0 3px rgba(0,0,0,0.2)}
+@media(prefers-color-scheme:dark){.mxb.sel .mxb-dot{box-shadow:0 0 0 3px rgba(255,255,255,0.3)}}
+.mxb-lbl{font-size:8.5px;color:var(--t2);white-space:nowrap;background:var(--surface);padding:1px 5px;border-radius:4px;border:0.5px solid var(--b1);pointer-events:none;line-height:1.4;max-width:90px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* SECTORS */
+.sectors-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.sectors-wrap{grid-template-columns:1fr}}
+.sector-list{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:16px}
+.sector-item{cursor:pointer;padding:8px 10px;border-radius:var(--rs);margin-bottom:4px;transition:background 0.1s}
+.sector-item:hover{background:var(--bg)}
+.sector-item.active{background:var(--bg);border:0.5px solid var(--b2)}
+.sector-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.sector-name{font-size:12px;color:var(--t1);flex:1}
+.sector-n{font-size:11px;color:var(--t3);font-weight:500}
+.sector-track{height:3px;background:var(--b1);border-radius:2px}
+.sector-fill{height:100%;border-radius:2px;background:var(--fiscal)}
+.sector-detail{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:16px}
+.sector-detail-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.sector-detail-sub{font-size:11px;color:var(--t3);margin-bottom:14px}
+.sector-force-list{display:flex;flex-direction:column;gap:8px}
+.sector-force-item{padding:10px 12px;background:var(--bg);border-radius:var(--rs);cursor:pointer;transition:border 0.1s;border:0.5px solid transparent;position:relative;overflow:hidden}
+.sector-force-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.sector-force-item[data-cat=monetary]::before{background:var(--monetary)}
+.sector-force-item[data-cat=fiscal]::before{background:var(--fiscal)}
+.sector-force-item[data-cat=ai]::before{background:var(--ai)}
+.sector-force-item[data-cat=energy]::before{background:var(--energy)}
+.sector-force-item[data-cat=capital]::before{background:var(--capital)}
+.sector-force-item:hover{border-color:var(--b2)}
+.sfi-name{font-size:12px;font-weight:500;line-height:1.4;margin-bottom:4px}
+.sfi-ft{display:flex;gap:5px}
+.sector-placeholder{display:flex;align-items:center;justify-content:center;height:200px;color:var(--t3);font-size:13px}
+/* ALL FORCES */
+.forces-ctrl{display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:180px;padding:8px 12px;border:0.5px solid var(--b2);border-radius:var(--rs);background:var(--surface);color:var(--t1);font-size:13px;font-family:inherit;outline:none}
+.search:focus{border-color:var(--b3)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:20px;border:0.5px solid var(--b2);background:transparent;color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit;transition:all 0.1s}
+.chip:hover{background:var(--surface)}
+.chip.active{color:#fff;border-color:transparent}
+.chip[data-cat=all].active{background:var(--t2)}
+.chip[data-cat=monetary].active{background:var(--monetary)}
+.chip[data-cat=fiscal].active{background:var(--fiscal)}
+.chip[data-cat=ai].active{background:var(--ai)}
+.chip[data-cat=energy].active{background:var(--energy)}
+.chip[data-cat=capital].active{background:var(--capital)}
+.sort-sel{padding:6px 10px;border:0.5px solid var(--b2);border-radius:var(--rs);background:var(--surface);color:var(--t2);font-size:12px;font-family:inherit;cursor:pointer;outline:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fcard{background:var(--surface);border:0.5px solid var(--b1);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:border-color 0.15s;position:relative;overflow:hidden}
+.fcard::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.fcard[data-cat=monetary]::before{background:var(--monetary)}
+.fcard[data-cat=fiscal]::before{background:var(--fiscal)}
+.fcard[data-cat=ai]::before{background:var(--ai)}
+.fcard[data-cat=energy]::before{background:var(--energy)}
+.fcard[data-cat=capital]::before{background:var(--capital)}
+.fcard:hover,.fcard.sel{border-color:var(--b2)}
+.fcard-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.fcard-name{font-size:12px;font-weight:500;line-height:1.4}
+.fcard-stat{font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.fcard-ft{display:flex;gap:5px;align-items:center;padding-top:10px;border-top:0.5px solid var(--b1)}
+.no-res{text-align:center;padding:40px;color:var(--t3);font-size:13px}
+/* DETAIL PANEL */
+.detail{position:fixed;top:var(--hh);right:0;bottom:0;width:var(--pw);background:var(--surface);border-left:0.5px solid var(--b2);transform:translateX(100%);transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94);overflow-y:auto;z-index:40}
+.detail.open{transform:translateX(0)}
+.detail-hd{padding:20px 20px 14px;border-bottom:0.5px solid var(--b1);position:sticky;top:0;background:var(--surface);z-index:2}
+.detail-close{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:0.5px solid var(--b2);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t2);font-family:inherit}
+.detail-close:hover{background:var(--b1)}
+.detail-title{font-size:14px;font-weight:500;line-height:1.4;padding-right:36px;margin-bottom:10px}
+.detail-badges{display:flex;gap:6px;flex-wrap:wrap}
+.detail-body{padding:18px 20px}
+.ds{margin-bottom:18px}
+.ds-lbl{font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px}
+.ds-stat{font-size:12px;color:var(--t1);line-height:1.6;padding:12px 14px;background:var(--bg);border-radius:0 var(--rs) var(--rs) 0;border-left:3px solid var(--b3);font-style:italic}
+.ds-text{font-size:12px;color:var(--t2);line-height:1.6}
+.ds-div{height:0.5px;background:var(--b1);margin:14px 0}
+.mech-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.mech-list li{font-size:12px;color:var(--t2);padding-left:14px;position:relative;line-height:1.5}
+.mech-list li::before{content:'→';position:absolute;left:0;color:var(--t3);font-size:11px}
+.actor-chips{display:flex;flex-wrap:wrap;gap:5px}
+.actor-chip{font-size:10px;padding:3px 9px;background:var(--bg);border:0.5px solid var(--b2);border-radius:20px;color:var(--t2)}
+.impact-box{font-size:12px;color:var(--t2);line-height:1.6;padding:10px 12px;background:var(--bg);border-radius:var(--rs);border:0.5px solid var(--b1)}
+.src-item{padding:10px 12px;background:var(--bg);border-radius:var(--rs);margin-bottom:8px;border:0.5px solid var(--b1)}
+.src-speaker{font-size:11px;font-weight:500;margin-bottom:2px}
+.src-meta{font-size:10px;color:var(--t3);margin-bottom:6px}
+.src-quote{font-size:11px;color:var(--t2);line-height:1.5;font-style:italic}
+.see-matrix-btn{width:100%;padding:9px;border:0.5px solid var(--b2);border-radius:var(--rs);background:var(--bg);color:var(--t2);font-size:12px;font-family:inherit;cursor:pointer;margin-top:12px}
+.see-matrix-btn:hover{background:var(--b1);color:var(--t1)}
+@media(max-width:900px){
+  .body.open{padding-right:0}
+  .detail{width:100%}
+  nav .tab{padding:6px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Market Forces Intelligence</h1>
+    <p>ADE Advisory · Growth Strategy · 14 May 2026</p>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="matrix">Strategy Matrix</button>
+    <button class="tab" data-tab="sectors">Sector Impact</button>
+    <button class="tab" data-tab="forces">All Forces</button>
+  </nav>
+</header>
+
+<div class="body" id="body">
+
+  <!-- OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-label">Validated forces</div><div class="stat-val">19</div><div class="stat-sub">across 5 themes</div></div>
+      <div class="stat"><div class="stat-label">High confidence</div><div class="stat-val" style="color:var(--high)">16</div><div class="stat-sub">3 medium confidence</div></div>
+      <div class="stat"><div class="stat-label">Immediate signals</div><div class="stat-val" style="color:#c41a1a">3</div><div class="stat-sub">action required ≤6 months</div></div>
+      <div class="stat"><div class="stat-label">Multi-source forces</div><div class="stat-val">4</div><div class="stat-sub">corroborated by 2+ sources</div></div>
+      <div class="stat"><div class="stat-label">Last updated</div><div class="stat-val" style="font-size:18px">14 May</div><div class="stat-sub">2026</div></div>
+    </div>
+
+    <div class="ov-grid">
+      <div class="card">
+        <div class="card-title">Forces by theme</div>
+        <div class="cat-bar-row" id="cat-bars"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Force horizon distribution</div>
+        <div id="horizon-bars" class="cat-bar-row"></div>
+      </div>
+    </div>
+
+    <div class="sec-hd" style="margin-bottom:12px">Immediate &amp; near-term signals — act or monitor now</div>
+    <div class="signal-grid" id="urgent-signals"></div>
+
+    <div class="sec-hd" style="margin-top:24px;margin-bottom:12px">Latest additions to the knowledge base</div>
+    <div class="signal-grid" id="recent-signals"></div>
+  </div>
+
+  <!-- MATRIX -->
+  <div class="panel" id="panel-matrix">
+    <div class="matrix-wrap">
+      <div style="margin-bottom:12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">Strategic force positioning matrix</div>
+        <div style="font-size:12px;color:var(--t3)">Each force plotted by certainty (Y) and time horizon (X). Bubble size indicates number of corroborating sources. Click any force to view full analysis.</div>
+      </div>
+      <div class="mx-legend" id="mx-legend"></div>
+      <div class="mx-container" id="mx-container">
+        <div class="mx-ax-h"></div>
+        <div class="mx-ax-v"></div>
+        <div class="mx-q tl"></div>
+        <div class="mx-q tr"></div>
+        <div class="mx-ql tl">Act now</div>
+        <div class="mx-ql tr">Plan for</div>
+        <div class="mx-ql bl">Watch</div>
+        <div class="mx-ql br">Horizon scenarios</div>
+        <div class="mx-ann top">High certainty ↑</div>
+        <div class="mx-ann bottom">↓ Lower certainty</div>
+        <div class="mx-ann left">← Immediate</div>
+        <div class="mx-ann right">Structural →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTORS -->
+  <div class="panel" id="panel-sectors">
+    <div style="font-size:13px;color:var(--t2);margin-bottom:16px">Click a sector to see which forces affect it, then click any force to read the full analysis.</div>
+    <div class="sectors-wrap">
+      <div class="sector-list card" style="padding:14px">
+        <div class="sec-hd" style="padding:0 4px">Sectors by force exposure</div>
+        <div id="sector-list"></div>
+      </div>
+      <div class="sector-detail card" id="sector-detail">
+        <div class="sector-placeholder">← Select a sector to explore forces</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL FORCES -->
+  <div class="panel" id="panel-forces">
+    <div class="forces-ctrl">
+      <input class="search" id="search" type="text" placeholder="Search forces, actors, statistics…">
+      <div class="chips" id="chips"></div>
+      <select class="sort-sel" id="sort-sel">
+        <option value="recent">Most recent first</option>
+        <option value="confidence">Confidence first</option>
+        <option value="horizon">Most urgent first</option>
+        <option value="name">Alphabetical</option>
+      </select>
+    </div>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="detail" id="detail">
+  <div class="detail-hd">
+    <div class="detail-title" id="d-title"></div>
+    <div class="detail-badges" id="d-badges"></div>
+    <button class="detail-close" id="d-close">✕</button>
+  </div>
+  <div class="detail-body" id="d-body"></div>
+</div>
+
+<script>
+const CATS = {
+  monetary:{label:'Monetary Policy',color:'#185FA5'},
+  fiscal:{label:'Fiscal & Trade',color:'#534AB7'},
+  ai:{label:'AI & Technology',color:'#0F6E56'},
+  energy:{label:'Energy & Climate',color:'#854F0B'},
+  capital:{label:'Capital Markets',color:'#993556'}
+};
+const HORIZONS=['Immediate','Near-term','Medium-term','Structural'];
+
+const forces=[
+  {id:'ecb-hike',cat:'monetary',confidence:'high',horizon:0,source_count:2,updated:'2026-05-14',
+   short:'ECB Rate Hike Option',mx:{x:12,y:22},
+   name:'ECB rate-hike option re-activation as energy shock tests 2% deposit rate floor',
+   anchoring:'ECB explicitly debated and tabled a rate hike at the April 30, 2026 Governing Council meeting with the deposit rate at 2% — the first time a hike has been formally discussed since the tightening cycle ended; Lagarde cited Strait of Hormuz energy cost escalation as the trigger mechanism.',
+   why:'The ECB cut rates through 2024–2025 to the current 2% floor; Middle East conflict is now creating an energy-led inflation resurgence that, if accompanied by wage second-round effects, would necessitate a reversal.',
+   mechanisms:['Energy price pass-through to headline CPI via Strait of Hormuz commodity flow disruption','Governing Council shift from easing to symmetric policy assessment','Wage setting and selling price monitoring as the threshold for a formal hike decision'],
+   actors:['European Central Bank','Christine Lagarde'],
+   impact:'European bank funding costs reprice; sovereign bond spreads widen in peripheral eurozone; EUR mortgage and SME lending rates re-anchor higher; European rate-sensitive sectors (real estate, utilities, financials) reprice on rate path uncertainty.',
+   sources:[{speaker:'Christine Lagarde',meta:'ECB Press Conference — 30 Apr 2026',quote:'The Governing Council discussed a rate hike as one of the options at this meeting, but held steady given that current inflation is energy-driven and second-round effects have not yet materialised.'}],
+   sectors:['Fixed Income','Energy & Commodities','Real Estate','Banking']},
+
+  {id:'middle-east',cat:'energy',confidence:'high',horizon:0,source_count:2,updated:'2026-05-14',
+   short:'ME Oil Risk',mx:{x:15,y:30},
+   name:'Middle East conflict-driven oil market tail risk premium re-emergence',
+   anchoring:'Birol flags potential Strait of Hormuz disruption as most acute near-term energy security risk globally; disruption would push oil prices to 2008-level highs — ~$140+/bbl. ECB\'s April 30 Governing Council explicitly cited Strait of Hormuz as primary upside inflation risk.',
+   why:'US-Iran conflict and Gulf regional instability has reached a threshold not seen since the early 2000s; the Strait of Hormuz carries ~20% of global oil supply and has no viable alternative routing at scale.',
+   mechanisms:['Shipping insurance costs spike on disruption risk, choking physical oil flow before a strike occurs','Strategic petroleum reserve releases from IEA members provide only 2-3 months of coverage','European and Asian refiners with no domestic alternatives face acute spot market competition'],
+   actors:['IEA','Fatih Birol','US military','Gulf oil exporters (Saudi Arabia, UAE, Iraq)','European energy importers'],
+   impact:'Global refining margins, petrochemicals, aviation fuel, European industrial input costs; energy-import dependent emerging markets face balance-of-payments stress.',
+   sources:[{speaker:'Fatih Birol',meta:'In Good Company / NBIM — 1 Apr 2026',quote:'Middle East conflict and potential Strait of Hormuz disruption represent most acute near-term energy security risk; major disruption would push oil to levels not seen since 2008.'},{speaker:'Christine Lagarde',meta:'ECB Press Conference — 30 Apr 2026',quote:'Commodity price pressures are being channelled notably through the Strait of Hormuz — cited as the primary near-term upside inflation risk factor in the ECB\'s April 30 Governing Council assessment.'}],
+   sectors:['Energy & Commodities','Insurance','Manufacturing','Emerging Markets']},
+
+  {id:'ib-cycle',cat:'capital',confidence:'high',horizon:0,source_count:2,updated:'2026-05-14',
+   short:'IB Cycle Reacceleration',mx:{x:10,y:38},
+   name:'US investment banking cycle re-acceleration as M&A backlog monetises',
+   anchoring:'Goldman Sachs CEO David Solomon states the macro setup for 2026 is "quite good" — Goldman seeing strongest investment banking, M&A, and trading activity since 2021. May 2026: Solomon confirms "very good conditions" with equity bull market and US-China summit tailwinds.',
+   why:'Three-year rate-suppression of M&A activity (2022-2024) created a large backlog of deals that companies deferred; the 2025 rate plateau and 2026 stabilisation have unlocked the pipeline.',
+   mechanisms:['Interest rate stabilisation reduces LBO financing uncertainty enabling private equity exits','Equity market levels support acquisition currency valuations for strategic M&A','Corporate cash buildup during uncertainty period now available for deployment'],
+   actors:['David Solomon','Goldman Sachs','JPMorgan','Morgan Stanley','Private equity sponsors'],
+   impact:'Investment banking fee revenue; law firm M&A advisory; management consulting transaction practices; private equity portfolio company monetisation timelines.',
+   sources:[{speaker:'David Solomon',meta:'Bloomberg Markets — 13 Feb 2026',quote:'The macro setup for 2026 is quite good — Goldman is seeing strong activity across investment banking, M&A advisory, and trading — best deal-making backdrop since 2021.'},{speaker:'David Solomon',meta:'Goldman Sachs / YouTube — 12 May 2026',quote:'Goldman Sachs 3.0 memo identifies six core processes for AI-driven automation; Solomon states "very good conditions" with the US-China presidential summit creating favourable backdrop.'}],
+   sectors:['Investment Banking','M&A / Private Equity','Banking','Equity Markets']},
+
+  {id:'fed-transition',cat:'monetary',confidence:'high',horizon:1,source_count:1,updated:'2026-04-30',
+   short:'Fed Leadership Shift',mx:{x:29,y:22},
+   name:"Federal Reserve leadership transition to 'sound money' orthodoxy",
+   anchoring:"April 29 FOMC vote was 7-2 — most divided since 1992 — and Powell's stated inability to resist executive pressure signals institutional transition is imminent; Warsh nomination already repricing bond markets via yield curve steepening.",
+   why:"Powell's term expires and Trump's Warsh nomination is progressing through Senate; the first Fed Chair transition under explicit executive pressure in the modern era creates policy regime uncertainty not present since Volcker-era.",
+   mechanisms:["Yield curve repricing as markets price in higher-for-longer rates under Warsh","Dollar strength from 'sound money' credibility signalling",'Re-rating of duration-sensitive assets (long bonds, growth equities, real estate)'],
+   actors:['Jerome Powell','Kevin Warsh','Donald Trump','US Senate Banking Committee','FOMC'],
+   impact:'Duration-sensitive asset classes globally — long-duration bonds, growth equities, real estate investment trusts, and private equity valuations all reprice if the Warsh-era Fed raises the equilibrium real rate.',
+   sources:[{speaker:'Jerome Powell',meta:'Federal Reserve / YouTube — 29 Apr 2026',quote:"The Fed voted 7-2 to hold rates — most divided since 1992 — and Powell stated political pressure from the executive branch has 'left him no choice' but to remain until term expiry."}],
+   sectors:['Fixed Income','Equity Markets','Real Estate','Private Equity']},
+
+  {id:'fed-qt',cat:'monetary',confidence:'high',horizon:1,source_count:1,updated:'2026-04-30',
+   short:'Fed Balance Sheet QT',mx:{x:34,y:30},
+   name:"Fed balance sheet contraction acceleration under Warsh-era 'sound money' doctrine",
+   anchoring:"Warsh has publicly criticised QE as contributing to asset price inflation and wealth inequality; Bloomberg Big Take reports bond markets already pricing regime shift via yield curve steepening with 10-year Treasury yields rising in anticipation.",
+   why:"Warsh confirmation is progressing; his stated philosophy explicitly targets unwinding the $7T+ Fed balance sheet more aggressively than Powell's QT programme.",
+   mechanisms:['Faster QT reduces bank reserves, tightening credit conditions','Higher term premium as Fed ceases being the marginal buyer of long-duration Treasuries','Dollar strengthens as global reserve managers price in tighter US monetary conditions'],
+   actors:['Kevin Warsh','Donald Trump','Federal Reserve Board','Primary dealer banks'],
+   impact:'Long-duration bond portfolios; mortgage-backed securities market; commercial real estate (most rate-sensitive sector); bank net interest margins; emerging market debt (USD funding costs).',
+   sources:[{speaker:'Bloomberg Narrator',meta:'Bloomberg Markets — 27 Apr 2026',quote:"Warsh has repeatedly criticised QE; his confirmation would signal balance sheet reduction far more aggressive than Powell's; bond markets already repricing via yield curve steepening."}],
+   sectors:['Fixed Income','Real Estate','Banking','Emerging Markets']},
+
+  {id:'ai-bubble',cat:'ai',confidence:'high',horizon:1,source_count:1,updated:'2026-04-30',
+   short:'AI Market Bubble Risk',mx:{x:39,y:25},
+   name:'AI-accelerated financial market bubble formation and collapse cycles',
+   anchoring:"PTJ identifies AI as 'the single greatest risk multiplier in financial markets history' — it will compress bubble formation and burst timescales, create systemic risks existing frameworks cannot model, and operate faster than human judgment can respond.",
+   why:'AI trading systems are now the dominant market participant by volume in US equities; feedback loops between AI price signals and AI trading decisions are untested at scale; the 2025-2026 AI infrastructure investment cycle has created sector concentrations comparable to the 2000 dot-com peak.',
+   mechanisms:['AI momentum strategies amplify trend moves beyond fundamental justification','LLM-driven sentiment analysis creates correlated positioning across nominally independent funds','Speed asymmetry: AI systems can deleverage in milliseconds while central banks operate on weeks timescales'],
+   actors:['Paul Tudor Jones','Tudor Investment Corporation','Renaissance Technologies','Citadel','SEC'],
+   impact:'Risk management infrastructure across all asset management; regulatory technology; exchange market microstructure; prime brokerage margin models (all require re-engineering for AI-speed market events).',
+   sources:[{speaker:'Paul Tudor Jones',meta:'Invest Like the Best — 28 Apr 2026',quote:'AI is the single greatest risk multiplier in financial markets history — it will accelerate bubble formation/burst cycles and create systemic risks that existing risk management frameworks cannot anticipate.'}],
+   sectors:['Equity Markets','Technology','Asset Management','Banking']},
+
+  {id:'insurance',cat:'capital',confidence:'high',horizon:1,source_count:1,updated:'2026-05-02',
+   short:'Insurance Float Moat',mx:{x:31,y:40},
+   name:'Insurance float as structural cost-of-capital moat in rising-risk environment',
+   anchoring:"Greg Abel explicitly identifies Berkshire's insurance float as the primary structural engine of long-term value creation — float provides near-zero-cost leverage unavailable to most capital allocators, compounding advantage as interest rates remain elevated.",
+   why:'Rising geopolitical risk (Middle East conflict) is increasing insurance premiums globally, expanding the float opportunity for disciplined underwriters like Berkshire while pricing out weaker competitors.',
+   mechanisms:['Premium hardening in commercial P&C lines increases float inflow','Higher investment yields on float assets improve return without additional underwriting risk',"Weaker reinsurers exiting markets expand Berkshire's share of high-quality risk"],
+   actors:['Greg Abel','Berkshire Hathaway','Ajit Jain',"Lloyd's of London",'Swiss Re'],
+   impact:"Insurance and reinsurance industry structure; capital allocation benchmarks for conglomerates; value of scale and balance sheet strength in underwriting vs technology-driven insurtech competitors.",
+   sources:[{speaker:'Greg Abel',meta:'Berkshire Annual Meeting — 2 May 2026',quote:"Berkshire's insurance float gives it a structural cost-of-capital advantage over almost every competitor — Abel intends to protect and grow this float as the primary engine of long-term value creation."}],
+   sectors:['Insurance','Asset Management','Fixed Income']},
+
+  {id:'us-fiscal',cat:'fiscal',confidence:'medium',horizon:1,source_count:1,updated:'2026-04-30',
+   short:'US Fiscal Doom Loop',mx:{x:35,y:72},
+   name:'US fiscal doom loop via capital-gains tax revenue dependency',
+   anchoring:'Capital gains taxes represent approximately 10% of total US federal tax revenues; an equity market correction of 30%+ would cause this revenue stream to "essentially evaporate" per Paul Tudor Jones (April 28, 2026).',
+   why:'US equity market is at historically elevated valuations driven by AI-narrative momentum; fiscal deficit already elevated post-pandemic; any correction creates a reflexive fiscal deterioration that forces more bond issuance precisely when investor risk appetite is falling.',
+   mechanisms:['Equity correction → capital gains revenue collapse → wider deficit → more Treasury issuance → higher yields → further equity pressure (self-reinforcing loop)','Reduced corporate earnings → lower corporate tax receipts → additional fiscal deterioration'],
+   actors:['US Treasury','Federal Reserve','US Congress','Equity market participants'],
+   impact:'US sovereign credit and Treasury bond market; a fiscal doom loop scenario forces duration risk repricing across all USD-denominated fixed income globally.',
+   sources:[{speaker:'Jerome Powell',meta:'Federal Reserve / YouTube — 29 Apr 2026',quote:"Fed holds rates steady amid US fiscal and trade policy uncertainty; the interconnection between equity market stability and government revenues is now a primary risk factor in the Fed's deliberations."}],
+   sectors:['Fixed Income','Equity Markets','Government Policy']},
+
+  {id:'cb-independence',cat:'monetary',confidence:'high',horizon:2,source_count:1,updated:'2026-03-24',
+   short:'CB Independence Erosion',mx:{x:52,y:23},
+   name:'Coordinated erosion of central bank independence across OECD jurisdictions',
+   anchoring:'ECB brought eurozone CPI from >10% to ~2% target via fastest rate-hiking cycle in ECB history — Lagarde frames this credibility as contingent on independence now under simultaneous political pressure in multiple jurisdictions.',
+   why:'Post-pandemic fiscal expansion has left governments with incentives to pressure central banks for accommodative policy; the 2022–2024 inflation cycle demonstrated independence works, but the same political dynamics now threaten the institutional guardrails.',
+   mechanisms:['Executive pressure on central bank mandates and governor appointments','Legislative threats to narrow or redirect mandates toward growth/employment objectives','Erosion of public trust in technocratic institutions reducing political cost of interference'],
+   actors:['ECB','Federal Reserve','Christine Lagarde','multiple European finance ministries'],
+   impact:'Long-duration sovereign and corporate bond markets; any loss of CB credibility reprices the inflation risk premium embedded in every fixed income instrument in the eurozone and potentially globally.',
+   sources:[{speaker:'Christine Lagarde',meta:'In Good Company / NBIM — 24 Mar 2026',quote:'Central bank independence is under political pressure across multiple jurisdictions simultaneously — framed as among the most serious structural risks to monetary policy effectiveness in the current cycle.'}],
+   sectors:['Fixed Income','Government Policy','Banking','Emerging Markets']},
+
+  {id:'k-economy',cat:'ai',confidence:'high',horizon:2,source_count:1,updated:'2026-05-14',
+   short:'AI K-Economy',mx:{x:59,y:30},
+   name:'AI-driven K-economy concentration forcing industry consolidation as AI capex burden eliminates mid-tier competitors',
+   anchoring:"Larry Fink at Milken 2026 stated AI will create 'a K economy in every industry globally — one or two or three winners in each sector' while many smaller firms are forced to merge or restructure; hyperscaler AI capex exceeds $300B annually in 2025–2026 as the structural driver.",
+   why:'AI infrastructure capex has crossed a threshold where the cost of staying competitive is structurally prohibitive for sub-scale firms; this dynamic is now visible across financial services, technology, retail, and industrial sectors simultaneously.',
+   mechanisms:['AI capex as a fixed cost creating breakeven scale thresholds that eliminate sub-scale competitors','Winner-takes-most network effects in AI-enhanced products accelerating customer concentration','M&A as the only viable path for firms that cannot independently sustain competitive AI investment'],
+   actors:['BlackRock','Larry Fink','Brookfield Asset Management','Bruce Flatt'],
+   impact:'M&A advisory and restructuring markets accelerate structurally; private equity consolidation strategies gain a long-duration tailwind; mid-cap public market shrinks; investment banks with M&A capability gain revenue share from accelerated deal flow.',
+   sources:[{speaker:'Larry Fink',meta:'Milken Institute Conference — 5 May 2026',quote:'AI will create a K-economy in every industry globally — one or two or three winners in each sector — while many smaller firms are forced to merge or restructure, driven by the AI capex burden every company now faces.'}],
+   sectors:['Technology','M&A / Private Equity','Asset Management','Banking','Manufacturing']},
+
+  {id:'relational',cat:'capital',confidence:'high',horizon:2,source_count:1,updated:'2026-05-14',
+   short:'Banking Relationship Moat',mx:{x:63,y:24},
+   name:'Relational knowledge network moat in banking as structural AI-resistance during the transition period',
+   anchoring:"Jamie Dimon explicitly stated at NBIM's Oslo Investment Conference that JPMorgan's global relationship network — where any banker can instantly access colleagues across currencies, balance sheets, and geographies — functions like a neural network that AI cannot replicate 'at least not for a long time'.",
+   why:'AI tools are now capable enough to raise credible questions about the commoditisability of relationship banking; the largest universal banks are explicitly positioning their relational capital as the primary differentiator against AI-first challengers.',
+   mechanisms:['Tacit knowledge in long-tenure global client relationships is non-transferable to AI training data','Cross-border deal structuring requires real-time multi-jurisdiction coordination that AI systems cannot yet orchestrate end-to-end','Trust and accountability in high-stakes transactions (M&A, capital raises) remain human-mediated'],
+   actors:['JPMorgan Chase','Jamie Dimon'],
+   impact:'Universal banks with deep global networks retain advisory pricing power and wallet share; AI-first financial challengers face longer-than-expected adoption curves in complex corporate banking; mid-tier regional banks without network depth face the greatest disintermediation pressure.',
+   sources:[{speaker:'Jamie Dimon',meta:'In Good Company / NBIM — 29 Apr 2026',quote:"JPMorgan's global client network operates like a neural network — any banker globally can instantly access colleagues with local knowledge, balance sheet, and product expertise — and this relational fabric cannot be replicated by AI, at least not for a long time."}],
+   sectors:['Banking','M&A / Private Equity','Investment Banking','Technology']},
+
+  {id:'founder-mode',cat:'ai',confidence:'high',horizon:2,source_count:1,updated:'2026-05-14',
+   short:'AI Founder Mode',mx:{x:55,y:37},
+   name:'AI-enabled founder-mode management as competitive advantage in large-company product strategy',
+   anchoring:'Brian Chesky states at Invest Like the Best (May 2026) that AI now enables a CEO to maintain granular, founder-mode attention across the full organisation at a scale previously impossible — Airbnb at $80B+ market cap handling $1 of every $1,000 spent globally as the live proof point.',
+   why:'AI tools (code generation, synthesis, workflow automation) are collapsing the information asymmetry that forced CEOs to delegate and lose product granularity as companies scaled; this is a 2025-2026 inflection as AI tooling matures from experimental to operational at the executive level.',
+   mechanisms:['AI-assisted synthesis of customer feedback, product telemetry, and operational data enabling CEO-level pattern recognition at scale','Reduction in management layers as AI handles coordination and reporting, shortening the signal path from front-line to CEO','Founder-mode product attention creating compounding quality differentiation over competitors managed by professionalised delegating CEOs'],
+   actors:['Airbnb','Brian Chesky'],
+   impact:'Founder-led technology companies with strong AI tooling gain structural product quality advantage over incumbent peers; management consulting demand for multi-year transformation programmes declines; talent market rewards AI-augmented individual contributors over middle management.',
+   sources:[{speaker:'Brian Chesky',meta:'Invest Like the Best — 5 May 2026',quote:'AI now enables a CEO to operate in founder mode — granular, detail-oriented attention across every part of the product and organisation — at a scale that was previously impossible, fundamentally changing what good CEO behaviour looks like in the AI era.'}],
+   sectors:['Technology','Corporate Strategy','Consulting']},
+
+  {id:'sovereign-debt',cat:'fiscal',confidence:'high',horizon:2,source_count:2,updated:'2026-05-02',
+   short:'Sovereign Debt Constraint',mx:{x:60,y:38},
+   name:'Sovereign debt fiscal constraint eliminating emergency policy space',
+   anchoring:'Georgieva at IMF Spring Meetings 2026: sovereign debt levels in both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019 — the last pre-crisis baseline.',
+   why:'Post-COVID fiscal expansions have not been unwound; elevated interest rates mean debt servicing costs are rising faster than primary balances; the next recessionary shock hits governments with far less room to deploy stimulus than in 2008 or 2020.',
+   mechanisms:['Higher debt servicing crowds out productive public investment','Sovereign credit rating downgrades raise borrowing costs non-linearly','Political constraints on austerity make fiscal consolidation slower than market timelines require'],
+   actors:['IMF','Kristalina Georgieva','G20 finance ministries','US Treasury','European Commission'],
+   impact:'Sovereign bond markets globally; fiscal multiplier effectiveness; public infrastructure and defence investment capacity; ratings agency influence on government borrowing costs.',
+   sources:[{speaker:'Kristalina Georgieva',meta:'IMF / YouTube — 9 Apr 2026',quote:'Sovereign debt levels across both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019.'},{speaker:'David Solomon',meta:'Bloomberg Markets — 13 Feb 2026',quote:"If the US doesn't get growth rates up and control debt trajectory, there will be shocks that force a painful fiscal readjustment."}],
+   sectors:['Fixed Income','Government Policy','Emerging Markets','Banking']},
+
+  {id:'retirement',cat:'capital',confidence:'high',horizon:2,source_count:1,updated:'2026-05-14',
+   short:'Retirement Privatisation',mx:{x:67,y:32},
+   name:'Sovereign retirement system privatisation as global capital market development mechanism',
+   anchoring:"Saudi Arabia has hired BlackRock to help transition from a government-sponsored retirement system to a personal defined contribution model; Japan's Nissa account doubling drove a 2x re-rating of the Japanese stock market from October 2023 — providing a replicable proof point.",
+   why:"Sovereign debt constraints are limiting governments' ability to fund pay-as-you-go pension obligations; simultaneously, Japan's Nissa success and India's capital market growth have created a political economy argument for privatisation resonating in GCC, South Asia, and Southeast Asia.",
+   mechanisms:['Government pension assets converted to self-directed retail accounts, channelling new flows into domestic equities and alternatives','Domestic capital market depth increases, reducing sovereign reliance on foreign capital','Global asset managers win sovereign-scale mandates to design and administer national retirement infrastructure'],
+   actors:['BlackRock','Larry Fink','Kingdom of Saudi Arabia','Reliance Industries','India','Japan'],
+   impact:'BlackRock and Brookfield gain access to previously inaccessible sovereign-scale retail capital pools; domestic stock markets in GCC, India, and emerging Asia re-rate as retail flows institutionalise; asset management industry AUM expands structurally.',
+   sources:[{speaker:'Larry Fink',meta:'Milken Institute Conference — 5 May 2026',quote:"Saudi Arabia has hired BlackRock to help navigate the transition from a government-sponsored retirement system to a direct personal defined contribution plan; Japan's Nissa doubling drove a 2x stock market re-rating from October 2023."}],
+   sectors:['Asset Management','Capital Markets','Emerging Markets','Banking']},
+
+  {id:'eu-fossil',cat:'energy',confidence:'medium',horizon:2,source_count:1,updated:'2026-03-24',
+   short:'EU Energy Dependency',mx:{x:55,y:68},
+   name:'European fossil energy import dependency as geopolitical leverage vector',
+   anchoring:'Lagarde characterises Europe as the most open advanced economy with near-zero domestic fossil energy production outside renewables — making every trade or sanctions shock a dual energy-plus-trade hit unavailable to more self-sufficient economies.',
+   why:'US tariff regime and Russia energy shock have simultaneously stress-tested both vulnerabilities; the green transition is the structural fix but operates on a 10–20 year horizon, leaving a multi-year window of acute exposure.',
+   mechanisms:['LNG import dependence creates spot price exposure and geopolitical leverage for supplier nations','Energy costs flow directly into industrial input costs, compressing European manufacturing competitiveness','Renewable buildout requires imported critical minerals — substituting one dependency for another in the near term'],
+   actors:['European Commission','ECB','Christine Lagarde','Norway (NBIM)','US','Gulf LNG exporters'],
+   impact:'European heavy industry, chemicals, steel; energy-intensive manufacturing faces structural cost disadvantage vs US (cheap shale) and China (subsidised domestic energy) until renewable transition reaches scale.',
+   sources:[{speaker:'Christine Lagarde',meta:'In Good Company / NBIM — 24 Mar 2026',quote:'Europe is the most open of all advanced economies making it disproportionately exposed to trade shocks, compounded by near-total reliance on imported fossil energy outside of renewables.'}],
+   sectors:['Energy & Commodities','Manufacturing','Fixed Income','Government Policy']},
+
+  {id:'bitcoin',cat:'capital',confidence:'medium',horizon:2,source_count:1,updated:'2026-04-30',
+   short:'Bitcoin vs Gold Hedge',mx:{x:62,y:74},
+   name:'Bitcoin institutionalisation as primary inflation hedge displacing gold',
+   anchoring:"Paul Tudor Jones — a 50-year macro investor who called the 1987 crash — states Bitcoin is 'unequivocally the best inflation hedge' over gold, citing its mathematically enforced supply cap and market size now too large for state confiscation.",
+   why:'Bitcoin ETF approvals (2024) brought institutional-grade access; market cap now exceeds $2T making it comparable to gold; sovereign wealth funds and endowments are allocating; the instrument has survived multiple 80%+ drawdowns establishing a track record that institutional risk committees can underwrite.',
+   mechanisms:['Institutional allocation flow from gold ETFs and commodity mandates','Inflation expectation repricing as fiat money supply expands globally','El Salvador / emerging market sovereign adoption creating new demand base'],
+   actors:['Paul Tudor Jones','Tudor Investment Corporation','BlackRock (Bitcoin ETF)','Sovereign wealth funds','US corporate treasury allocators'],
+   impact:'Gold market (substitution at the margin from institutional inflation-hedge allocations); long-duration bond market (both are inflation proxies competing for the same risk budget); digital asset infrastructure (custody, trading, clearing).',
+   sources:[{speaker:'Paul Tudor Jones',meta:'Invest Like the Best — 28 Apr 2026',quote:'Bitcoin is unequivocally the best inflation hedge available — superior to gold because supply cap is mathematically enforced and market is too large and liquid to be confiscated or regulated away.'}],
+   sectors:['Asset Management','Equity Markets','Digital Assets','Fixed Income']},
+
+  {id:'trade-frag',cat:'fiscal',confidence:'high',horizon:3,source_count:1,updated:'2026-04-30',
+   short:'Trade Fragmentation -7%',mx:{x:75,y:24},
+   name:'Trade fragmentation permanent GDP reduction — 7% output loss in full-decoupling scenario',
+   anchoring:'IMF models show full decoupling of world into two trading blocs permanently reduces global GDP by approximately 7%, with losses concentrated in smaller open economies; Georgieva presented this at Spring Meetings 2026.',
+   why:'US-China decoupling has accelerated since 2018; Trump tariff escalation in 2025-2026 has added European trade friction; the IMF is now treating fragmentation as a structural scenario rather than a tail risk.',
+   mechanisms:['Supply chain reorientation from efficiency to resilience raises input costs structurally','Technology export controls fragment R&D and IP flows reducing global innovation productivity','Capital account restrictions emerging alongside trade restrictions reduce investment efficiency'],
+   actors:['IMF','Kristalina Georgieva','US (tariff policy)','China','EU','WTO (increasingly sidelined)'],
+   impact:'Global manufacturing value chains (reshoring cost premium); multinational corporate margins (input cost inflation and duplicate compliance); trade finance and cross-border payments infrastructure.',
+   sources:[{speaker:'Kristalina Georgieva',meta:'IMF / YouTube — 9 Apr 2026',quote:'IMF models indicate full decoupling into two trading blocs would permanently reduce global GDP by approximately 7%, with losses concentrated in smaller open economies.'}],
+   sectors:['Manufacturing','Emerging Markets','Technology','Fixed Income','Government Policy']},
+
+  {id:'solar-ev',cat:'energy',confidence:'high',horizon:3,source_count:1,updated:'2026-04-30',
+   short:'Solar/EV Displacement',mx:{x:82,y:32},
+   name:'Solar and EV learning-curve driven fossil energy demand displacement',
+   anchoring:'IEA projects solar will account for majority of all new global power capacity additions through 2030; EVs projected to exceed 50% of new car sales globally by 2030 in IEA base case — costs falling faster than any prior forecast.',
+   why:'Solar and battery costs have crossed below fossil fuel alternatives in most major markets, triggering exponential adoption curves that are now self-sustaining regardless of policy support; the tipping point was crossed in 2023-2024.',
+   mechanisms:["Learning curve: each doubling of solar/battery production reduces unit cost by ~20% (Wright's Law)",'Stranded asset risk accelerates fossil fuel divestment by institutional investors','Electricity demand growth from AI datacenters and EV charging creates new offtake anchoring renewable investment'],
+   actors:['IEA','Fatih Birol','China (dominant solar/battery manufacturer)','European utilities','Oil majors facing stranded asset risk'],
+   impact:'Upstream oil and gas (demand destruction long-term), utility sector (capacity mix transformation), automotive OEMs (ICE volume decline), battery materials supply chain (structural growth).',
+   sources:[{speaker:'Fatih Birol',meta:'In Good Company / NBIM — 1 Apr 2026',quote:'Solar is now cheapest electricity source in history in most markets; IEA projects majority of new capacity additions from solar through 2030; EVs to exceed 50% of new car sales by 2030.'}],
+   sectors:['Energy & Commodities','Manufacturing','Asset Management','Government Policy']},
+
+  {id:'eu-capital',cat:'capital',confidence:'high',horizon:3,source_count:1,updated:'2026-03-24',
+   short:'EU Capital Fragmentation',mx:{x:88,y:26},
+   name:'European capital markets fragmentation as structural AI-era competitiveness drag',
+   anchoring:'Lagarde explicitly identifies incomplete capital markets union and banking union as the key structural bottleneck preventing European firms from scaling at AI-required speed — no single European firm has matched US hyperscaler investment pace.',
+   why:'AI infrastructure investment cycles require rapid, large-scale capital deployment; fragmented national capital markets force European firms to cross-border fund in US markets or accept smaller balance sheets, creating a structural funding disadvantage that compounds as AI capex requirements grow.',
+   mechanisms:['28 distinct national regulatory regimes for capital markets limiting cross-border equity flows','Absence of a unified European safe asset limits ECB\'s tools and sovereign spread dynamics','Banking union incompleteness prevents pan-European bank consolidation needed for large-ticket lending'],
+   actors:['ECB','European Commission','Christine Lagarde','European Parliament'],
+   impact:'European tech, industrial, and energy-transition sectors; firms needing >€500m equity raises face structurally higher costs and slower execution than US or Chinese peers, compounding over a 5–10 year AI investment cycle.',
+   sources:[{speaker:'Christine Lagarde',meta:'In Good Company / NBIM — 24 Mar 2026',quote:"Europe's next competitive leap requires completing the capital markets union and the banking union — fragmented national capital markets remain a structural drag on European firms' ability to scale and invest at the pace AI requires."}],
+   sectors:['Capital Markets','Banking','Technology','Government Policy']}
+];
+
+const sectorMap=[
+  {name:'Fixed Income',forceIds:['ecb-hike','fed-transition','fed-qt','cb-independence','sovereign-debt','us-fiscal','trade-frag','bitcoin','insurance','eu-fossil']},
+  {name:'Equity Markets',forceIds:['ai-bubble','us-fiscal','ib-cycle','bitcoin','fed-transition']},
+  {name:'Banking',forceIds:['relational','eu-capital','ib-cycle','cb-independence','sovereign-debt','fed-qt','retirement']},
+  {name:'Energy & Commodities',forceIds:['middle-east','eu-fossil','solar-ev','ecb-hike']},
+  {name:'Technology',forceIds:['ai-bubble','k-economy','founder-mode','trade-frag','relational','eu-capital']},
+  {name:'M&A / Private Equity',forceIds:['ib-cycle','k-economy','relational','fed-transition']},
+  {name:'Asset Management',forceIds:['retirement','bitcoin','insurance','k-economy','solar-ev','ai-bubble']},
+  {name:'Manufacturing',forceIds:['trade-frag','eu-fossil','solar-ev','k-economy']},
+  {name:'Real Estate',forceIds:['fed-qt','fed-transition','ecb-hike']},
+  {name:'Emerging Markets',forceIds:['trade-frag','sovereign-debt','retirement','middle-east','fed-qt']},
+  {name:'Capital Markets',forceIds:['eu-capital','retirement','ib-cycle']},
+  {name:'Insurance',forceIds:['insurance','middle-east']},
+  {name:'Corporate Strategy',forceIds:['founder-mode','k-economy','relational']},
+  {name:'Government Policy',forceIds:['cb-independence','sovereign-debt','trade-frag','eu-fossil','solar-ev','eu-capital','us-fiscal']}
+].sort((a,b)=>b.forceIds.length-a.forceIds.length);
+
+// ── Helpers ──
+function fmtDate(d){const[y,m,dd]=d.split('-');return `${parseInt(dd)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(m)-1]} ${y}`}
+function catColor(cat){return CATS[cat]?.color||'#888'}
+function getForce(id){return forces.find(f=>f.id===id)}
+
+let selectedId=null;
+
+function openDetail(force,fromMatrix=false){
+  selectedId=force.id;
+  document.getElementById('d-title').textContent=force.name;
+  const badges=document.getElementById('d-badges');
+  badges.innerHTML=`
+    <span class="badge b-cat" data-cat="${force.cat}">${CATS[force.cat].label}</span>
+    <span class="badge ${force.confidence==='high'?'b-high':'b-med'}">${force.confidence==='high'?'High confidence':'Medium confidence'}</span>
+    <span class="badge b-dim">${HORIZONS[force.horizon]}</span>
+    <span class="badge b-dim">${fmtDate(force.updated)}</span>
+    ${force.source_count>1?`<span class="badge b-dim">${force.source_count} sources</span>`:''}
+  `;
+  const body=document.getElementById('d-body');
+  body.innerHTML=`
+    <div class="ds"><div class="ds-lbl">Anchoring statistic</div><div class="ds-stat">${force.anchoring}</div></div>
+    <div class="ds-div"></div>
+    <div class="ds"><div class="ds-lbl">Why now</div><div class="ds-text">${force.why}</div></div>
+    <div class="ds-div"></div>
+    <div class="ds"><div class="ds-lbl">Mechanisms</div><ul class="mech-list">${force.mechanisms.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+    <div class="ds-div"></div>
+    <div class="ds"><div class="ds-lbl">Visible actors</div><div class="actor-chips">${force.actors.map(a=>`<span class="actor-chip">${a}</span>`).join('')}</div></div>
+    <div class="ds-div"></div>
+    <div class="ds"><div class="ds-lbl">Value chain impact</div><div class="impact-box">${force.impact}</div></div>
+    <div class="ds-div"></div>
+    <div class="ds"><div class="ds-lbl">Source evidence</div>${force.sources.map(s=>`<div class="src-item"><div class="src-speaker">${s.speaker}</div><div class="src-meta">${s.meta}</div><div class="src-quote">"${s.quote}"</div></div>`).join('')}</div>
+    ${!fromMatrix?`<button class="see-matrix-btn" onclick="goToMatrix('${force.id}')">View in strategy matrix →</button>`:''}
+  `;
+  document.getElementById('detail').classList.add('open');
+  document.getElementById('body').classList.add('open');
+  // highlight selected card
+  document.querySelectorAll('.fcard,.signal-card,.mxb,.sector-force-item').forEach(el=>{
+    el.classList.toggle('sel',el.dataset.id===force.id);
+  });
+  document.querySelectorAll('.mxb').forEach(el=>{
+    el.classList.toggle('sel',el.dataset.id===force.id);
+  });
+}
+
+function closeDetail(){
+  document.getElementById('detail').classList.remove('open');
+  document.getElementById('body').classList.remove('open');
+  selectedId=null;
+  document.querySelectorAll('.fcard,.signal-card,.mxb,.sector-force-item').forEach(el=>el.classList.remove('sel'));
+}
+
+function goToMatrix(id){
+  switchTab('matrix');
+  setTimeout(()=>{
+    const bubble=document.querySelector(`.mxb[data-id="${id}"]`);
+    if(bubble){
+      document.querySelectorAll('.mxb').forEach(b=>b.classList.remove('sel'));
+      bubble.classList.add('sel');
+      bubble.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  },100);
+}
+
+// ── OVERVIEW ──
+function renderOverview(){
+  // Category bars
+  const counts={monetary:0,fiscal:0,ai:0,energy:0,capital:0};
+  forces.forEach(f=>counts[f.cat]++);
+  const maxC=Math.max(...Object.values(counts));
+  document.getElementById('cat-bars').innerHTML=Object.entries(CATS).map(([k,v])=>`
+    <div class="cat-bar-item" onclick="filterAndGo('${k}')">
+      <div class="cat-bar-top">
+        <div class="cat-dot" style="background:${v.color}"></div>
+        <span class="cat-name">${v.label}</span>
+        <span class="cat-count">${counts[k]}</span>
+      </div>
+      <div class="cat-track"><div class="cat-fill" style="background:${v.color};width:${(counts[k]/maxC*100).toFixed(0)}%"></div></div>
+    </div>
+  `).join('');
+
+  // Horizon bars
+  const hCounts=[0,0,0,0];
+  forces.forEach(f=>hCounts[f.horizon]++);
+  const maxH=Math.max(...hCounts);
+  const hColors=['#c41a1a','#d97706','#2563eb','#6b7280'];
+  document.getElementById('horizon-bars').innerHTML=HORIZONS.map((h,i)=>`
+    <div class="cat-bar-item">
+      <div class="cat-bar-top">
+        <div class="cat-dot" style="background:${hColors[i]}"></div>
+        <span class="cat-name">${h}</span>
+        <span class="cat-count">${hCounts[i]}</span>
+      </div>
+      <div class="cat-track"><div class="cat-fill" style="background:${hColors[i]};width:${(hCounts[i]/maxH*100).toFixed(0)}%"></div></div>
+    </div>
+  `).join('');
+
+  // Urgent signals (horizon 0 + 1)
+  const urgent=forces.filter(f=>f.horizon<=1).sort((a,b)=>a.horizon-b.horizon||b.source_count-a.source_count);
+  document.getElementById('urgent-signals').innerHTML=urgent.map(f=>`
+    <div class="signal-card" data-cat="${f.cat}" data-id="${f.id}" onclick="openDetail(getForce('${f.id}'))">
+      <div class="signal-name">${f.name}</div>
+      <div class="signal-stat">${f.anchoring}</div>
+      <div class="signal-ft">
+        <span class="badge ${f.confidence==='high'?'b-high':'b-med'}">${f.confidence}</span>
+        <span class="badge b-dim">${HORIZONS[f.horizon]}</span>
+        <span class="badge b-dim">${fmtDate(f.updated)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Recent signals (latest by date, not already in urgent)
+  const recent=forces.filter(f=>f.horizon>1).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,4);
+  document.getElementById('recent-signals').innerHTML=recent.map(f=>`
+    <div class="signal-card" data-cat="${f.cat}" data-id="${f.id}" onclick="openDetail(getForce('${f.id}'))">
+      <div class="signal-name">${f.name}</div>
+      <div class="signal-stat">${f.anchoring}</div>
+      <div class="signal-ft">
+        <span class="badge ${f.confidence==='high'?'b-high':'b-med'}">${f.confidence}</span>
+        <span class="badge b-dim">${HORIZONS[f.horizon]}</span>
+        <span class="badge b-dim">${fmtDate(f.updated)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterAndGo(cat){
+  switchTab('forces');
+  setTimeout(()=>{
+    document.querySelectorAll('.chip').forEach(c=>{
+      c.classList.toggle('active',c.dataset.cat===cat||(cat==='all'&&c.dataset.cat==='all'));
+    });
+    renderForces(cat,'recent','');
+  },50);
+}
+
+// ── MATRIX ──
+function renderMatrix(){
+  // Legend
+  const lg=document.getElementById('mx-legend');
+  lg.innerHTML=Object.entries(CATS).map(([k,v])=>`
+    <div class="mx-leg-item"><div class="mx-leg-dot" style="background:${v.color}"></div>${v.label}</div>
+  `).join('')+`
+    <div class="mx-leg-size">
+      <div class="mx-leg-item"><div class="mx-leg-dot" style="width:10px;height:10px;background:var(--t3)"></div>1 source</div>
+      <div class="mx-leg-item"><div class="mx-leg-dot" style="width:15px;height:15px;background:var(--t3)"></div>2 sources</div>
+    </div>
+  `;
+
+  // Bubbles
+  const cont=document.getElementById('mx-container');
+  // remove old bubbles
+  cont.querySelectorAll('.mxb').forEach(b=>b.remove());
+  forces.forEach(f=>{
+    const size=f.source_count>1?15:10;
+    const b=document.createElement('div');
+    b.className='mxb';
+    b.dataset.id=f.id;
+    b.style.left=f.mx.x+'%';
+    b.style.top=f.mx.y+'%';
+    b.innerHTML=`<div class="mxb-dot" style="width:${size}px;height:${size}px;background:${catColor(f.cat)}"></div><div class="mxb-lbl">${f.short}</div>`;
+    b.addEventListener('click',()=>openDetail(f,true));
+    b.title=f.name;
+    cont.appendChild(b);
+  });
+}
+
+// ── SECTORS ──
+let activeSector=null;
+function renderSectors(){
+  const max=sectorMap[0].forceIds.length;
+  document.getElementById('sector-list').innerHTML=sectorMap.map((s,i)=>`
+    <div class="sector-item" data-sector="${i}" onclick="selectSector(${i})">
+      <div class="sector-top">
+        <span class="sector-name">${s.name}</span>
+        <span class="sector-n">${s.forceIds.length}</span>
+      </div>
+      <div class="sector-track"><div class="sector-fill" style="width:${(s.forceIds.length/max*100).toFixed(0)}%"></div></div>
+    </div>
+  `).join('');
+}
+
+function selectSector(idx){
+  document.querySelectorAll('.sector-item').forEach((el,i)=>el.classList.toggle('active',i===idx));
+  const s=sectorMap[idx];
+  const forcesInSector=s.forceIds.map(id=>getForce(id)).filter(Boolean);
+  document.getElementById('sector-detail').innerHTML=`
+    <div class="sector-detail-title">${s.name}</div>
+    <div class="sector-detail-sub">${forcesInSector.length} force${forcesInSector.length!==1?'s':''} affecting this sector</div>
+    <div class="sector-force-list">
+      ${forcesInSector.map(f=>`
+        <div class="sector-force-item" data-cat="${f.cat}" data-id="${f.id}" onclick="openDetail(getForce('${f.id}'))">
+          <div class="sfi-name">${f.name}</div>
+          <div class="sfi-ft">
+            <span class="badge ${f.confidence==='high'?'b-high':'b-med'}">${f.confidence}</span>
+            <span class="badge b-dim">${HORIZONS[f.horizon]}</span>
+            <span class="badge b-cat" data-cat="${f.cat}">${CATS[f.cat].label}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ── ALL FORCES ──
+let currentFilter='all', currentSort='recent', currentSearch='';
+
+function renderForces(filter=currentFilter,sort=currentSort,search=currentSearch){
+  currentFilter=filter; currentSort=sort; currentSearch=search;
+  let list=[...forces];
+  if(filter!=='all') list=list.filter(f=>f.cat===filter);
+  if(search){
+    const q=search.toLowerCase();
+    list=list.filter(f=>
+      f.name.toLowerCase().includes(q)||
+      f.anchoring.toLowerCase().includes(q)||
+      f.why.toLowerCase().includes(q)||
+      f.actors.join(' ').toLowerCase().includes(q)||
+      f.impact.toLowerCase().includes(q)
+    );
+  }
+  if(sort==='recent') list.sort((a,b)=>b.updated.localeCompare(a.updated));
+  else if(sort==='confidence') list.sort((a,b)=>(a.confidence==='high'?0:1)-(b.confidence==='high'?0:1));
+  else if(sort==='horizon') list.sort((a,b)=>a.horizon-b.horizon);
+  else list.sort((a,b)=>a.name.localeCompare(b.name));
+
+  const grid=document.getElementById('fgrid');
+  if(!list.length){grid.innerHTML='<div class="no-res">No forces match your search.</div>';return;}
+  grid.innerHTML=list.map(f=>`
+    <div class="fcard" data-cat="${f.cat}" data-id="${f.id}" onclick="openDetail(getForce('${f.id}'))">
+      <div class="fcard-hd">
+        <div class="fcard-name">${f.name}</div>
+        <span class="badge ${f.confidence==='high'?'b-high':'b-med'}">${f.confidence}</span>
+      </div>
+      <div class="fcard-stat">${f.anchoring}</div>
+      <div class="fcard-ft">
+        <span class="badge b-cat" data-cat="${f.cat}">${CATS[f.cat].label}</span>
+        <span class="badge b-dim">${HORIZONS[f.horizon]}</span>
+        <span class="badge b-dim">${fmtDate(f.updated)}</span>
+        ${f.source_count>1?`<span class="badge b-dim">${f.source_count} sources</span>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildChips(){
+  const chips=document.getElementById('chips');
+  const entries=[['all','All (19)'],...Object.entries(CATS).map(([k,v])=>[k,v.label])];
+  chips.innerHTML=entries.map(([k,v])=>`<button class="chip${k==='all'?' active':''}" data-cat="${k}">${v}</button>`).join('');
+  chips.querySelectorAll('.chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      chips.querySelectorAll('.chip').forEach(cc=>cc.classList.remove('active'));
+      c.classList.add('active');
+      renderForces(c.dataset.cat,currentSort,currentSearch);
+    });
+  });
+}
+
+// ── TABS ──
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  if(name==='matrix') renderMatrix();
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>switchTab(t.dataset.tab));
+});
+
+document.getElementById('d-close').addEventListener('click',closeDetail);
+document.getElementById('search').addEventListener('input',e=>renderForces(currentFilter,currentSort,e.target.value));
+document.getElementById('sort-sel').addEventListener('change',e=>renderForces(currentFilter,e.target.value,currentSearch));
+
+// ── INIT ──
+renderOverview();
+buildChips();
+renderForces();
+renderSectors();
+</script>
+</body>
+</html>

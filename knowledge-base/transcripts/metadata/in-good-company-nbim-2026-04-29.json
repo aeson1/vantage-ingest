@@ -1,0 +1,52 @@
+{
+  "id": "in-good-company-nbim-2026-04-29",
+  "source_id": "in-good-company-nbim",
+  "title": "Live podcast with Jamie Dimon \u2013 CEO of JPMorgan Chase | In Good Company",
+  "url": "https://www.youtube.com/watch?v=m5THZW1HR5s",
+  "published_date": "2026-04-29",
+  "speakers": [
+    "Nicolai Tangen",
+    "Jamie Dimon"
+  ],
+  "duration_minutes": 62,
+  "topics": [
+    "banking",
+    "AI",
+    "geopolitics",
+    "leadership",
+    "capital allocation",
+    "organizational design"
+  ],
+  "transcript_quality": "full",
+  "speaker_labels": "inferred",
+  "summary": "Jamie Dimon discussed JPMorgan Chase's operational philosophy at NBIM's Oslo Investment Conference, emphasising the firm's global relationship network as a neural-network-like moat that AI cannot replicate in the near term. He articulated a view on revenue and expense quality \u2014 distinguishing good from bad revenues and capitalising software investment \u2014 and described the importance of small, Navy SEAL-style teams operating with full authorization alongside the broader institutional machine.",
+  "key_claims": [
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "JPMorgan's global client network operates like a neural network \u2014 any banker globally can instantly access colleagues with local knowledge, balance sheet, and product expertise to serve a client \u2014 and this relational fabric cannot be replicated by AI, at least not for a long time.",
+      "timestamp_approx": "00:24:00",
+      "topic_tag": "AI"
+    },
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "Not all revenues are good revenues; firms should distinguish between good and bad business, because bad revenues always exact a future cost \u2014 quality of revenue is as important as quantum.",
+      "timestamp_approx": "00:47:00",
+      "topic_tag": "capital allocation"
+    },
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "Small teams fully authorized and dedicated to specific missions \u2014 like Navy SEALs \u2014 must coexist with the broader institution; the best organisations combine disciplined execution at the small-team level with institutional-scale resources.",
+      "timestamp_approx": "00:28:00",
+      "topic_tag": "organizational design"
+    },
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "Software investment should be capitalised and depreciated rather than treated as an operating expense, and management teams should think carefully about which expenditures represent genuine investment versus recurring operating costs.",
+      "timestamp_approx": "00:51:00",
+      "topic_tag": "capital allocation"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-14T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/in-good-company-nbim-2026-04-29.md"
+}

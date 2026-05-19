@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Raw VTT caption files (parsed into .md — keep only the clean transcripts)
+knowledge-base/transcripts/raw/*.vtt
+knowledge-base/transcripts/raw/*.en.vtt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Logs — keep the log file but not OS noise
+*.log.bak
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Secrets (never commit keys)
+.env
+.env.local
+secrets.sh
+
+# Obsidian workspace state (local only — not worth syncing)
+knowledge-base/.obsidian/workspace.json
+knowledge-base/.obsidian/workspace-mobile.json

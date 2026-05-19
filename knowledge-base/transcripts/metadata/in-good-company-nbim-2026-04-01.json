@@ -1,0 +1,54 @@
+{
+  "id": "in-good-company-nbim-2026-04-01",
+  "source_id": "in-good-company-nbim",
+  "title": "Fatih Birol: Global Energy Under Pressure, Europe's Mistakes and the Age of Electricity",
+  "url": "https://www.youtube.com/watch?v=7FeZdfntWsY",
+  "published_date": "2026-04-01",
+  "speakers": [
+    "Nicolai Tangen",
+    "Fatih Birol"
+  ],
+  "duration_minutes": 42,
+  "market": "global",
+  "topics": [
+    "energy",
+    "energy transition",
+    "geopolitics",
+    "oil",
+    "electricity",
+    "Europe",
+    "IEA"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Tangen interviews IEA Executive Director Fatih Birol on the global energy security crisis, Europe's structural dependence on imported fossil fuels, the accelerating electricity transition driven by solar and EVs, and the geopolitical risks from Middle East conflict and US policy shifts. Birol argues the age of electricity is arriving faster than most governments are prepared for, while Europe has made systematic policy mistakes in delaying diversification.",
+  "key_claims": [
+    {
+      "speaker": "Fatih Birol",
+      "claim": "Solar is now the cheapest source of electricity in history in most markets \u2014 the IEA projects it will account for the majority of all new power capacity additions globally through 2030, making the energy transition irreversible regardless of policy headwinds.",
+      "timestamp_approx": "00:08:00",
+      "topic_tag": "energy transition"
+    },
+    {
+      "speaker": "Fatih Birol",
+      "claim": "Europe made a critical strategic error by remaining dependent on Russian gas long after the geopolitical warning signs were clear \u2014 the continent is now paying a structural competitiveness penalty in energy costs that will persist for years.",
+      "timestamp_approx": "00:14:00",
+      "topic_tag": "European energy"
+    },
+    {
+      "speaker": "Fatih Birol",
+      "claim": "The Middle East conflict and potential disruptions to Strait of Hormuz oil flows represent the most acute near-term energy security risk globally \u2014 a major disruption would push oil prices to levels not seen since 2008.",
+      "timestamp_approx": "00:22:00",
+      "topic_tag": "geopolitics"
+    },
+    {
+      "speaker": "Fatih Birol",
+      "claim": "EV adoption is following a solar-like learning curve \u2014 costs are falling faster than any forecast predicted, and the IEA now projects EVs will represent over 50% of new car sales globally by 2030 in its base case.",
+      "timestamp_approx": "00:31:00",
+      "topic_tag": "electrification"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-04-30T18:40:14Z",
+  "transcript_file": "knowledge-base/transcripts/raw/in-good-company-nbim-2026-04-01.md"
+}

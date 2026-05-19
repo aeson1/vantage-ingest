@@ -1,0 +1,38 @@
+{
+  "id": "bloomberg-markets-youtube-2026-05-12",
+  "source_id": "bloomberg-markets-youtube",
+  "title": "JPMorgan's Dimon Sees Too Much Exuberance in Markets",
+  "url": "https://www.youtube.com/watch?v=OtaVQ2ToOg0",
+  "published_date": "2026-05-12",
+  "speakers": [
+    "Jamie Dimon"
+  ],
+  "duration_minutes": 5,
+  "topics": [
+    "markets",
+    "inflation",
+    "AI CapEx",
+    "geopolitics",
+    "macro"
+  ],
+  "transcript_quality": "partial",
+  "speaker_labels": "single_speaker",
+  "summary": "Jamie Dimon warned that markets are displaying 'too much exuberance' by discounting Middle East conflict resolution too optimistically while underestimating the inflation risk from AI-driven CapEx. He raised the specific concern that AI CapEx may create inflation before it creates productivity, reversing the conventional assumption that capital investment is inherently disinflationary.",
+  "key_claims": [
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "Markets are too optimistic about Middle East resolution and are overlooking inflation risks \u2014 displaying a level of exuberance inconsistent with the underlying geopolitical and economic uncertainty.",
+      "timestamp_approx": "00:01:00",
+      "topic_tag": "markets"
+    },
+    {
+      "speaker": "Jamie Dimon",
+      "claim": "AI CapEx may create inflation before it creates productivity \u2014 a specific sequence risk that market participants are not pricing; Dimon is uncertain which comes first.",
+      "timestamp_approx": "00:04:00",
+      "topic_tag": "AI"
+    }
+  ],
+  "forces_candidate": true,
+  "ingested_at": "2026-05-17T10:00:00Z",
+  "transcript_file": "knowledge-base/transcripts/raw/bloomberg-markets-youtube-2026-05-12.md"
+}

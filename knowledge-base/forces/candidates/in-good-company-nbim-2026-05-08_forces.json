@@ -1,0 +1,26 @@
+{
+  "source_transcript_id": "in-good-company-nbim-2026-05-08",
+  "extracted_at": "2026-05-18T18:41:14Z",
+  "candidates": [
+    {
+      "force_name": "Enterprise data sovereignty as structural constraint preventing full public-cloud migration and sustaining hybrid infrastructure demand",
+      "anchoring_statistic": "IBM bet on data sovereignty as a structural constraint in 2019 \u2014 pre-ChatGPT \u2014 and has since rebuilt ~50% of revenue in hybrid cloud and AI software; enterprise clients are proving this conviction correct by maintaining on-premise and private cloud workloads",
+      "why_now": "AI proliferation is intensifying data sovereignty concerns rather than resolving them; enterprises processing sensitive customer, financial, and IP data face regulatory and competitive pressure not to trust single public cloud providers",
+      "mechanisms": [
+        "National regulatory frameworks requiring data residency (GDPR, sector-specific rules) create structural demand for hybrid cloud",
+        "AI workloads creating new data sovereignty surface \u2014 training data, inference output, and model weights all require jurisdiction-specific control",
+        "Post-pandemic geopolitical fragmentation increasing enterprise risk aversion about single-provider cloud dependency"
+      ],
+      "visible_actors": [
+        "IBM",
+        "Hyperscalers (AWS, Azure, GCP)",
+        "European regulators",
+        "Enterprise CIOs"
+      ],
+      "value_chain_impact": "Sustained demand for hybrid cloud infrastructure, managed services, and consulting in regulated industries (finance, healthcare, government); hyperscaler pure-cloud growth faces structural ceiling in B2B enterprise",
+      "source_speaker": "Arvind Krishna",
+      "source_claim": "IBM's hybrid cloud bet was based on the conviction that sovereignty would remain important for many years \u2014 enterprises will not trust a single public cloud provider with all their data",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "source_transcript_id": "odd-lots-bloomberg-2026-05-15",
+  "extracted_at": "2026-05-18T18:41:14Z",
+  "candidates": [
+    {
+      "force_name": "Fiscal dominance rendering central bank inflation-fighting capacity structurally impaired across OECD democracies",
+      "anchoring_statistic": "US budget deficit reached 6% of GDP in Trump's first term pre-Covid \u2014 before any emergency spending \u2014 establishing fiscal expansion as a structural baseline, not a cyclical response",
+      "why_now": "Democratic governments have demonstrated they cannot unwind fiscal expansion after hitting capacity constraints; the post-Covid attempt to tighten proved politically unsustainable, establishing fiscal dominance as the new regime",
+      "mechanisms": [
+        "Electoral cycle prevents fiscal contraction when capacity constraints hit \u2014 governments 'congenitally incapable' of unwinding helicopter money",
+        "QE asset price inflation drove inter-generational inequality, generating populist political pressure for continued fiscal expansion",
+        "Ice Age/secular stagnation thesis inverted: bond yields structurally higher as fiscal dominance prices in sustained inflation premium"
+      ],
+      "visible_actors": [
+        "US Treasury",
+        "Federal Reserve",
+        "European governments",
+        "SocGen (Albert Edwards)"
+      ],
+      "value_chain_impact": "Long-duration sovereign bond holders face structural repricing; central bank credibility as inflation anchor undermined; financial companies reliant on low-rate assumptions face model risk",
+      "source_speaker": "Albert Edwards",
+      "source_claim": "Democratically elected governments are congenitally incapable of unwinding fiscal expansion once capacity constraints are hit \u2014 making double-digit inflation the base case for the next cycle",
+      "confidence": "high"
+    },
+    {
+      "force_name": "QE-driven asset price inflation as structural root of populist fiscal pressure",
+      "anchoring_statistic": "QE created enormous inflation in housing and financial assets while consumer prices stayed subdued through 2020; inter-generational wealth gap widened structurally across the US and Europe during 2010-2020",
+      "why_now": "The political backlash from asset price inflation \u2014 younger generations locked out of property ownership, perceived inequality \u2014 is now the primary driver of the fiscal expansion that is re-creating consumer price inflation",
+      "mechanisms": [
+        "Asset owners benefited disproportionately from QE; non-asset owners organised politically via populism",
+        "Populist governments across OECD responding with fiscal expansion (helicopter money, tax cuts) that validates the inflation those governments promised to fight"
+      ],
+      "visible_actors": [
+        "Central banks (Fed, ECB, BoE)",
+        "Younger voter cohorts",
+        "Asset managers exposed to long-duration bonds"
+      ],
+      "value_chain_impact": "Real estate and equity valuations face structural headwind as the populist backlash removes the policy support that created them; financial sector exposed to repricing of long-duration assets",
+      "source_speaker": "Albert Edwards",
+      "source_claim": "QE created loads of inflation but in asset prices \u2014 housing, financial assets \u2014 which caused inter-generational inequality and is the structural root of the populism now reshaping fiscal policy",
+      "confidence": "medium"
+    }
+  ]
+}

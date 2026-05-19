@@ -1,0 +1,377 @@
+sources:
+
+  # ─────────────────────────────────────────────
+  # EXISTING SOURCES
+  # ─────────────────────────────────────────────
+
+  - id: in-good-company-nbim
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/in-good-company-with-nicolai-tangen/id1614211565
+    name: "In Good Company with Nicolai Tangen"
+    speakers: [Nicolai Tangen]
+    topics: [macro, investing, leadership, geopolitics, asset management]
+    market: global          # Norwegian SWF lens but guests and topics are explicitly global
+    priority: high
+    last_checked: "2026-04-30"
+
+  - id: ecb-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@EuropeanCentralBank
+    name: "European Central Bank"
+    speakers: [Christine Lagarde]
+    topics: [monetary policy, inflation, ECB, eurozone]
+    market: europe
+    priority: high
+    last_checked: null
+
+  - id: wef-davos
+    type: youtube_playlist
+    url: https://www.youtube.com/@wef/playlists
+    name: "World Economic Forum – Davos"
+    speakers: []
+    topics: [geopolitics, macro, energy transition, AI, trade]
+    market: global
+    priority: high
+    last_checked: null
+
+  # ─────────────────────────────────────────────
+  # PODCASTS — MACRO & MARKETS
+  # ─────────────────────────────────────────────
+
+  - id: odd-lots-bloomberg
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/odd-lots/id1056200096
+    name: "Odd Lots (Bloomberg)"
+    speakers: [Joe Weisenthal, Tracy Alloway]
+    topics: [macro, markets, rates, monetary policy, commodities, fintech]
+    market: us              # US-anchored but regularly covers Europe/EM macro dynamics
+    priority: high
+    last_checked: null
+    notes: "Best-in-class macro podcast — weekly deep dives with top practitioners and academics"
+
+  - id: merryn-talks-money-ft
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/merryn-talks-money/id1658188997
+    name: "Merryn Talks Money (FT)"
+    speakers: [Merryn Somerset Webb]
+    topics: [macro, markets, investing, personal finance, UK economy]
+    market: uk              # FT / UK lens; strong on UK policy, gilts, cost of living
+    priority: medium
+    last_checked: null
+
+  - id: goldman-exchanges
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/exchanges-at-goldman-sachs/id1361215895
+    name: "Exchanges at Goldman Sachs"
+    speakers: []
+    topics: [macro, markets, corporate strategy, ESG, geopolitics, banking]
+    market: us              # Goldman POV; US-centric framing even on global topics
+    priority: high
+    last_checked: null
+    notes: "Goldman partners + external leaders on markets and strategy; strong signal density"
+
+  - id: masters-in-business-bloomberg
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/masters-in-business/id730188152
+    name: "Masters in Business (Bloomberg / Barry Ritholtz)"
+    speakers: [Barry Ritholtz]
+    topics: [asset management, macro, investing, behavioural finance, corporate strategy]
+    market: us
+    priority: high
+    last_checked: null
+
+  # ─────────────────────────────────────────────
+  # PODCASTS — ASSET MANAGEMENT & ALLOCATORS
+  # ─────────────────────────────────────────────
+
+  - id: invest-like-the-best
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/invest-like-the-best-with-patrick-oshaughnessy/id1154105909
+    name: "Invest Like the Best (Colossus)"
+    speakers: [Patrick O'Shaughnessy]
+    topics: [asset management, private equity, venture capital, capital allocation, investing frameworks]
+    market: us              # US allocator/operator network; guest list skews heavily US
+    priority: high
+    last_checked: null
+    notes: "High-signal allocator and operator interviews; strong for investment thesis development"
+
+  - id: capital-allocators
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/capital-allocators/id1252507127
+    name: "Capital Allocators (Ted Seides)"
+    speakers: [Ted Seides]
+    topics: [asset management, endowments, sovereign wealth, portfolio construction, manager selection]
+    market: global          # Guests include non-US SWFs, pensions, and endowments
+    priority: high
+    last_checked: null
+    notes: "CIOs of major endowments, pensions, SWFs — deep allocator perspectives"
+
+  - id: acquired-podcast
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/acquired/id1050462261
+    name: "Acquired"
+    speakers: [Ben Gilbert, David Rosenthal]
+    topics: [corporate strategy, M&A, business history, competitive dynamics, capital allocation]
+    market: global          # Company subjects are global; analytical lens is US but broadly applicable
+    priority: high
+    last_checked: null
+    notes: "Deep-dive company histories; excellent for structural analysis of industry dynamics"
+
+  # ─────────────────────────────────────────────
+  # PODCASTS — BANKING, FINTECH & REGULATION
+  # ─────────────────────────────────────────────
+
+  - id: bank-underground-boe
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/bank-underground/id1441554855
+    name: "Bank Underground (Bank of England)"
+    speakers: []
+    topics: [banking regulation, financial stability, monetary policy, fintech, systemic risk]
+    market: uk              # BoE research staff; UK regulatory and sterling market focus
+    priority: medium
+    last_checked: null
+
+  - id: bis-research-podcast
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/bis-research-podcast/id1605770990
+    name: "BIS Research Podcast"
+    speakers: []
+    topics: [financial stability, monetary policy, global banking, cross-border capital flows, CBDC]
+    market: global          # BIS mandate is explicitly cross-border and multilateral
+    priority: medium
+    last_checked: null
+    notes: "Bank for International Settlements — high-quality research translated for practitioners"
+
+  # ─────────────────────────────────────────────
+  # YOUTUBE CHANNELS
+  # ─────────────────────────────────────────────
+
+  - id: bloomberg-markets-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@BloombergMarkets
+    name: "Bloomberg Markets and Finance"
+    speakers: []
+    topics: [macro, markets, rates, equities, FX, commodities, central banks]
+    market: us              # Bloomberg editorial lens is US-first; European coverage is secondary
+    priority: high
+    last_checked: null
+    notes: "Focus on interviews with CIOs, strategists, and policymakers — skip daily market recaps"
+
+  - id: ft-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@FinancialTimes
+    name: "Financial Times"
+    speakers: []
+    topics: [macro, geopolitics, corporate strategy, banking, fintech, ESG]
+    market: europe          # FT editorial lens is London/Europe-first, strong on City of London
+    priority: high
+    last_checked: null
+
+  - id: cfa-institute-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@CFAInstitute
+    name: "CFA Institute"
+    speakers: []
+    topics: [asset management, investing frameworks, ethics, market structure, portfolio construction]
+    market: global          # CFA has global membership; content covers US, Europe, Asia
+    priority: medium
+    last_checked: null
+
+  - id: federal-reserve-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@FederalReserve
+    name: "Federal Reserve"
+    speakers: [Jerome Powell]
+    topics: [monetary policy, US economy, financial stability, rates, banking regulation]
+    market: us
+    priority: high
+    last_checked: null
+
+  - id: imf-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@IMFNews
+    name: "International Monetary Fund"
+    speakers: [Kristalina Georgieva]
+    topics: [global economy, sovereign debt, emerging markets, financial stability, trade]
+    market: global
+    priority: high
+    last_checked: null
+
+  # ─────────────────────────────────────────────
+  # CONFERENCE PLAYLISTS
+  # ─────────────────────────────────────────────
+
+  - id: milken-institute-conference
+    type: youtube_playlist
+    url: https://www.youtube.com/@milkeninstitute/playlists
+    name: "Milken Institute Global Conference"
+    speakers: []
+    topics: [macro, asset management, corporate strategy, fintech, geopolitics, healthcare finance]
+    market: us              # Beverly Hills venue; US policy and capital markets framing dominates
+    priority: high
+    last_checked: null
+    notes: "Annual May conference — top-tier CEOs, CIOs, policymakers; very high signal density"
+
+  - id: salt-conference
+    type: youtube_playlist
+    url: https://www.youtube.com/@SALTConference/playlists
+    name: "SALT Conference"
+    speakers: []
+    topics: [macro, hedge funds, geopolitics, alternative investments, technology]
+    market: us              # US hedge fund / alternatives community; some international macro
+    priority: medium
+    last_checked: null
+
+  - id: sohn-conference
+    type: youtube_playlist
+    url: https://www.youtube.com/@SohnConference/playlists
+    name: "Sohn Investment Conference"
+    speakers: []
+    topics: [equities, investment ideas, hedge funds, macro, short selling]
+    market: us              # New York; US equity and macro theses from top hedge funds
+    priority: medium
+    last_checked: null
+    notes: "Activist and long/short equity managers presenting live investment theses"
+
+  - id: cfa-institute-annual
+    type: youtube_playlist
+    url: https://www.youtube.com/@CFAInstitute/playlists
+    name: "CFA Institute Annual Conference"
+    speakers: []
+    topics: [asset management, markets, portfolio construction, investment frameworks]
+    market: global
+    priority: medium
+    last_checked: null
+
+  - id: berkshire-annual-meeting
+    type: youtube_playlist
+    url: https://www.youtube.com/results?search_query=berkshire+hathaway+annual+meeting
+    name: "Berkshire Hathaway Annual Meeting"
+    speakers: [Warren Buffett, Charlie Munger, Greg Abel]
+    topics: [capital allocation, corporate strategy, insurance, banking, long-term investing]
+    market: us
+    priority: high
+    last_checked: null
+    notes: "Annual Omaha meeting Q&A — exceptional depth on capital allocation and business quality"
+
+  # ─────────────────────────────────────────────
+  # INTERVIEW & ARTICLE PAGES
+  # ─────────────────────────────────────────────
+
+  - id: mckinsey-global-institute
+    type: webpage
+    url: https://www.mckinsey.com/mgi/overview
+    name: "McKinsey Global Institute"
+    speakers: []
+    topics: [macro, productivity, labour markets, AI, corporate strategy, financial services]
+    market: global          # MGI publishes global research; sector reports span US, Europe, Asia
+    priority: high
+    last_checked: null
+    notes: "MGI reports and executive interviews — quantified structural shifts with named mechanisms"
+
+  - id: bis-speeches
+    type: webpage
+    url: https://www.bis.org/cbspeeches/index.htm
+    name: "BIS Central Bank Speeches"
+    speakers: []
+    topics: [monetary policy, financial stability, banking regulation, CBDC, global capital flows]
+    market: global
+    priority: high
+    last_checked: null
+    notes: "Speeches from all major central bank governors indexed centrally — very high force density"
+
+  - id: ft-alphachat
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/ft-alphaville-podcast/id1606991956
+    name: "FT Alphaville Podcast"
+    speakers: []
+    topics: [markets, macro, corporate finance, fintech, short selling, accounting]
+    market: europe          # Alphaville team is London-based; European market structure focus
+    priority: medium
+    last_checked: null
+
+  # ─────────────────────────────────────────────
+  # NEW SOURCES — ADDED 2026-05-02
+  # ─────────────────────────────────────────────
+
+  - id: goldman-sachs-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@goldmansachs
+    name: "Goldman Sachs"
+    speakers: []
+    topics: [macro, markets, corporate strategy, ESG, geopolitics, banking, asset management]
+    market: us              # Goldman POV; US-centric framing even on global topics
+    priority: high
+    last_checked: null
+    notes: "YouTube counterpart to Goldman Exchanges podcast — video interviews with senior partners and external leaders; higher transcript availability than audio-only RSS"
+
+  - id: capital-allocators-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@capitalallocators
+    name: "Capital Allocators (YouTube)"
+    speakers: [Ted Seides]
+    topics: [asset management, endowments, sovereign wealth, portfolio construction, manager selection]
+    market: global          # Guests include non-US SWFs, pensions, and endowments
+    priority: high
+    last_checked: null
+    notes: "YouTube counterpart to Capital Allocators podcast — video versions of CIO interviews with better transcript extraction via yt-dlp"
+
+  - id: acquired-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@acquiredfm
+    name: "Acquired (YouTube)"
+    speakers: [Ben Gilbert, David Rosenthal]
+    topics: [corporate strategy, M&A, business history, competitive dynamics, capital allocation]
+    market: global          # Company subjects are global; analytical lens is US but broadly applicable
+    priority: high
+    last_checked: null
+    notes: "YouTube counterpart to Acquired podcast — long-form company deep dives; yt-dlp transcript extraction preferred over Apple Podcasts RSS"
+
+  - id: apollo-global-interviews
+    type: youtube_channel
+    url: https://www.youtube.com/@apolloglobal
+    name: "Apollo Global Management"
+    speakers: [Marc Rowan]
+    topics: [private credit, alternative investments, capital markets, corporate strategy, insurance, macro]
+    market: us              # Apollo is a US-headquartered alternative asset manager; US credit market focus
+    priority: high
+    last_checked: null
+    notes: "Marc Rowan and Apollo partners on private credit, insurance-asset manager convergence, and capital markets structure — high-signal alternative asset perspective"
+
+  - id: stanford-gsb-view-from-top
+    type: youtube_channel
+    url: https://www.youtube.com/@stanfordgsb
+    name: "Stanford Graduate School of Business — View From The Top"
+    speakers: []
+    topics: [corporate strategy, leadership, capital allocation, entrepreneurship, financial services]
+    market: us              # US academic lens; guest list skews heavily US C-suite
+    priority: medium
+    last_checked: null
+    notes: "View From The Top series: long-form conversations with CEOs and investors; strong on leadership frameworks and strategic decision-making"
+
+  - id: ecb-press-conferences
+    type: youtube_playlist
+    url: https://www.youtube.com/playlist?list=PLEDBEbGMNBMmDqHe38D9lY0lqjNVXKMZG
+    name: "ECB Press Conferences"
+    speakers: [Christine Lagarde]
+    topics: [monetary policy, inflation, ECB, eurozone, rates, financial stability]
+    market: europe          # ECB press conferences — authoritative eurozone monetary policy signal
+    priority: high
+    last_checked: null
+    notes: "Official ECB post-decision press conferences — Lagarde statement + Q&A; primary source for ECB forward guidance and policy reasoning"
+
+settings:
+  max_items_per_run: 5
+  force_extraction_enabled: true
+  output_dir: knowledge-base/
+  priority_filter: high          # set to null to process all sources regardless of priority
+  market_filter: null            # set to "us", "europe", "uk", or "global" to restrict ingestion by market
+  speaker_filter_enabled: false  # set to true to only ingest episodes with named speakers listed
+
+# ─────────────────────────────────────────────
+# MARKET VALUES REFERENCE
+# ─────────────────────────────────────────────
+# us      — US-anchored perspective; Fed/Treasury/Wall Street framing
+# europe  — European perspective; ECB/Brussels/City of London framing
+# uk      — UK-specific; BoE, gilt market, FCA regulatory context
+# global  — Explicitly cross-border; multilateral institutions or deliberately multi-market guests

@@ -1,0 +1,28 @@
+{
+  "force_id": "federal-reserve-leadership-transition-to-sound-money-orthodo",
+  "force_name": "Federal Reserve leadership transition to 'sound money' orthodoxy",
+  "anchoring_statistic": "April 29 FOMC vote was 7-2 \u2014 most divided since 1992 \u2014 and Powell's stated inability to resist executive pressure signals institutional transition is imminent; Warsh nomination already repricing bond markets via yield curve steepening",
+  "why_now": "Powell's term expires and Trump's Warsh nomination is progressing through Senate; the first Fed Chair transition under explicit executive pressure in the modern era creates policy regime uncertainty not present since Volcker-era",
+  "mechanisms": [
+    "Yield curve repricing as markets price in higher-for-longer rates under Warsh",
+    "Dollar strength from 'sound money' credibility signalling",
+    "Re-rating of duration-sensitive assets (long bonds, growth equities, real estate)"
+  ],
+  "visible_actors": [
+    "Jerome Powell",
+    "Kevin Warsh",
+    "Donald Trump",
+    "US Senate Banking Committee",
+    "Federal Open Market Committee"
+  ],
+  "value_chain_impact": "Duration-sensitive asset classes globally \u2014 long-duration bonds, growth equities, real estate investment trusts, and private equity valuations all reprice if the Warsh-era Fed raises the equilibrium real rate",
+  "source_references": [
+    {
+      "transcript_id": "federal-reserve-youtube-2026-04-29",
+      "speaker": "Jerome Powell",
+      "claim": "The Fed voted 7-2 to hold rates \u2014 most divided since 1992 \u2014 and Powell stated political pressure from the executive branch has 'left him no choice' but to remain until term expiry"
+    }
+  ],
+  "last_updated": "2026-04-30",
+  "confidence": "high"
+}

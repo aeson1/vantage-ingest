@@ -1,0 +1,46 @@
+{
+  "id": "bloomberg-markets-youtube-2026-04-27",
+  "source_id": "bloomberg-markets-youtube",
+  "title": "How Kevin Warsh Could Shape the Fed's Future (Bloomberg Big Take)",
+  "url": "https://www.youtube.com/watch?v=N3ENSacJ5-0",
+  "published_date": "2026-04-27",
+  "speakers": [
+    "Bloomberg Narrator"
+  ],
+  "duration_minutes": 22,
+  "market": "us",
+  "topics": [
+    "Fed chair succession",
+    "monetary policy",
+    "Kevin Warsh",
+    "Federal Reserve independence",
+    "rates",
+    "US banking regulation"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Bloomberg Big Take profiles Kevin Warsh, Trump's nominee to succeed Jerome Powell as Fed Chair. The piece examines Warsh's 'sound money' philosophy, his criticism of quantitative easing, his likely approach to the Fed's balance sheet, and what his confirmation would mean for the Fed's independence, communications strategy, and credibility with bond markets.",
+  "key_claims": [
+    {
+      "speaker": "Bloomberg Narrator",
+      "claim": "Kevin Warsh has publicly and repeatedly criticised the Fed's quantitative easing programmes as contributing to asset price inflation and wealth inequality \u2014 signalling a likely balance sheet reduction agenda far more aggressive than Powell's if confirmed.",
+      "timestamp_approx": "00:05:00",
+      "topic_tag": "QE / balance sheet"
+    },
+    {
+      "speaker": "Bloomberg Narrator",
+      "claim": "Warsh's 'sound money' philosophy, rooted in the Volcker tradition, would likely mean higher-for-longer rates and tolerance for short-term growth pain in exchange for durable inflation credibility \u2014 a meaningful policy regime shift from the Powell era.",
+      "timestamp_approx": "00:09:00",
+      "topic_tag": "monetary policy regime"
+    },
+    {
+      "speaker": "Bloomberg Narrator",
+      "claim": "The nomination represents Trump's most consequential economic appointment \u2014 bond markets have already begun pricing in a Warsh-led Fed through a steepening yield curve, with 10-year Treasuries rising as investors price in less near-term easing.",
+      "timestamp_approx": "00:14:00",
+      "topic_tag": "bond markets"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-04-30T18:40:14Z",
+  "transcript_file": "knowledge-base/transcripts/raw/bloomberg-markets-youtube-2026-04-27.md"
+}

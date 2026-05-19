@@ -1,0 +1,26 @@
+{
+  "source_transcript_id": "odd-lots-bloomberg-2026-05-18",
+  "extracted_at": "2026-05-18T18:41:14Z",
+  "candidates": [
+    {
+      "force_name": "European energy price normalisation masking unresolved structural supply fragility",
+      "anchoring_statistic": "German wholesale electricity peaked at \u20ac1,000/MWh in 2022 vs \u20ac50-75/MWh pre-crisis; now ~\u20ac80/MWh \u2014 near normal levels but underlying supply infrastructure unchanged",
+      "why_now": "Post-2022 price normalisation has reduced political urgency for structural energy reform across Europe; next supply shock will hit a market that has stopped building resilience",
+      "mechanisms": [
+        "Demand destruction absorbed by lower-income countries (Pakistan, Bangladesh) not OECD \u2014 masking true supply tightness",
+        "European LNG infrastructure built in crisis mode not yet tested under next demand surge",
+        "US shale supply response adds only 'a couple of hundred thousand barrels a day' vs 10M barrel market gaps"
+      ],
+      "visible_actors": [
+        "OPEC",
+        "European energy markets",
+        "German industrial sector",
+        "US shale producers"
+      ],
+      "value_chain_impact": "European industrial competitiveness window of normalised energy costs is temporary; next supply shock will reprice across manufacturing, chemicals, food production",
+      "source_speaker": "Javier Blas",
+      "source_claim": "German electricity went from \u20ac50-75/MWh pre-2022 to \u20ac1,000/MWh peak, now ~\u20ac80/MWh \u2014 demand destruction is falling on Pakistan/Bangladesh not Germany",
+      "confidence": "high"
+    }
+  ]
+}

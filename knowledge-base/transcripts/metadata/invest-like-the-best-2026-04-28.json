@@ -1,0 +1,54 @@
+{
+  "id": "invest-like-the-best-2026-04-28",
+  "source_id": "invest-like-the-best",
+  "title": "Paul Tudor Jones: Lessons from 50 Years in Markets \u2014 AI Risk, Bubbles and Bitcoin",
+  "url": "https://www.youtube.com/watch?v=S31J5ACsOqU",
+  "published_date": "2026-04-28",
+  "speakers": [
+    "Paul Tudor Jones",
+    "Patrick O'Shaughnessy"
+  ],
+  "duration_minutes": 90,
+  "market": "us",
+  "topics": [
+    "macro trading",
+    "AI",
+    "inflation",
+    "Bitcoin",
+    "equities",
+    "bubbles",
+    "capital allocation"
+  ],
+  "speaker_labels": "inferred",
+  "summary": "Paul Tudor Jones reflects on 50 years of macro trading, his current market views, and the structural forces reshaping asset allocation. He argues equities are in a bubble driven by AI hype and fiscal excess, that Bitcoin has overtaken gold as the superior inflation hedge, and that AI represents the greatest risk multiplier in financial markets history. He warns that a sharp equity correction would destroy approximately 10% of US government tax revenues, creating a fiscal doom loop.",
+  "key_claims": [
+    {
+      "speaker": "Paul Tudor Jones",
+      "claim": "Bitcoin is unequivocally the best inflation hedge available \u2014 superior to gold because its supply cap is mathematically enforced and its market is now too large and liquid to be confiscated or regulated away.",
+      "timestamp_approx": "00:18:00",
+      "topic_tag": "Bitcoin"
+    },
+    {
+      "speaker": "Paul Tudor Jones",
+      "claim": "US equities are in a bubble \u2014 the AI narrative is real but price has run far ahead of fundamentals, and the market is dangerously dependent on capital gains tax revenues (~10% of total US federal tax collections) which would evaporate in a correction.",
+      "timestamp_approx": "00:28:00",
+      "topic_tag": "equities"
+    },
+    {
+      "speaker": "Paul Tudor Jones",
+      "claim": "AI is the single greatest risk multiplier in financial markets history \u2014 it will accelerate the speed at which bubbles form and burst, compress the time available for human judgment, and create systemic risks that existing risk management frameworks cannot anticipate.",
+      "timestamp_approx": "00:45:00",
+      "topic_tag": "AI risk"
+    },
+    {
+      "speaker": "Paul Tudor Jones",
+      "claim": "The fundamental principle of macro trading is unchanged after 50 years: ride trends for as long as possible with disciplined position sizing, and wait for the rare high-conviction moments to take oversized risk rather than trading continuously.",
+      "timestamp_approx": "00:01:00",
+      "topic_tag": "trading"
+    }
+  ],
+  "forces_candidate": true,
+  "transcript_quality": "full",
+  "ingested_at": "2026-04-30T18:40:14Z",
+  "transcript_file": "knowledge-base/transcripts/raw/invest-like-the-best-2026-04-28.md"
+}

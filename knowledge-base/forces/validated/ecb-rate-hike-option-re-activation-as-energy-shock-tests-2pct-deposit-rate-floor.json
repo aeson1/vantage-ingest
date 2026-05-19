@@ -1,0 +1,25 @@
+{
+  "force_id": "ecb-rate-hike-option-re-activation-as-energy-shock-tests-2pct-deposit-rate-floor",
+  "force_name": "ECB rate-hike option re-activation as energy shock tests 2% deposit rate floor",
+  "anchoring_statistic": "ECB explicitly debated and tabled a rate hike at the April 30, 2026 Governing Council meeting with the deposit rate at 2% \u2014 the first time a hike has been formally discussed since the tightening cycle ended; Lagarde cited Strait of Hormuz energy cost escalation as the trigger mechanism",
+  "why_now": "The ECB cut rates through 2024-2025 to the current 2% floor; Middle East conflict is now creating an energy-led inflation resurgence that, if accompanied by wage second-round effects, would necessitate a reversal \u2014 placing the ECB in a position it has not been in since 2022",
+  "mechanisms": [
+    "Energy price pass-through to headline CPI via Strait of Hormuz commodity flow disruption",
+    "Governing Council shift from easing to symmetric policy assessment",
+    "Wage setting and selling price monitoring as the threshold for a formal hike decision"
+  ],
+  "visible_actors": [
+    "European Central Bank",
+    "Christine Lagarde"
+  ],
+  "value_chain_impact": "European bank funding costs reprice; sovereign bond spreads widen in peripheral eurozone; EUR mortgage and SME lending rates re-anchor higher; European rate-sensitive sectors (real estate, utilities, financials) reprice on rate path uncertainty",
+  "source_references": [
+    {
+      "transcript_id": "ecb-press-conferences-2026-04-30",
+      "speaker": "Christine Lagarde",
+      "claim": "The Governing Council discussed a rate hike as one of the options at this meeting, but held steady given that current inflation is energy-driven and second-round effects have not yet materialised."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

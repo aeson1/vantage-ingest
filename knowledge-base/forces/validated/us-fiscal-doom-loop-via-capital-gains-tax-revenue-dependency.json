@@ -1,0 +1,26 @@
+{
+  "force_id": "us-fiscal-doom-loop-via-capital-gains-tax-revenue-dependency",
+  "force_name": "US fiscal doom loop via capital-gains tax revenue dependency",
+  "anchoring_statistic": "Capital gains taxes represent approximately 10% of total US federal tax revenues; an equity market correction of 30%+ would cause this revenue stream to 'essentially evaporate' per Paul Tudor Jones (April 28, 2026)",
+  "why_now": "US equity market is at historically elevated valuations driven by AI-narrative momentum; fiscal deficit already elevated post-pandemic; any correction creates a reflexive fiscal deterioration that forces more bond issuance precisely when investor risk appetite is falling",
+  "mechanisms": [
+    "Equity correction \u2192 capital gains revenue collapse \u2192 wider deficit \u2192 more Treasury issuance \u2192 higher yields \u2192 further equity pressure (self-reinforcing loop)",
+    "Reduced corporate earnings \u2192 lower corporate tax receipts \u2192 additional fiscal deterioration"
+  ],
+  "visible_actors": [
+    "US Treasury",
+    "Federal Reserve",
+    "US Congress",
+    "Equity market participants"
+  ],
+  "value_chain_impact": "US sovereign credit and Treasury bond market; a fiscal doom loop scenario forces duration risk repricing across all USD-denominated fixed income globally",
+  "source_references": [
+    {
+      "transcript_id": "federal-reserve-youtube-2026-04-29",
+      "speaker": "Jerome Powell",
+      "claim": "Fed holds rates steady amid US fiscal and trade policy uncertainty; the interconnection between equity market stability and government revenues is now a primary risk factor in the Fed's deliberations"
+    }
+  ],
+  "last_updated": "2026-04-30",
+  "confidence": "medium"
+}

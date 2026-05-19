@@ -1,0 +1,49 @@
+{
+  "source_transcript_id": "invest-like-the-best-2026-04-28",
+  "extracted_at": "2026-04-30T18:41:33Z",
+  "candidates": [
+    {
+      "force_name": "Bitcoin institutionalisation as primary inflation hedge displacing gold",
+      "anchoring_statistic": "Paul Tudor Jones \u2014 a 50-year macro investor who called the 1987 crash \u2014 states Bitcoin is 'unequivocally the best inflation hedge' over gold, citing its mathematically enforced supply cap and market size now too large for state confiscation",
+      "why_now": "Bitcoin ETF approvals (2024) brought institutional-grade access; market cap now exceeds $2T making it comparable to gold; sovereign wealth funds and endowments are allocating; the instrument has survived multiple 80%+ drawdowns establishing a track record that institutional risk committees can underwrite",
+      "mechanisms": [
+        "Institutional allocation flow from gold ETFs and commodity mandates",
+        "Inflation expectation repricing as fiat money supply expands globally",
+        "El Salvador / emerging market sovereign adoption creating new demand base"
+      ],
+      "visible_actors": [
+        "Paul Tudor Jones",
+        "Tudor Investment Corporation",
+        "BlackRock (Bitcoin ETF)",
+        "Sovereign wealth funds",
+        "US corporate treasury allocators"
+      ],
+      "value_chain_impact": "Gold market (substitution at the margin from institutional inflation-hedge allocations); long-duration bond market (both are inflation proxies competing for the same risk budget); digital asset infrastructure (custody, trading, clearing)",
+      "source_speaker": "Paul Tudor Jones",
+      "source_claim": "Bitcoin is unequivocally the best inflation hedge available \u2014 superior to gold because supply cap is mathematically enforced and market is too large and liquid to be confiscated or regulated away",
+      "confidence": "medium"
+    },
+    {
+      "force_name": "AI-accelerated financial market bubble formation and collapse cycles",
+      "anchoring_statistic": "PTJ identifies AI as 'the single greatest risk multiplier in financial markets history' \u2014 it will compress bubble formation and burst timescales, create systemic risks existing frameworks cannot model, and operate faster than human judgment can respond",
+      "why_now": "AI trading systems are now the dominant market participant by volume in US equities; feedback loops between AI price signals and AI trading decisions are untested at scale; the 2025-2026 AI infrastructure investment cycle has created sector concentrations comparable to the 2000 dot-com peak",
+      "mechanisms": [
+        "AI momentum strategies amplify trend moves beyond fundamental justification",
+        "LLM-driven sentiment analysis creates correlated positioning across nominally independent funds",
+        "Speed asymmetry: AI systems can deleverage in milliseconds while central banks and regulators operate on weeks/months timescales"
+      ],
+      "visible_actors": [
+        "Tudor Investment Corporation",
+        "Paul Tudor Jones",
+        "Renaissance Technologies",
+        "Citadel",
+        "Two Sigma",
+        "SEC"
+      ],
+      "value_chain_impact": "Risk management infrastructure across all asset management; regulatory technology; exchange market microstructure; prime brokerage margin models (all require re-engineering for AI-speed market events)",
+      "source_speaker": "Paul Tudor Jones",
+      "source_claim": "AI is the single greatest risk multiplier in financial markets history \u2014 it will accelerate bubble formation/burst cycles and create systemic risks that existing risk management frameworks cannot anticipate",
+      "confidence": "high"
+    }
+  ]
+}

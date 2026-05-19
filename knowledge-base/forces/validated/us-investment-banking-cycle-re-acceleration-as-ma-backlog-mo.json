@@ -1,0 +1,33 @@
+{
+  "force_id": "us-investment-banking-cycle-re-acceleration-as-ma-backlog-mo",
+  "force_name": "US investment banking cycle re-acceleration as M&A backlog monetises",
+  "anchoring_statistic": "Goldman Sachs CEO David Solomon states the macro setup for 2026 is 'quite good' \u2014 Goldman seeing strongest investment banking, M&A, and trading activity since 2021; deal backlog built during 2022-2024 rate-suppression period now releasing | May 2026: Solomon confirms 'very good conditions' with equity bull market and US-China summit tailwinds; Goldman 3.0 AI automation programme now operational across six core processes.",
+  "why_now": "Three-year rate-suppression of M&A activity (2022-2024) created a large backlog of deals that companies deferred; the 2025 rate plateau and 2026 stabilisation have unlocked the pipeline; CEO confidence and equity market valuations are providing the conditions for deal execution",
+  "mechanisms": [
+    "Interest rate stabilisation reduces LBO financing uncertainty enabling private equity exits",
+    "Equity market levels support acquisition currency valuations for strategic M&A",
+    "Corporate cash buildup during uncertainty period now available for deployment"
+  ],
+  "visible_actors": [
+    "David Solomon",
+    "Goldman Sachs",
+    "JPMorgan",
+    "Morgan Stanley",
+    "Private equity sponsors"
+  ],
+  "value_chain_impact": "Investment banking fee revenue; law firm M&A advisory; management consulting transaction practices; private equity portfolio company monetisation timelines",
+  "source_references": [
+    {
+      "transcript_id": "bloomberg-markets-youtube-2026-02-13",
+      "speaker": "David Solomon",
+      "claim": "The macro setup for 2026 is quite good \u2014 Goldman is seeing strong activity across investment banking, M&A advisory, and trading \u2014 best deal-making backdrop since 2021"
+    },
+    {
+      "transcript_id": "goldman-sachs-youtube-2026-05-12",
+      "speaker": "David Solomon",
+      "claim": "Goldman Sachs 3.0 memo identifies six core processes for AI-driven automation; Solomon states the macro setup is 'very good conditions' with the US-China presidential summit creating favourable backdrop for M&A and capital markets activity as of May 2026."
+    }
+  ],
+  "last_updated": "2026-05-14",
+  "confidence": "high"
+}

@@ -1,0 +1,25 @@
+{
+  "source_transcript_id": "apollo-global-interviews-2026-04-15",
+  "extracted_at": "2026-05-17T10:00:00Z",
+  "candidates": [
+    {
+      "force_name": "AI-driven enterprise software credit deterioration as concentrated risk in private equity and private credit portfolios",
+      "anchoring_statistic": "Marc Rowan stated that 30% of private equity activity over the past decade was concentrated in enterprise software, which is now facing 60-70% equity valuation declines and potential default risk as a result of AI disruption; Apollo originated $310B in investments last year with 80% investment-grade",
+      "why_now": "AI coding tools are now capable enough to directly threaten the revenue models of enterprise software companies (customers can build custom solutions faster and cheaper than buying licensed software); this is becoming visible in spread widening and is the concentrated stress point for a decade of PE deal-making",
+      "mechanisms": [
+        "AI-generated code reducing enterprise software pricing power and switching costs as customers rebuild functionality internally",
+        "Enterprise software valuation compression flowing through to private credit collateral values and loan-to-value ratios",
+        "Private equity portfolios concentrated in enterprise software facing simultaneous revenue, margin, and exit multiple pressure"
+      ],
+      "visible_actors": [
+        "Apollo Global Management",
+        "Marc Rowan"
+      ],
+      "value_chain_impact": "Private credit spreads widen selectively in enterprise software exposure; PE firms with concentrated software portfolios face vintage deterioration; secondary market for private credit software assets creates opportunities for distressed buyers; enterprise software companies face dual pressure of AI competition and financing cost increases",
+      "source_speaker": "Marc Rowan",
+      "source_claim": "Enterprise software is at risk of technological change, valuation change, and default risk as a result of AI; private equity spent 30% of its activity over the past decade concentrated in enterprise software, now facing 60-70% equity valuation declines.",
+      "confidence": "high",
+      "force_slug": "ai-driven-enterprise-software-credit-deterioration-as-concentrated-risk-in-priva"
+    }
+  ]
+}

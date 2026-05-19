@@ -1,0 +1,30 @@
+{
+  "force_id": "us-dollar-financial-exclusion-capability-as-weaponised-geopolitical-infrastructu",
+  "force_name": "US dollar financial exclusion capability as weaponised geopolitical infrastructure reshaping global capital flows",
+  "anchoring_statistic": "Martin Wolf (FT chief economics commentator) characterised the US ability to exclude actors from dollar clearing and financial networks as a 'terrifying superpower' with no historical parallel, explicitly activated at scale against Iran and Russia in 2025-2026",
+  "why_now": "The US-Israel-Iran war and Russia-Ukraine conflict have forced explicit, visible activation of the dollar exclusion mechanism at scale for the first time simultaneously against two major economies; this has made the weaponisation of financial infrastructure a tested reality rather than theoretical risk, catalysing accelerated de-dollarisation by non-Western powers",
+  "mechanisms": [
+    "SWIFT exclusion and correspondent banking denial cutting off targeted states from global trade finance",
+    "Dollar clearing monopoly creating existential leverage over any economy with significant dollar-denominated trade or debt",
+    "Visible weaponisation accelerating BRICS+ de-dollarisation efforts and bilateral settlement agreements outside US financial infrastructure"
+  ],
+  "visible_actors": [
+    "United States",
+    "Federal Reserve",
+    "SWIFT",
+    "Martin Wolf",
+    "Financial Times",
+    "Iran",
+    "Russia"
+  ],
+  "value_chain_impact": "Dollar-denominated reserve assets face long-duration demand uncertainty as reserve diversification accelerates; non-dollar payment infrastructure (mBridge, CIPS, bilateral settlement) gains strategic investment rationale from non-aligned states; emerging market financial institutions face structural bifurcation between dollar-aligned and non-dollar-aligned networks; US financial sanctions power may erode as workarounds mature",
+  "source_references": [
+    {
+      "transcript_id": "odd-lots-bloomberg-2026-05-14",
+      "speaker": "Martin Wolf",
+      "claim": "The US wields a terrifying financial superpower through the dollar and its control of global financial clearing infrastructure \u2014 the ability to exclude any actor from the global financial system is unprecedented as a geopolitical weapon and has no historical parallel."
+    }
+  ],
+  "last_updated": "2026-05-17",
+  "confidence": "high"
+}

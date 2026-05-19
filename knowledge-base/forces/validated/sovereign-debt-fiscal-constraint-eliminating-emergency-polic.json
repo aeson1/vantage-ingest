@@ -1,0 +1,33 @@
+{
+  "force_id": "sovereign-debt-fiscal-constraint-eliminating-emergency-polic",
+  "force_name": "Sovereign debt fiscal constraint eliminating emergency policy space",
+  "anchoring_statistic": "Georgieva at IMF Spring Meetings 2026: sovereign debt levels in both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019 \u2014 the last pre-crisis baseline",
+  "why_now": "Post-COVID fiscal expansions have not been unwound; elevated interest rates mean debt servicing costs are rising faster than primary balances; the next recessionary shock hits governments with far less room to deploy stimulus than in 2008 or 2020",
+  "mechanisms": [
+    "Higher debt servicing crowds out productive public investment",
+    "Sovereign credit rating downgrades raise borrowing costs non-linearly",
+    "Political constraints on austerity make fiscal consolidation slower than market timelines require"
+  ],
+  "visible_actors": [
+    "IMF",
+    "Kristalina Georgieva",
+    "G20 finance ministries",
+    "US Treasury",
+    "European Commission"
+  ],
+  "value_chain_impact": "Sovereign bond markets globally; fiscal multiplier effectiveness; public infrastructure and defence investment capacity; ratings agency influence on government borrowing costs",
+  "source_references": [
+    {
+      "transcript_id": "imf-youtube-2026-04-09",
+      "speaker": "Kristalina Georgieva",
+      "claim": "Sovereign debt levels across both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019"
+    },
+    {
+      "transcript_id": "bloomberg-markets-youtube-2026-02-13",
+      "speaker": "David Solomon",
+      "claim": "If the US doesn't get growth rates up and control debt trajectory, there will be shocks that force a painful fiscal readjustment"
+    }
+  ],
+  "last_updated": "2026-05-02",
+  "confidence": "high"
+}

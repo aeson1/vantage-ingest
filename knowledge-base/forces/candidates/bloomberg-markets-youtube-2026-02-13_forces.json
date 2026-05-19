@@ -1,0 +1,48 @@
+{
+  "source_transcript_id": "bloomberg-markets-youtube-2026-02-13",
+  "extracted_at": "2026-05-02T09:05:59Z",
+  "candidates": [
+    {
+      "force_name": "US investment banking cycle re-acceleration as M&A backlog monetises",
+      "anchoring_statistic": "Goldman Sachs CEO David Solomon states the macro setup for 2026 is 'quite good' \u2014 Goldman seeing strongest investment banking, M&A, and trading activity since 2021; deal backlog built during 2022-2024 rate-suppression period now releasing",
+      "why_now": "Three-year rate-suppression of M&A activity (2022-2024) created a large backlog of deals that companies deferred; the 2025 rate plateau and 2026 stabilisation have unlocked the pipeline; CEO confidence and equity market valuations are providing the conditions for deal execution",
+      "mechanisms": [
+        "Interest rate stabilisation reduces LBO financing uncertainty enabling private equity exits",
+        "Equity market levels support acquisition currency valuations for strategic M&A",
+        "Corporate cash buildup during uncertainty period now available for deployment"
+      ],
+      "visible_actors": [
+        "David Solomon",
+        "Goldman Sachs",
+        "JPMorgan",
+        "Morgan Stanley",
+        "Private equity sponsors"
+      ],
+      "value_chain_impact": "Investment banking fee revenue; law firm M&A advisory; management consulting transaction practices; private equity portfolio company monetisation timelines",
+      "source_speaker": "David Solomon",
+      "source_claim": "The macro setup for 2026 is quite good \u2014 Goldman is seeing strong activity across investment banking, M&A advisory, and trading \u2014 best deal-making backdrop since 2021",
+      "confidence": "high"
+    },
+    {
+      "force_name": "US sovereign debt trajectory as latent financial stability risk",
+      "anchoring_statistic": "Goldman CEO David Solomon warns that if the US doesn't improve growth rates and control the debt trajectory, 'there will be speed bumps or shocks that force a painful readjustment' \u2014 framing the fiscal path as the primary unaddressed tail risk",
+      "why_now": "US debt-to-GDP is at post-WWII highs; interest payments are the fastest-growing line item in the federal budget; the combination of elevated rates and structural primary deficits means the debt trajectory is now visibly unsustainable without either growth acceleration or fiscal consolidation",
+      "mechanisms": [
+        "Rising debt servicing crowds out discretionary spending and investment",
+        "Treasury issuance at scale competes with private credit demand, pushing up the risk-free rate",
+        "Potential sovereign rating pressure forces risk premium repricing across USD assets"
+      ],
+      "visible_actors": [
+        "David Solomon",
+        "Goldman Sachs",
+        "US Treasury",
+        "CBO",
+        "Federal Reserve"
+      ],
+      "value_chain_impact": "Long-duration US Treasuries; USD reserve currency status; global cost of risk-free capital; bank capital requirements (sovereign risk weighting)",
+      "source_speaker": "David Solomon",
+      "source_claim": "If the US doesn't get growth rates up and control debt trajectory, there will be shocks that force a painful fiscal readjustment",
+      "confidence": "medium"
+    }
+  ]
+}

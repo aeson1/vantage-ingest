@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macro Forces — Intelligence Dashboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.18);
+    --text-primary: #1a1917;
+    --text-secondary: #5f5e5a;
+    --text-muted: #888780;
+
+    --monetary: #185FA5;
+    --monetary-bg: #E6F1FB;
+    --monetary-mid: #378ADD;
+
+    --fiscal: #534AB7;
+    --fiscal-bg: #EEEDFE;
+    --fiscal-mid: #7F77DD;
+
+    --ai: #0F6E56;
+    --ai-bg: #E1F5EE;
+    --ai-mid: #1D9E75;
+
+    --energy: #854F0B;
+    --energy-bg: #FAEEDA;
+    --energy-mid: #BA7517;
+
+    --capital: #993556;
+    --capital-bg: #FBEAF0;
+    --capital-mid: #D4537E;
+
+    --high-color: #3B6D11;
+    --high-bg: #EAF3DE;
+    --med-color: #854F0B;
+    --med-bg: #FAEEDA;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1917;
+      --surface: #242320;
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,255,255,0.2);
+      --text-primary: #f1efe8;
+      --text-secondary: #b4b2a9;
+      --text-muted: #888780;
+
+      --monetary: #85B7EB;
+      --monetary-bg: #0C447C;
+      --monetary-mid: #378ADD;
+
+      --fiscal: #AFA9EC;
+      --fiscal-bg: #3C3489;
+      --fiscal-mid: #7F77DD;
+
+      --ai: #5DCAA5;
+      --ai-bg: #085041;
+      --ai-mid: #1D9E75;
+
+      --energy: #EF9F27;
+      --energy-bg: #633806;
+      --energy-mid: #BA7517;
+
+      --capital: #ED93B1;
+      --capital-bg: #72243E;
+      --capital-mid: #D4537E;
+
+      --high-color: #C0DD97;
+      --high-bg: #27500A;
+      --med-color: #FAC775;
+      --med-bg: #633806;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border-strong);
+    padding: 20px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  header p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .filters {
+    padding: 14px 28px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .filter-btn {
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    transition: all 0.1s;
+  }
+
+  .filter-btn:hover {
+    background: var(--bg);
+  }
+
+  .filter-btn.active {
+    color: white;
+    border-color: transparent;
+  }
+
+  .filter-btn .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .filter-btn[data-cat="all"].active { background: var(--text-secondary); }
+  .filter-btn[data-cat="monetary"].active { background: var(--monetary); }
+  .filter-btn[data-cat="fiscal"].active { background: var(--fiscal); }
+  .filter-btn[data-cat="ai"].active { background: var(--ai); }
+  .filter-btn[data-cat="energy"].active { background: var(--energy); }
+  .filter-btn[data-cat="capital"].active { background: var(--capital); }
+
+  .count-badge {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .filter-btn:not(.active) .count-badge {
+    background: var(--border);
+    color: var(--text-muted);
+  }
+
+  main {
+    padding: 24px 28px;
+    max-width: 1280px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .card[data-cat="monetary"]::before { background: var(--monetary); }
+  .card[data-cat="fiscal"]::before { background: var(--fiscal); }
+  .card[data-cat="ai"]::before { background: var(--ai); }
+  .card[data-cat="energy"]::before { background: var(--energy); }
+  .card[data-cat="capital"]::before { background: var(--capital); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-high {
+    background: var(--high-bg);
+    color: var(--high-color);
+  }
+
+  .badge-medium {
+    background: var(--med-bg);
+    color: var(--med-color);
+  }
+
+  .cat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .cat-tag[data-cat="monetary"] { background: var(--monetary-bg); color: var(--monetary); }
+  .cat-tag[data-cat="fiscal"] { background: var(--fiscal-bg); color: var(--fiscal); }
+  .cat-tag[data-cat="ai"] { background: var(--ai-bg); color: var(--ai); }
+  .cat-tag[data-cat="energy"] { background: var(--energy-bg); color: var(--energy); }
+  .cat-tag[data-cat="capital"] { background: var(--capital-bg); color: var(--capital); }
+
+  .card-stat {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .source-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .updated {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .expand-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-strong);
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-header {
+    padding: 22px 24px 16px;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-family: inherit;
+  }
+
+  .modal-close:hover {
+    background: var(--border);
+  }
+
+  .modal-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    padding-right: 36px;
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .modal-body {
+    padding: 20px 24px;
+  }
+
+  .section {
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .section-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .stat-block {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .mechanism-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mechanism-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .mechanism-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  .actors-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .actor-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+  }
+
+  .source-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+
+  .source-speaker {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .source-transcript {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .source-claim {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .section-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  .impact-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border: 0.5px solid var(--border);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    header, .filters, main { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-overlay { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Macro Forces — Intelligence Dashboard</h1>
+  <p>ADE Advisory · Growth Strategy · Knowledge Base</p>
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-num" id="total-count">19</span>
+      <span class="stat-label">validated forces</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color: var(--high-color)">16</span>
+      <span class="stat-label">high confidence</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color: var(--med-color)">3</span>
+      <span class="stat-label">medium confidence</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">14 May 2026</span>
+      <span class="stat-label">last updated</span>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="all">All <span class="count-badge">19</span></button>
+  <button class="filter-btn" data-cat="monetary"><span class="dot"></span> Monetary Policy <span class="count-badge">4</span></button>
+  <button class="filter-btn" data-cat="fiscal"><span class="dot"></span> Fiscal &amp; Trade <span class="count-badge">3</span></button>
+  <button class="filter-btn" data-cat="ai"><span class="dot"></span> AI &amp; Technology <span class="count-badge">3</span></button>
+  <button class="filter-btn" data-cat="energy"><span class="dot"></span> Energy &amp; Climate <span class="count-badge">3</span></button>
+  <button class="filter-btn" data-cat="capital"><span class="dot"></span> Capital Markets <span class="count-badge">6</span></button>
+</div>
+
+<main>
+  <div class="grid" id="card-grid"></div>
+</main>
+
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-meta" id="modal-meta"></div>
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const CAT_LABELS = {
+  monetary: 'Monetary Policy',
+  fiscal: 'Fiscal & Trade',
+  ai: 'AI & Technology',
+  energy: 'Energy & Climate',
+  capital: 'Capital Markets'
+};
+
+const forces = [
+  {
+    id: 'cb-independence',
+    cat: 'monetary',
+    name: 'Coordinated erosion of central bank independence across OECD jurisdictions',
+    confidence: 'high',
+    anchoring: 'ECB brought eurozone CPI from >10% to ~2% target via fastest rate-hiking cycle in ECB history — Lagarde frames this credibility as contingent on independence now under simultaneous political pressure in multiple jurisdictions.',
+    why_now: 'Post-pandemic fiscal expansion has left governments with incentives to pressure central banks for accommodative policy; the 2022–2024 inflation cycle demonstrated independence works, but the same political dynamics now threaten the institutional guardrails.',
+    mechanisms: [
+      'Executive pressure on central bank mandates and governor appointments',
+      'Legislative threats to narrow or redirect mandates toward growth/employment objectives',
+      'Erosion of public trust in technocratic institutions reducing political cost of interference'
+    ],
+    actors: ['ECB', 'Federal Reserve', 'Christine Lagarde', 'multiple European finance ministries'],
+    impact: 'Long-duration sovereign and corporate bond markets; any loss of CB credibility reprices the inflation risk premium embedded in every fixed income instrument in the eurozone and potentially globally.',
+    sources: [{ speaker: 'Christine Lagarde', transcript: 'In Good Company / NBIM — 24 Mar 2026', claim: 'Central bank independence is under political pressure across multiple jurisdictions simultaneously — framed as among the most serious structural risks to monetary policy effectiveness in the current cycle.' }],
+    updated: '2026-03-24',
+    source_count: 1
+  },
+  {
+    id: 'fed-transition',
+    cat: 'monetary',
+    name: "Federal Reserve leadership transition to 'sound money' orthodoxy",
+    confidence: 'high',
+    anchoring: "April 29 FOMC vote was 7-2 — most divided since 1992 — and Powell's stated inability to resist executive pressure signals institutional transition is imminent; Warsh nomination already repricing bond markets via yield curve steepening.",
+    why_now: "Powell's term expires and Trump's Warsh nomination is progressing through Senate; the first Fed Chair transition under explicit executive pressure in the modern era creates policy regime uncertainty not present since Volcker-era.",
+    mechanisms: [
+      "Yield curve repricing as markets price in higher-for-longer rates under Warsh",
+      "Dollar strength from 'sound money' credibility signalling",
+      'Re-rating of duration-sensitive assets (long bonds, growth equities, real estate)'
+    ],
+    actors: ['Jerome Powell', 'Kevin Warsh', 'Donald Trump', 'US Senate Banking Committee', 'FOMC'],
+    impact: 'Duration-sensitive asset classes globally — long-duration bonds, growth equities, real estate investment trusts, and private equity valuations all reprice if the Warsh-era Fed raises the equilibrium real rate.',
+    sources: [{ speaker: 'Jerome Powell', transcript: 'Federal Reserve / YouTube — 29 Apr 2026', claim: "The Fed voted 7-2 to hold rates — most divided since 1992 — and Powell stated political pressure from the executive branch has 'left him no choice' but to remain until term expiry." }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'fed-qt',
+    cat: 'monetary',
+    name: "Fed balance sheet contraction acceleration under Warsh-era 'sound money' doctrine",
+    confidence: 'high',
+    anchoring: "Warsh has publicly criticised QE as contributing to asset price inflation and wealth inequality; Bloomberg Big Take reports bond markets already pricing regime shift via yield curve steepening with 10-year Treasury yields rising in anticipation.",
+    why_now: "Warsh confirmation is progressing; his stated philosophy explicitly targets unwinding the $7T+ Fed balance sheet more aggressively than Powell's QT programme; the 2026 FOMC composition is shifting toward hawkish members.",
+    mechanisms: [
+      'Faster QT reduces bank reserves, tightening credit conditions',
+      'Higher term premium as Fed ceases being the marginal buyer of long-duration Treasuries',
+      'Dollar strengthens as global reserve managers price in tighter US monetary conditions'
+    ],
+    actors: ['Kevin Warsh', 'Donald Trump', 'US Senate Banking Committee', 'Federal Reserve Board', 'Primary dealer banks'],
+    impact: 'Long-duration bond portfolios; mortgage-backed securities market; commercial real estate (most rate-sensitive sector); bank net interest margins; emerging market debt (USD funding costs).',
+    sources: [{ speaker: 'Bloomberg Narrator', transcript: 'Bloomberg Markets / YouTube — 27 Apr 2026', claim: "Warsh has repeatedly criticised QE; his confirmation would signal balance sheet reduction far more aggressive than Powell's; bond markets already repricing via yield curve steepening." }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'ecb-hike',
+    cat: 'monetary',
+    name: 'ECB rate-hike option re-activation as energy shock tests 2% deposit rate floor',
+    confidence: 'high',
+    anchoring: 'ECB explicitly debated and tabled a rate hike at the April 30, 2026 Governing Council meeting with the deposit rate at 2% — the first time a hike has been formally discussed since the tightening cycle ended; Lagarde cited Strait of Hormuz energy cost escalation as the trigger mechanism.',
+    why_now: 'The ECB cut rates through 2024-2025 to the current 2% floor; Middle East conflict is now creating an energy-led inflation resurgence that, if accompanied by wage second-round effects, would necessitate a reversal.',
+    mechanisms: [
+      'Energy price pass-through to headline CPI via Strait of Hormuz commodity flow disruption',
+      'Governing Council shift from easing to symmetric policy assessment',
+      'Wage setting and selling price monitoring as the threshold for a formal hike decision'
+    ],
+    actors: ['European Central Bank', 'Christine Lagarde'],
+    impact: 'European bank funding costs reprice; sovereign bond spreads widen in peripheral eurozone; EUR mortgage and SME lending rates re-anchor higher; European rate-sensitive sectors (real estate, utilities, financials) reprice.',
+    sources: [{ speaker: 'Christine Lagarde', transcript: 'ECB Press Conference — 30 Apr 2026', claim: 'The Governing Council discussed a rate hike as one of the options at this meeting, but held steady given that current inflation is energy-driven and second-round effects have not yet materialised.' }],
+    updated: '2026-05-14',
+    source_count: 1
+  },
+  {
+    id: 'sovereign-debt',
+    cat: 'fiscal',
+    name: 'Sovereign debt fiscal constraint eliminating emergency policy space',
+    confidence: 'high',
+    anchoring: 'Georgieva at IMF Spring Meetings 2026: sovereign debt levels in both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019 — the last pre-crisis baseline.',
+    why_now: 'Post-COVID fiscal expansions have not been unwound; elevated interest rates mean debt servicing costs are rising faster than primary balances; the next recessionary shock hits governments with far less room to deploy stimulus than in 2008 or 2020.',
+    mechanisms: [
+      'Higher debt servicing crowds out productive public investment',
+      'Sovereign credit rating downgrades raise borrowing costs non-linearly',
+      'Political constraints on austerity make fiscal consolidation slower than market timelines require'
+    ],
+    actors: ['IMF', 'Kristalina Georgieva', 'G20 finance ministries', 'US Treasury', 'European Commission'],
+    impact: 'Sovereign bond markets globally; fiscal multiplier effectiveness; public infrastructure and defence investment capacity; ratings agency influence on government borrowing costs.',
+    sources: [
+      { speaker: 'Kristalina Georgieva', transcript: 'IMF / YouTube — 9 Apr 2026', claim: 'Sovereign debt levels across both emerging and developed markets are at historically elevated levels, leaving materially less fiscal space than governments had in 2019.' },
+      { speaker: 'David Solomon', transcript: 'Bloomberg Markets / YouTube — 13 Feb 2026', claim: "If the US doesn't get growth rates up and control debt trajectory, there will be shocks that force a painful fiscal readjustment." }
+    ],
+    updated: '2026-05-02',
+    source_count: 2
+  },
+  {
+    id: 'us-fiscal',
+    cat: 'fiscal',
+    name: 'US fiscal doom loop via capital-gains tax revenue dependency',
+    confidence: 'medium',
+    anchoring: 'Capital gains taxes represent approximately 10% of total US federal tax revenues; an equity market correction of 30%+ would cause this revenue stream to "essentially evaporate" per Paul Tudor Jones (April 28, 2026).',
+    why_now: 'US equity market is at historically elevated valuations driven by AI-narrative momentum; fiscal deficit already elevated post-pandemic; any correction creates a reflexive fiscal deterioration that forces more bond issuance precisely when investor risk appetite is falling.',
+    mechanisms: [
+      'Equity correction → capital gains revenue collapse → wider deficit → more Treasury issuance → higher yields → further equity pressure (self-reinforcing loop)',
+      'Reduced corporate earnings → lower corporate tax receipts → additional fiscal deterioration'
+    ],
+    actors: ['US Treasury', 'Federal Reserve', 'US Congress', 'Equity market participants'],
+    impact: 'US sovereign credit and Treasury bond market; a fiscal doom loop scenario forces duration risk repricing across all USD-denominated fixed income globally.',
+    sources: [{ speaker: 'Jerome Powell', transcript: 'Federal Reserve / YouTube — 29 Apr 2026', claim: "Fed holds rates steady amid US fiscal and trade policy uncertainty; the interconnection between equity market stability and government revenues is now a primary risk factor in the Fed's deliberations." }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'trade-frag',
+    cat: 'fiscal',
+    name: 'Trade fragmentation permanent GDP reduction — 7% output loss in full-decoupling scenario',
+    confidence: 'high',
+    anchoring: 'IMF models show full decoupling of world into two trading blocs permanently reduces global GDP by approximately 7%, with losses concentrated in smaller open economies; Georgieva presented this at Spring Meetings 2026.',
+    why_now: 'US-China decoupling has accelerated since 2018; Trump tariff escalation in 2025-2026 has added European trade friction; the IMF is now treating fragmentation as a structural scenario rather than a tail risk.',
+    mechanisms: [
+      'Supply chain reorientation from efficiency to resilience raises input costs structurally',
+      'Technology export controls fragment R&D and IP flows reducing global innovation productivity',
+      'Capital account restrictions emerging alongside trade restrictions reduce investment efficiency'
+    ],
+    actors: ['IMF', 'Kristalina Georgieva', 'US (tariff policy)', 'China', 'EU', 'WTO (increasingly sidelined)'],
+    impact: 'Global manufacturing value chains (reshoring cost premium); multinational corporate margins (input cost inflation and duplicate compliance); trade finance and cross-border payments infrastructure.',
+    sources: [{ speaker: 'Kristalina Georgieva', transcript: 'IMF / YouTube — 9 Apr 2026', claim: 'IMF models indicate full decoupling into two trading blocs would permanently reduce global GDP by approximately 7%, with losses concentrated in smaller open economies.' }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'ai-bubble',
+    cat: 'ai',
+    name: 'AI-accelerated financial market bubble formation and collapse cycles',
+    confidence: 'high',
+    anchoring: "PTJ identifies AI as 'the single greatest risk multiplier in financial markets history' — it will compress bubble formation and burst timescales, create systemic risks existing frameworks cannot model, and operate faster than human judgment can respond.",
+    why_now: 'AI trading systems are now the dominant market participant by volume in US equities; feedback loops between AI price signals and AI trading decisions are untested at scale; the 2025-2026 AI infrastructure investment cycle has created sector concentrations comparable to the 2000 dot-com peak.',
+    mechanisms: [
+      'AI momentum strategies amplify trend moves beyond fundamental justification',
+      'LLM-driven sentiment analysis creates correlated positioning across nominally independent funds',
+      'Speed asymmetry: AI systems can deleverage in milliseconds while central banks and regulators operate on weeks/months timescales'
+    ],
+    actors: ['Tudor Investment Corporation', 'Paul Tudor Jones', 'Renaissance Technologies', 'Citadel', 'Two Sigma', 'SEC'],
+    impact: 'Risk management infrastructure across all asset management; regulatory technology; exchange market microstructure; prime brokerage margin models (all require re-engineering for AI-speed market events).',
+    sources: [{ speaker: 'Paul Tudor Jones', transcript: 'Invest Like the Best — 28 Apr 2026', claim: 'AI is the single greatest risk multiplier in financial markets history — it will accelerate bubble formation/burst cycles and create systemic risks that existing risk management frameworks cannot anticipate.' }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'k-economy',
+    cat: 'ai',
+    name: 'AI-driven K-economy concentration forcing industry consolidation as AI capex burden eliminates mid-tier competitors',
+    confidence: 'high',
+    anchoring: "Larry Fink at Milken 2026 stated AI will create 'a K economy in every industry globally — one or two or three winners in each sector' while many smaller firms are forced to merge or restructure; hyperscaler AI capex exceeds $300B annually in 2025-2026 as the structural driver.",
+    why_now: 'AI infrastructure capex has crossed a threshold where the cost of staying competitive is structurally prohibitive for sub-scale firms; this dynamic is now visible across financial services, technology, retail, and industrial sectors simultaneously.',
+    mechanisms: [
+      'AI capex as a fixed cost creating breakeven scale thresholds that eliminate sub-scale competitors',
+      'Winner-takes-most network effects in AI-enhanced products accelerating customer concentration',
+      'M&A as the only viable path for firms that cannot independently sustain competitive AI investment'
+    ],
+    actors: ['BlackRock', 'Larry Fink', 'Brookfield Asset Management', 'Bruce Flatt'],
+    impact: 'M&A advisory and restructuring markets accelerate structurally; private equity consolidation strategies gain a long-duration tailwind; mid-cap public market shrinks; investment banks with M&A capability gain revenue share.',
+    sources: [{ speaker: 'Larry Fink', transcript: 'Milken Institute Conference — 5 May 2026', claim: 'AI will create a K-economy in every industry globally — one or two or three winners in each sector — while many smaller firms are forced to merge or restructure, driven by the AI capex burden every company now faces.' }],
+    updated: '2026-05-14',
+    source_count: 1
+  },
+  {
+    id: 'founder-mode',
+    cat: 'ai',
+    name: 'AI-enabled founder-mode management as competitive advantage in large-company product strategy',
+    confidence: 'high',
+    anchoring: 'Brian Chesky states at Invest Like the Best (May 2026) that AI now enables a CEO to maintain granular, founder-mode attention across the full organisation at a scale previously impossible — Airbnb at $80B+ market cap handling $1 of every $1,000 spent globally as the live proof point.',
+    why_now: 'AI tools (code generation, synthesis, workflow automation) are collapsing the information asymmetry that forced CEOs to delegate and lose product granularity as companies scaled; this is a 2025-2026 inflection as AI tooling matures from experimental to operational at the executive level.',
+    mechanisms: [
+      'AI-assisted synthesis of customer feedback, product telemetry, and operational data enabling CEO-level pattern recognition at scale',
+      'Reduction in management layers as AI handles coordination and reporting, shortening the signal path from front-line to CEO',
+      'Founder-mode product attention creating compounding quality differentiation over competitors managed by professionalised delegating CEOs'
+    ],
+    actors: ['Airbnb', 'Brian Chesky'],
+    impact: 'Founder-led technology companies with strong AI tooling gain structural product quality advantage over incumbent peers; management consulting demand for multi-year transformation programmes declines; talent market rewards AI-augmented individual contributors over middle management.',
+    sources: [{ speaker: 'Brian Chesky', transcript: 'Invest Like the Best — 5 May 2026', claim: 'AI now enables a CEO to operate in founder mode — granular, detail-oriented attention across every part of the product and organisation — at a scale that was previously impossible, fundamentally changing what good CEO behaviour looks like in the AI era.' }],
+    updated: '2026-05-14',
+    source_count: 1
+  },
+  {
+    id: 'solar-ev',
+    cat: 'energy',
+    name: 'Solar and EV learning-curve driven fossil energy demand displacement',
+    confidence: 'high',
+    anchoring: 'IEA projects solar will account for majority of all new global power capacity additions through 2030; EVs projected to exceed 50% of new car sales globally by 2030 in IEA base case — costs falling faster than any prior forecast.',
+    why_now: 'Solar and battery costs have crossed below fossil fuel alternatives in most major markets, triggering exponential adoption curves that are now self-sustaining regardless of policy support; the tipping point was crossed in 2023-2024.',
+    mechanisms: [
+      'Learning curve: each doubling of solar/battery production reduces unit cost by ~20% (Wright\'s Law)',
+      'Stranded asset risk accelerates fossil fuel divestment by institutional investors',
+      'Electricity demand growth from AI datacenters and EV charging creates new offtake anchoring renewable investment'
+    ],
+    actors: ['IEA', 'Fatih Birol', 'China (dominant solar/battery manufacturer)', 'European utilities', 'Oil majors facing stranded asset risk'],
+    impact: 'Upstream oil and gas (demand destruction long-term), utility sector (capacity mix transformation), automotive OEMs (ICE volume decline), battery materials supply chain (structural growth).',
+    sources: [{ speaker: 'Fatih Birol', transcript: 'In Good Company / NBIM — 1 Apr 2026', claim: 'Solar is now cheapest electricity source in history in most markets; IEA projects majority of new capacity additions from solar through 2030; EVs to exceed 50% of new car sales by 2030.' }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'middle-east',
+    cat: 'energy',
+    name: 'Middle East conflict-driven oil market tail risk premium re-emergence',
+    confidence: 'high',
+    anchoring: 'Birol flags potential Strait of Hormuz disruption as most acute near-term energy security risk globally; disruption would push oil prices to 2008-level highs — ~$140+/bbl — with asymmetric impact on energy-import dependent economies. ECB\'s April 30 Governing Council explicitly cited Strait of Hormuz commodity flows as primary upside inflation risk.',
+    why_now: 'US-Iran conflict and Gulf regional instability has reached a threshold not seen since the early 2000s; the Strait of Hormuz carries ~20% of global oil supply and has no viable alternative routing at scale.',
+    mechanisms: [
+      'Shipping insurance costs spike on disruption risk, choking physical oil flow before a strike occurs',
+      'Strategic petroleum reserve releases from IEA members provide only 2-3 months of coverage',
+      'European and Asian refiners with no domestic alternatives face acute spot market competition'
+    ],
+    actors: ['IEA', 'Fatih Birol', 'US military', 'Gulf oil exporters (Saudi Arabia, UAE, Iraq)', 'European energy importers'],
+    impact: 'Global refining margins, petrochemicals, aviation fuel, European industrial input costs; energy-import dependent emerging markets face balance-of-payments stress.',
+    sources: [
+      { speaker: 'Fatih Birol', transcript: 'In Good Company / NBIM — 1 Apr 2026', claim: 'Middle East conflict and potential Strait of Hormuz disruption represent most acute near-term energy security risk; major disruption would push oil to levels not seen since 2008.' },
+      { speaker: 'Christine Lagarde', transcript: 'ECB Press Conference — 30 Apr 2026', claim: 'Commodity price pressures are being channelled notably through the Strait of Hormuz — covering oil, gas, and all derivative flows — cited as the primary near-term upside inflation risk factor in the ECB\'s April 30 Governing Council assessment.' }
+    ],
+    updated: '2026-05-14',
+    source_count: 2
+  },
+  {
+    id: 'eu-fossil',
+    cat: 'energy',
+    name: 'European fossil energy import dependency as geopolitical leverage vector',
+    confidence: 'medium',
+    anchoring: 'Lagarde characterises Europe as the most open advanced economy with near-zero domestic fossil energy production outside renewables — making every trade or sanctions shock a dual energy-plus-trade hit unavailable to more self-sufficient economies.',
+    why_now: 'US tariff regime and Russia energy shock have simultaneously stress-tested both vulnerabilities; the green transition is the structural fix but operates on a 10–20 year horizon, leaving a multi-year window of acute exposure.',
+    mechanisms: [
+      'LNG import dependence creates spot price exposure and geopolitical leverage for supplier nations',
+      'Energy costs flow directly into industrial input costs, compressing European manufacturing competitiveness',
+      'Renewable buildout requires imported critical minerals — substituting one dependency for another in the near term'
+    ],
+    actors: ['European Commission', 'ECB', 'Christine Lagarde', 'Norway (NBIM)', 'US', 'Gulf LNG exporters'],
+    impact: 'European heavy industry, chemicals, steel; energy-intensive manufacturing faces structural cost disadvantage vs US (cheap shale) and China (subsidised domestic energy) until renewable transition reaches scale.',
+    sources: [{ speaker: 'Christine Lagarde', transcript: 'In Good Company / NBIM — 24 Mar 2026', claim: 'Europe is the most open of all advanced economies making it disproportionately exposed to trade shocks, compounded by near-total reliance on imported fossil energy outside of renewables.' }],
+    updated: '2026-03-24',
+    source_count: 1
+  },
+  {
+    id: 'ib-cycle',
+    cat: 'capital',
+    name: 'US investment banking cycle re-acceleration as M&A backlog monetises',
+    confidence: 'high',
+    anchoring: "Goldman Sachs CEO David Solomon states the macro setup for 2026 is 'quite good' — Goldman seeing strongest investment banking, M&A, and trading activity since 2021; deal backlog built during 2022-2024 rate-suppression period now releasing. May 2026: Solomon confirms 'very good conditions' with equity bull market and US-China summit tailwinds.",
+    why_now: 'Three-year rate-suppression of M&A activity (2022-2024) created a large backlog of deals that companies deferred; the 2025 rate plateau and 2026 stabilisation have unlocked the pipeline; CEO confidence and equity market valuations are providing the conditions for deal execution.',
+    mechanisms: [
+      'Interest rate stabilisation reduces LBO financing uncertainty enabling private equity exits',
+      'Equity market levels support acquisition currency valuations for strategic M&A',
+      'Corporate cash buildup during uncertainty period now available for deployment'
+    ],
+    actors: ['David Solomon', 'Goldman Sachs', 'JPMorgan', 'Morgan Stanley', 'Private equity sponsors'],
+    impact: 'Investment banking fee revenue; law firm M&A advisory; management consulting transaction practices; private equity portfolio company monetisation timelines.',
+    sources: [
+      { speaker: 'David Solomon', transcript: 'Bloomberg Markets / YouTube — 13 Feb 2026', claim: "The macro setup for 2026 is quite good — Goldman is seeing strong activity across investment banking, M&A advisory, and trading — best deal-making backdrop since 2021." },
+      { speaker: 'David Solomon', transcript: 'Goldman Sachs / YouTube — 12 May 2026', claim: "Goldman Sachs 3.0 memo identifies six core processes for AI-driven automation; Solomon states the macro setup is 'very good conditions' with the US-China presidential summit creating favourable backdrop for M&A and capital markets activity." }
+    ],
+    updated: '2026-05-14',
+    source_count: 2
+  },
+  {
+    id: 'eu-capital',
+    cat: 'capital',
+    name: 'European capital markets fragmentation as structural AI-era competitiveness drag',
+    confidence: 'high',
+    anchoring: 'Lagarde explicitly identifies incomplete capital markets union and banking union as the key structural bottleneck preventing European firms from scaling at AI-required speed — no single European firm has matched US hyperscaler investment pace.',
+    why_now: 'AI infrastructure investment cycles require rapid, large-scale capital deployment; fragmented national capital markets force European firms to cross-border fund in US markets or accept smaller balance sheets, creating a structural funding disadvantage that compounds as AI capex requirements grow.',
+    mechanisms: [
+      '28 distinct national regulatory regimes for capital markets limiting cross-border equity flows',
+      'Absence of a unified European safe asset limits ECB\'s tools and sovereign spread dynamics',
+      'Banking union incompleteness prevents pan-European bank consolidation needed for large-ticket lending'
+    ],
+    actors: ['ECB', 'European Commission', 'Christine Lagarde', 'European Parliament'],
+    impact: 'European tech, industrial, and energy-transition sectors; firms needing >€500m equity raises face structurally higher costs and slower execution than US or Chinese peers, compounding over a 5–10 year AI investment cycle.',
+    sources: [{ speaker: 'Christine Lagarde', transcript: 'In Good Company / NBIM — 24 Mar 2026', claim: "Europe's next competitive leap requires completing the capital markets union and the banking union — fragmented national capital markets remain a structural drag on European firms' ability to scale and invest at the pace AI requires." }],
+    updated: '2026-03-24',
+    source_count: 1
+  },
+  {
+    id: 'bitcoin',
+    cat: 'capital',
+    name: 'Bitcoin institutionalisation as primary inflation hedge displacing gold',
+    confidence: 'medium',
+    anchoring: "Paul Tudor Jones — a 50-year macro investor who called the 1987 crash — states Bitcoin is 'unequivocally the best inflation hedge' over gold, citing its mathematically enforced supply cap and market size now too large for state confiscation.",
+    why_now: 'Bitcoin ETF approvals (2024) brought institutional-grade access; market cap now exceeds $2T making it comparable to gold; sovereign wealth funds and endowments are allocating; the instrument has survived multiple 80%+ drawdowns establishing a track record that institutional risk committees can underwrite.',
+    mechanisms: [
+      'Institutional allocation flow from gold ETFs and commodity mandates',
+      'Inflation expectation repricing as fiat money supply expands globally',
+      'El Salvador / emerging market sovereign adoption creating new demand base'
+    ],
+    actors: ['Paul Tudor Jones', 'Tudor Investment Corporation', 'BlackRock (Bitcoin ETF)', 'Sovereign wealth funds', 'US corporate treasury allocators'],
+    impact: 'Gold market (substitution at the margin from institutional inflation-hedge allocations); long-duration bond market (both are inflation proxies competing for the same risk budget); digital asset infrastructure (custody, trading, clearing).',
+    sources: [{ speaker: 'Paul Tudor Jones', transcript: 'Invest Like the Best — 28 Apr 2026', claim: 'Bitcoin is unequivocally the best inflation hedge available — superior to gold because supply cap is mathematically enforced and market is too large and liquid to be confiscated or regulated away.' }],
+    updated: '2026-04-30',
+    source_count: 1
+  },
+  {
+    id: 'insurance',
+    cat: 'capital',
+    name: 'Insurance float as structural cost-of-capital moat in rising-risk environment',
+    confidence: 'high',
+    anchoring: "Greg Abel explicitly identifies Berkshire's insurance float as the primary structural engine of long-term value creation — float provides near-zero-cost leverage unavailable to most capital allocators, compounding advantage as interest rates remain elevated.",
+    why_now: 'Rising geopolitical risk (Middle East conflict) is increasing insurance premiums globally, expanding the float opportunity for disciplined underwriters like Berkshire while pricing out weaker competitors; simultaneously, elevated rates make float returns structurally more valuable than in the 2010s zero-rate era.',
+    mechanisms: [
+      'Premium hardening in commercial P&C lines increases float inflow',
+      'Higher investment yields on float assets improve return without additional underwriting risk',
+      "Weaker reinsurers exiting markets expand Berkshire's share of high-quality risk"
+    ],
+    actors: ['Greg Abel', 'Berkshire Hathaway', 'Ajit Jain', "Lloyd's of London", 'Swiss Re'],
+    impact: "Insurance and reinsurance industry structure; capital allocation benchmarks for conglomerates; value of scale and balance sheet strength in underwriting vs technology-driven insurtech competitors.",
+    sources: [{ speaker: 'Greg Abel', transcript: 'Berkshire Annual Meeting — 2 May 2026', claim: "Berkshire's insurance float gives it a structural cost-of-capital advantage over almost every competitor — Abel intends to protect and grow this float as the primary engine of long-term value creation." }],
+    updated: '2026-05-02',
+    source_count: 1
+  },
+  {
+    id: 'retirement',
+    cat: 'capital',
+    name: 'Sovereign retirement system privatisation as global capital market development mechanism',
+    confidence: 'high',
+    anchoring: "Saudi Arabia has hired BlackRock to help transition from a government-sponsored retirement system to a personal defined contribution model; Japan's Nissa account doubling drove a 2x re-rating of the Japanese stock market from October 2023 — providing a replicable proof point for the mechanism.",
+    why_now: "Sovereign debt constraints are limiting governments' ability to fund pay-as-you-go pension obligations; simultaneously, Japan's Nissa success and India's capital market growth have created a political economy argument for privatisation that is resonating in GCC, South Asia, and Southeast Asia.",
+    mechanisms: [
+      'Government pension assets converted to self-directed retail accounts, channelling new flows into domestic equities and alternatives',
+      'Domestic capital market depth increases, reducing sovereign reliance on foreign capital and improving local equity valuations',
+      'Global asset managers win sovereign-scale mandates to design and administer national retirement infrastructure'
+    ],
+    actors: ['BlackRock', 'Larry Fink', 'Kingdom of Saudi Arabia', 'Reliance Industries', 'India', 'Japan'],
+    impact: 'BlackRock and Brookfield gain access to previously inaccessible sovereign-scale retail capital pools; domestic stock markets in GCC, India, and emerging Asia re-rate as retail flows institutionalise; asset management industry AUM expands structurally.',
+    sources: [{ speaker: 'Larry Fink', transcript: 'Milken Institute Conference — 5 May 2026', claim: "Saudi Arabia has hired BlackRock to help navigate the transition from a government-sponsored retirement system to a direct personal defined contribution plan; Japan's Nissa doubling drove a 2x stock market re-rating from October 2023." }],
+    updated: '2026-05-14',
+    source_count: 1
+  },
+  {
+    id: 'relational',
+    cat: 'capital',
+    name: "Relational knowledge network moat in banking as structural AI-resistance during the transition period",
+    confidence: 'high',
+    anchoring: "Jamie Dimon explicitly stated at NBIM's Oslo Investment Conference that JPMorgan's global relationship network — where any banker can instantly access colleagues across currencies, balance sheets, and geographies — functions like a neural network that AI cannot replicate 'at least not for a long time'.",
+    why_now: "AI tools are now capable enough to raise credible questions about the commoditisability of relationship banking; the largest universal banks are explicitly positioning their relational and institutional capital as the primary differentiator against AI-first challengers, indicating the threat is real but the moat is durable on a 5-10 year horizon.",
+    mechanisms: [
+      'Tacit knowledge in long-tenure global client relationships is non-transferable to AI training data',
+      'Cross-border deal structuring requires real-time multi-jurisdiction coordination that AI systems cannot yet orchestrate end-to-end',
+      'Trust and accountability in high-stakes transactions (M&A, capital raises) remain human-mediated'
+    ],
+    actors: ['JPMorgan Chase', 'Jamie Dimon'],
+    impact: 'Universal banks with deep global networks retain advisory pricing power and wallet share; AI-first financial challengers face longer-than-expected adoption curves in complex corporate banking; mid-tier regional banks without network depth face the greatest disintermediation pressure.',
+    sources: [{ speaker: 'Jamie Dimon', transcript: 'In Good Company / NBIM — 29 Apr 2026', claim: "JPMorgan's global client network operates like a neural network — any banker globally can instantly access colleagues with local knowledge, balance sheet, and product expertise — and this relational fabric cannot be replicated by AI, at least not for a long time." }],
+    updated: '2026-05-14',
+    source_count: 1
+  }
+];
+
+function formatDate(d) {
+  const [y, m, day] = d.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+}
+
+function renderCards(filter) {
+  const grid = document.getElementById('card-grid');
+  grid.innerHTML = '';
+  const filtered = filter === 'all' ? forces : forces.filter(f => f.cat === filter);
+  filtered.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.setAttribute('data-cat', f.cat);
+    card.setAttribute('data-id', f.id);
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'View details for ' + f.name);
+
+    card.innerHTML = `
+      <div class="cat-tag" data-cat="${f.cat}">${CAT_LABELS[f.cat]}</div>
+      <div class="card-header">
+        <div class="card-title">${f.name}</div>
+        <span class="badge badge-${f.confidence}">${f.confidence === 'high' ? 'High' : 'Medium'}</span>
+      </div>
+      <div class="card-stat">${f.anchoring}</div>
+      <div class="card-footer">
+        <span class="source-count">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          ${f.source_count} source${f.source_count > 1 ? 's' : ''}
+        </span>
+        <span class="updated">${formatDate(f.updated)}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => openModal(f));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(f); });
+    grid.appendChild(card);
+  });
+}
+
+function openModal(f) {
+  document.getElementById('modal-title').textContent = f.name;
+  const meta = document.getElementById('modal-meta');
+  meta.innerHTML = `
+    <span class="cat-tag" data-cat="${f.cat}">${CAT_LABELS[f.cat]}</span>
+    <span class="badge badge-${f.confidence}">${f.confidence === 'high' ? 'High confidence' : 'Medium confidence'}</span>
+    <span class="badge" style="background:var(--border);color:var(--text-muted);">Updated ${formatDate(f.updated)}</span>
+    <span class="badge" style="background:var(--border);color:var(--text-muted);">${f.source_count} source${f.source_count > 1 ? 's' : ''}</span>
+  `;
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="stat-block">${f.anchoring}</div>
+
+    <div class="section">
+      <div class="section-label">Why now</div>
+      <div class="section-text">${f.why_now}</div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-label">Mechanisms</div>
+      <ul class="mechanism-list">
+        ${f.mechanisms.map(m => `<li>${m}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-label">Visible actors</div>
+      <div class="actors-list">
+        ${f.actors.map(a => `<span class="actor-tag">${a}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-label">Value chain impact</div>
+      <div class="impact-text">${f.impact}</div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-label">Source evidence</div>
+      ${f.sources.map(s => `
+        <div class="source-card">
+          <div class="source-speaker">${s.speaker}</div>
+          <div class="source-transcript">${s.transcript}</div>
+          <div class="source-claim">"${s.claim}"</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('modal').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.getAttribute('data-cat'));
+  });
+});
+
+renderCards('all');
+</script>
+</body>
+</html>

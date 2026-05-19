@@ -1,0 +1,29 @@
+{
+  "force_id": "trade-fragmentation-permanent-gdp-reduction-7-output-loss-in",
+  "force_name": "Trade fragmentation permanent GDP reduction \u2014 7% output loss in full-decoupling scenario",
+  "anchoring_statistic": "IMF models show full decoupling of world into two trading blocs permanently reduces global GDP by approximately 7%, with losses concentrated in smaller open economies; Georgieva presented this at Spring Meetings 2026",
+  "why_now": "US-China decoupling has accelerated since 2018; Trump tariff escalation in 2025-2026 has added European trade friction; the IMF is now treating fragmentation as a structural scenario rather than a tail risk",
+  "mechanisms": [
+    "Supply chain reorientation from efficiency to resilience raises input costs structurally",
+    "Technology export controls fragment R&D and IP flows reducing global innovation productivity",
+    "Capital account restrictions emerging alongside trade restrictions reduce investment efficiency"
+  ],
+  "visible_actors": [
+    "IMF",
+    "Kristalina Georgieva",
+    "US (tariff policy)",
+    "China",
+    "EU",
+    "WTO (increasingly sidelined)"
+  ],
+  "value_chain_impact": "Global manufacturing value chains (reshoring cost premium); multinational corporate margins (input cost inflation and duplicate compliance); trade finance and cross-border payments infrastructure",
+  "source_references": [
+    {
+      "transcript_id": "imf-youtube-2026-04-09",
+      "speaker": "Kristalina Georgieva",
+      "claim": "IMF models indicate full decoupling into two trading blocs would permanently reduce global GDP by approximately 7%, with losses concentrated in smaller open economies"
+    }
+  ],
+  "last_updated": "2026-04-30",
+  "confidence": "high"
+}
