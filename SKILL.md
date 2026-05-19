@@ -15,6 +15,20 @@ Pull new transcripts from configured media sources, extract structured metadata,
 - **Code execution & file creation** enabled — for reading/writing knowledge base files
 - **Working folder** set to the project root (the folder containing `knowledge-base/`)
 
+## Invocation modes
+
+The skill supports optional arguments to narrow scope. Parse them from the user's message:
+
+| Invocation | Behaviour |
+|---|---|
+| `/ingest` | Check all sources matching `priority_filter`; up to `max_items_per_run` per source; global cap of `max_sources_per_run` sources per run |
+| `/ingest --source odd-lots-bloomberg` | Only process items from that source ID |
+| `/ingest --source odd-lots-bloomberg ft-youtube` | Only those sources |
+| `/ingest --all` | Ignore `priority_filter` — check every source |
+| `/ingest --dry-run` | Discovery only — report what's new, write nothing |
+
+If no argument is given, apply the `priority_filter` and `max_sources_per_run` from settings.
+
 ---
 
 ## Step 0: Initialise
@@ -85,6 +99,15 @@ Tell the user what was created and confirm they want to proceed (or ask them to 
 
 Read `knowledge-base/index/processed.json` to get the list of already-ingested IDs. Keep this in memory — you will check every new item against it before processing.
 
+### 0c. Determine source scope
+
+Apply in this order:
+1. **If `--source` argument given**: only process those source IDs. Ignore `priority_filter` and `max_sources_per_run`.
+2. **If `--all` argument given**: process all sources, ignore `priority_filter`, respect `max_sources_per_run`.
+3. **Otherwise**: filter to sources matching `priority_filter` (e.g. `high`), then select the first `max_sources_per_run` sources ordered by `last_checked` ascending (least recently checked first). Sources with `last_checked: null` come first.
+
+This ensures each run rotates through the source list rather than always hitting the same sources.
+
 ---
 
 ## Step 1: Discover New Content
@@ -119,9 +142,11 @@ Same as `youtube_channel` but scoped to the playlist URL.
 **After discovery**: report to the user:
 ```
 📡 Discovery complete
-  Sources checked: N
-  New items found: N (list titles and dates)
-  Items to process this run: N (capped at max_items_per_run per source)
+  Sources in config:    N total (N high-priority)
+  Sources checked:      N (capped at max_sources_per_run; oldest-checked first)
+  Sources skipped:      N (will be picked up in future runs)
+  New items found:      N across N sources
+  Items to process:     N (capped at max_items_per_run per source)
 Proceeding with ingestion...
 ```
 
@@ -408,7 +433,99 @@ Update `knowledge-base/index/forces_index.json` with any new or updated force en
 
 ---
 
-## Step 8: Run Report
+## Step 8: M&A Event Extraction
+
+Run this step for **all** sources — both `ma_news_*` sources (primary) and regular transcripts where M&A deals are discussed (secondary).
+
+### For `ma_news_rss` and `ma_news_webpage` sources
+
+These sources exist solely to feed M&A deal data. For each item:
+1. Fetch the article/page
+2. Extract all distinct M&A events mentioned — a single article may reference multiple deals
+3. Write extracted events to `knowledge-base/ma_events/raw/{source-id}-{YYYY-MM-DD}.json`
+
+### For regular transcript sources
+
+After completing Steps 3–7 for a transcript, scan it for mentions of specific announced, pending, or closed deals. Only extract if:
+- A named acquirer AND named target are clearly stated
+- A deal status is indicated (rumored / announced / pending / closed)
+- Do NOT extract vague references ("M&A activity is picking up") — only named deals
+
+### M&A slug generation
+
+```python
+import re
+from datetime import datetime
+
+def make_ma_slug(acquirer, target, date_str):
+    def slugify(s):
+        s = s.lower()
+        s = re.sub(r"[^a-z0-9\s]", "", s)
+        s = re.sub(r"\s+", "-", s.strip())
+        return s[:30].strip("-")
+    month = date_str[:7] if date_str else datetime.utcnow().strftime("%Y-%m")
+    return f"{slugify(acquirer)}-acquires-{slugify(target)}-{month}"
+```
+
+### Extracted event schema
+
+```json
+{
+  "event_slug": "blackrock-acquires-hps-investment-partners-2024-10",
+  "event_type": "acquisition",
+  "status": "closed",
+  "acquirer": "BlackRock",
+  "acquirer_sector": "Asset Management",
+  "target": "HPS Investment Partners",
+  "target_sector": "Private Credit",
+  "deal_value_usd_mn": 12000,
+  "deal_value_note": "$12bn all-stock",
+  "deal_premium_pct": null,
+  "sector": "Financial Services",
+  "sub_sector": "Private Credit / Alternative Asset Management",
+  "geography": ["US", "Global"],
+  "rumor_date": null,
+  "announced_date": "2024-10-01",
+  "expected_close_date": null,
+  "closed_date": "2025-01-15",
+  "collapsed_date": null,
+  "strategic_rationale": "BlackRock expands private credit AUM to $220bn to compete with Apollo and Ares in the insurance-asset manager convergence wave",
+  "key_conditions": [],
+  "notable_angles": "Largest private credit M&A transaction to date; accelerates the insurance float monetisation force",
+  "sources": [
+    {"url": "https://...", "title": "BlackRock to buy HPS", "date": "2024-10-01", "outlet": "Reuters"}
+  ],
+  "source_transcript_ids": [],
+  "related_forces": [
+    {
+      "force_id": "insurance-float-as-structural-cost-of-capital-moat-in-rising",
+      "relationship": "evidences",
+      "rationale": "Deal confirms that insurers and alt managers are converging around private credit yield capture",
+      "confidence": "high"
+    }
+  ]
+}
+```
+
+**Rules for M&A extraction:**
+- `event_slug` must be unique — check `knowledge-base/index/ma_events_index.json` before writing
+- `deal_value_usd_mn` must come from the source — do not estimate
+- `related_forces` — check `knowledge-base/forces/validated/` and link 0–3 forces; only link if the connection is specific and defensible
+- If status is `rumored`, set `announced_date: null` and note the rumor date only
+- If a deal is mentioned across multiple sources, extend the existing event's `sources` array rather than creating a duplicate
+
+### M&A deduplication
+
+Before writing a new event, check `knowledge-base/index/ma_events_index.json` for an existing event with the same acquirer + target (case-insensitive). If found:
+- Update the existing file: add new source to `sources[]`, update `status` if it has progressed, update `closed_date` or `collapsed_date` if newly known
+- Do NOT create a second file for the same deal
+
+Write validated events to: `knowledge-base/ma_events/{event-slug}.json`
+Update `knowledge-base/index/ma_events_index.json` with any new or updated entries.
+
+---
+
+## Step 9: Run Report
 
 Print a clear summary to the user:
 
@@ -426,6 +543,10 @@ Force candidates found: N
   New forces validated: N
   Existing forces updated: N
 
+M&A events extracted:   N
+  New events:           N
+  Updated events:       N
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 New transcripts this run:
   • {title} ({date}) — {source name}
@@ -433,6 +554,10 @@ New transcripts this run:
 
 New validated forces:
   • {force name}
+  • ...
+
+M&A events this run:
+  • {Acquirer} → {Target} ({status}, {sector}) — ${value}bn
   • ...
 
 Top key claims:
@@ -444,6 +569,36 @@ Errors logged: N
 ```
 
 If there are errors, list them briefly — source name and reason.
+
+---
+
+## Step 10: Supabase Sync
+
+Run this step if `settings.supabase_sync: true` in `sources.yaml` (default: true).
+
+Check whether `scripts/sync_supabase.py` exists in the project root:
+
+```bash
+python3 scripts/sync_supabase.py
+```
+
+The script reads `.env` for credentials. If `SUPABASE_SERVICE_ROLE_KEY` is not set, it will exit with an error message — log this as a warning and continue. Do not halt the run.
+
+What the script does (automatically, no further action needed):
+- Inserts any new transcripts + key claims not yet in Supabase
+- Inserts any new forces + versions not yet in Supabase
+- Inserts any new M&A events and links them to forces
+- Generates and uploads embeddings for all new rows
+
+If the script succeeds, append to the run report:
+```
+Supabase sync: ✓ (N transcripts, N forces, N M&A events uploaded)
+```
+
+If it fails, append:
+```
+Supabase sync: ⚠ failed — check knowledge-base/logs/runner.log
+```
 
 ---
 

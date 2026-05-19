@@ -50,16 +50,17 @@ echo "  Done."
 echo "▶ Setting permissions..."
 chmod +x "$PROJECT_DIR/run_ingest.sh"
 
-# ── 6. Git initialisation ─────────────────────────────────────────
-echo "▶ Checking git..."
-if ! git -C "$PROJECT_DIR" rev-parse --git-dir &>/dev/null; then
-  echo "  Initialising git repository..."
-  git -C "$PROJECT_DIR" init
-  git -C "$PROJECT_DIR" add -A
-  git -C "$PROJECT_DIR" commit -m "initial: import existing knowledge base"
-  echo "  Git repo initialised with $(git -C "$PROJECT_DIR" rev-list --count HEAD) commit(s)."
+# ── 6. Git ───────────────────────────────────────────────────────
+# The repo is cloned from GitHub — knowledge base content lives on
+# this SSD and in Supabase, not in git.
+echo "▶ Checking git remote..."
+if git -C "$PROJECT_DIR" remote get-url origin &>/dev/null; then
+  echo "  Remote: $(git -C "$PROJECT_DIR" remote get-url origin)"
+  echo "  Pulling latest..."
+  git -C "$PROJECT_DIR" pull --rebase
 else
-  echo "  Git repo already exists ($(git -C "$PROJECT_DIR" rev-list --count HEAD) commits)."
+  echo "  No remote set. If you haven't cloned yet, run:"
+  echo "    git clone git@github.com:antonderlandsson/vantage-ingest.git"
 fi
 
 # ── 7. Create .env for secrets ────────────────────────────────────

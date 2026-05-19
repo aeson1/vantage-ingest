@@ -124,38 +124,8 @@ elif [[ "$DRY_RUN" != "1" ]] && [[ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]]; then
   log "Skipping Supabase sync — SUPABASE_SERVICE_ROLE_KEY not set in .env"
 fi
 
-# ── Git commit (if not dry run) ───────────────────────────────────
-if [[ "$DRY_RUN" != "1" ]] && [[ "$EXIT_CODE" -eq 0 ]]; then
-  if git -C "$SCRIPT_DIR" rev-parse --git-dir &>/dev/null; then
-    log "Committing changes to git..."
-    git -C "$SCRIPT_DIR" add \
-      knowledge-base/transcripts/ \
-      knowledge-base/forces/ \
-      knowledge-base/index/ \
-      knowledge-base/logs/ingestion_errors.log \
-      knowledge-base/config/sources.yaml
-
-    TIMESTAMP=$(date '+%Y-%m-%d %H:%M')
-    TRANSCRIPT_COUNT=$(git -C "$SCRIPT_DIR" diff --cached --name-only | grep "transcripts/raw" | wc -l | tr -d ' ')
-
-    if git -C "$SCRIPT_DIR" diff --cached --quiet; then
-      log "No changes to commit (nothing new ingested)."
-    else
-      git -C "$SCRIPT_DIR" commit -m "ingest: $TIMESTAMP — $TRANSCRIPT_COUNT new transcript(s)"
-      log "Git commit done."
-
-      # Push to GitHub if remote exists
-      if git -C "$SCRIPT_DIR" remote get-url origin &>/dev/null; then
-        log "Pushing to GitHub..."
-        git -C "$SCRIPT_DIR" push 2>&1 | tee -a "$RUN_LOG" || {
-          log "WARNING: git push failed — changes committed locally but not pushed."
-        }
-      fi
-    fi
-  else
-    log "Not a git repo — skipping commit. Run: git init && git add -A && git commit -m 'initial'"
-  fi
-fi
+# Knowledge base content (transcripts, forces, indexes) is stored
+# on the local SSD and in Supabase — not committed to git.
 
 log "Ingest run finished (exit code: $EXIT_CODE)"
 log "════════════════════════════════════════"

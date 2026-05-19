@@ -25,6 +25,7 @@ import sys
 import json
 import argparse
 import datetime
+import datetime as dt
 from pathlib import Path
 
 # ── Load .env ────────────────────────────────────────────────────
@@ -270,6 +271,108 @@ def sync_forces(existing_ids, report_only=False):
 
     return new_count
 
+# ── M&A event sync ───────────────────────────────────────────────
+def get_existing_ma_slugs():
+    rows = rest("GET", "ma_events?select=event_slug")
+    return {r["event_slug"] for r in (rows or [])}
+
+def get_null_embedding_ma_ids():
+    rows = rest("GET", "ma_events?select=id&embedding=is.null")
+    return [r["id"] for r in (rows or [])]
+
+def sync_ma_events(existing_slugs, report_only=False):
+    ma_dir = PROJECT_DIR / "knowledge-base" / "ma_events"
+    if not ma_dir.exists():
+        print("  No ma_events directory yet — skipping.")
+        return 0
+
+    new_count = 0
+    updated_count = 0
+
+    for event_file in sorted(ma_dir.glob("*.json")):
+        if event_file.name.startswith("_"):
+            continue
+        event = json.loads(event_file.read_text())
+        slug = event.get("event_slug")
+        if not slug:
+            continue
+
+        if slug in existing_slugs:
+            # Could check for status updates here — skipping for now
+            continue
+
+        if report_only:
+            print(f"  [NEW deal] {slug}")
+            new_count += 1
+            continue
+
+        related_forces = event.pop("related_forces", [])
+
+        row = {
+            "event_slug":          slug,
+            "event_type":          event.get("event_type", "acquisition"),
+            "status":              event.get("status", "announced"),
+            "acquirer":            event.get("acquirer"),
+            "acquirer_sector":     event.get("acquirer_sector"),
+            "target":              event.get("target"),
+            "target_sector":       event.get("target_sector"),
+            "deal_value_usd_mn":   event.get("deal_value_usd_mn"),
+            "deal_value_note":     event.get("deal_value_note"),
+            "deal_premium_pct":    event.get("deal_premium_pct"),
+            "sector":              event.get("sector", "Financial Services"),
+            "sub_sector":          event.get("sub_sector"),
+            "geography":           event.get("geography", []),
+            "rumor_date":          event.get("rumor_date"),
+            "announced_date":      event.get("announced_date"),
+            "expected_close_date": event.get("expected_close_date"),
+            "closed_date":         event.get("closed_date"),
+            "collapsed_date":      event.get("collapsed_date"),
+            "last_updated":        event.get("last_updated", str(dt.date.today())),
+            "strategic_rationale": event.get("strategic_rationale"),
+            "key_conditions":      event.get("key_conditions", []),
+            "notable_angles":      event.get("notable_angles"),
+            "sources":             event.get("sources", []),
+            "source_transcript_ids": event.get("source_transcript_ids", []),
+        }
+
+        try:
+            r = requests.post(
+                f"{SUPABASE_URL}/rest/v1/ma_events",
+                headers={**HEADERS, "Prefer": "return=representation"},
+                json=row,
+                timeout=30,
+            )
+            if r.status_code not in (200, 201):
+                raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
+            event_id = r.json()[0]["id"] if r.json() else None
+        except RuntimeError as e:
+            print(f"    WARNING: ma_event insert failed for {slug}: {e}")
+            continue
+
+        # Link to forces
+        if event_id and related_forces:
+            for link in related_forces:
+                fid = link.get("force_id", "")
+                if not fid:
+                    continue
+                link_row = {
+                    "ma_event_id":  event_id,
+                    "force_id":     fid,
+                    "relationship": link.get("relationship", "evidences"),
+                    "rationale":    link.get("rationale"),
+                    "confidence":   link.get("confidence", "medium"),
+                }
+                try:
+                    rest("POST", "ma_event_forces", json=link_row)
+                except RuntimeError:
+                    pass  # non-critical
+
+        new_count += 1
+        val = f"${row['deal_value_usd_mn']:,}mn" if row.get("deal_value_usd_mn") else "undisclosed"
+        print(f"  ✓ deal: {row.get('acquirer','?')} → {row.get('target','?')} ({val})")
+
+    return new_count, updated_count
+
 # ── Embedding sync ────────────────────────────────────────────────
 def sync_embeddings():
     if not EMBEDDINGS_AVAILABLE:
@@ -326,6 +429,25 @@ def sync_embeddings():
             except RuntimeError as e:
                 print(f"    WARNING: {e}")
 
+    # M&A events with missing embeddings
+    missing_ma_ids = get_null_embedding_ma_ids()
+    if missing_ma_ids:
+        print(f"  Embedding {len(missing_ma_ids)} M&A event(s)...")
+        ids_str = ",".join(str(i) for i in missing_ma_ids)
+        rows = rest("GET", f"ma_events?select=id,event_slug,acquirer,target,sector,strategic_rationale&id=in.({ids_str})")
+        for row in (rows or []):
+            text = " ".join(filter(None, [
+                row.get("acquirer"), "acquires", row.get("target"),
+                f"({row.get('sector', '')})",
+                row.get("strategic_rationale", ""),
+            ]))
+            emb = model.encode(text).tolist()
+            try:
+                rpc("upsert_ma_event_embedding", {"p_id": row["id"], "p_embedding": emb})
+                print(f"    ✓ M&A embedding: {row['event_slug']}")
+            except RuntimeError as e:
+                print(f"    WARNING: {e}")
+
 # ── Main ──────────────────────────────────────────────────────────
 def main():
     parser = argparse.ArgumentParser(description="Sync knowledge base to Supabase")
@@ -362,6 +484,15 @@ def main():
     if not args.report_only:
         print(f"  Inserted: {new_f} force(s)")
 
+    # M&A events
+    print("\n[M&A Events]")
+    existing_ma = get_existing_ma_slugs()
+    print(f"  Already in DB: {len(existing_ma)}")
+    result = sync_ma_events(existing_ma, report_only=args.report_only)
+    new_ma, updated_ma = result if isinstance(result, tuple) else (result, 0)
+    if not args.report_only:
+        print(f"  Inserted: {new_ma} deal(s), updated: {updated_ma}")
+
     # Embeddings
     if not args.report_only:
         print("\n[Embeddings]")
@@ -369,9 +500,9 @@ def main():
 
     print("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     if args.report_only:
-        print(f"  Would sync: {new_t} transcript(s), {new_f} force(s)")
+        print(f"  Would sync: {new_t} transcript(s), {new_f} force(s), {new_ma} M&A deal(s)")
     else:
-        print(f"  Sync complete: {new_t} new transcript(s), {new_f} new force(s)")
+        print(f"  Sync complete: {new_t} transcript(s), {new_f} force(s), {new_ma} M&A deal(s)")
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     print("")
 

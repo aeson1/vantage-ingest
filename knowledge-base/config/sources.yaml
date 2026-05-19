@@ -360,13 +360,208 @@ sources:
     last_checked: null
     notes: "Official ECB post-decision press conferences — Lagarde statement + Q&A; primary source for ECB forward guidance and policy reasoning"
 
+  # ─────────────────────────────────────────────
+  # EUROPEAN SOURCES — ADDED 2026-05-19
+  # ─────────────────────────────────────────────
+
+  # Central banks — continental Europe
+  - id: bundesbank-speeches
+    type: webpage
+    url: https://www.bundesbank.de/en/press/speeches
+    name: "Deutsche Bundesbank — Speeches"
+    speakers: [Joachim Nagel]
+    topics: [monetary policy, inflation, ECB, eurozone, financial stability, banking regulation]
+    market: europe
+    priority: high
+    last_checked: null
+    notes: "Nagel is a hawkish ECB voice and Bundesbank president — essential for understanding German CB positioning on inflation and fiscal policy"
+
+  - id: banque-de-france-speeches
+    type: webpage
+    url: https://www.banque-france.fr/en/publications-and-statistics/publications/speeches-and-interviews
+    name: "Banque de France — Speeches & Interviews"
+    speakers: [François Villeroy de Galhau]
+    topics: [monetary policy, inflation, ECB, eurozone, green finance, CBDC]
+    market: europe
+    priority: high
+    last_checked: null
+    notes: "Villeroy de Galhau is a dovish ECB voice; frequently publishes on green finance, CBDC, and European capital markets union"
+
+  - id: omfif-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@OMFIF
+    name: "OMFIF (Official Monetary and Financial Institutions Forum)"
+    speakers: []
+    topics: [central banking, sovereign wealth, monetary policy, geopolitics, financial stability, CBDC]
+    market: global
+    priority: high
+    last_checked: null
+    notes: "The premier forum for central bank governors and SWF heads — very high signal density on monetary policy, reserve management, and geopolitical finance. Strong European CB representation."
+
+  - id: eib-podcast
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/the-real-economy/id1539661167
+    name: "The Real Economy (EIB Group)"
+    speakers: []
+    topics: [European investment, infrastructure, climate finance, SME lending, economic development]
+    market: europe
+    priority: medium
+    last_checked: null
+    notes: "European Investment Bank podcast — useful for EU fiscal/investment policy and climate finance mechanisms distinct from ECB monetary policy"
+
+  # European PE, dealmaking & capital markets
+  - id: euromoney-podcast
+    type: podcast_rss
+    url: https://podcasts.apple.com/us/podcast/euromoney-podcasts/id1479303247
+    name: "Euromoney Podcasts"
+    speakers: []
+    topics: [capital markets, banking, ESG, FX, fixed income, European finance, dealmaking]
+    market: europe
+    priority: medium
+    last_checked: null
+    notes: "Euromoney covers European and EM capital markets; strong on bank strategy, bond markets, and ESG-linked finance"
+
+  - id: invest-europe-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@InvestEurope
+    name: "Invest Europe"
+    speakers: []
+    topics: [private equity, venture capital, European dealmaking, fund management, LP relations]
+    market: europe
+    priority: medium
+    last_checked: null
+    notes: "Industry body for European PE and VC — annual conference sessions cover deal flow, fundraising conditions, and regulatory environment (AIFMD, etc.)"
+
+  - id: chatham-house-youtube
+    type: youtube_channel
+    url: https://www.youtube.com/@ChathamHouse
+    name: "Chatham House"
+    speakers: []
+    topics: [geopolitics, European security, sanctions, trade policy, energy, Russia/Ukraine]
+    market: europe
+    priority: high
+    last_checked: null
+    notes: "Leading UK foreign policy think tank — high-quality geopolitical analysis relevant to European sanctions, energy security, and trade fragmentation forces"
+
+  # ─────────────────────────────────────────────
+  # M&A NEWS FEEDS — ADDED 2026-05-19
+  # Type: ma_news_rss or ma_news_webpage
+  # These sources are processed differently from transcripts:
+  # Claude extracts structured M&A deal records (not forces/key_claims)
+  # and writes them to knowledge-base/ma_events/
+  # ─────────────────────────────────────────────
+
+  - id: reuters-ma-news
+    type: ma_news_rss
+    url: https://feeds.reuters.com/reuters/businessNews
+    name: "Reuters Business News"
+    topics: [M&A, deals, acquisitions, mergers, corporate finance]
+    market: global
+    priority: high
+    last_checked: null
+    notes: "Broad business/deal coverage; filter for M&A event mentions during extraction"
+
+  - id: ft-ma-news
+    type: ma_news_rss
+    url: https://www.ft.com/rss/home/uk
+    name: "Financial Times — UK/Global"
+    topics: [M&A, deals, corporate strategy, banking, private equity]
+    market: global
+    priority: high
+    last_checked: null
+    notes: "FT deal coverage is strong on European and cross-border transactions"
+
+  - id: nyt-dealbook
+    type: ma_news_rss
+    url: https://rss.nytimes.com/services/xml/rss/nyt/DealBook.xml
+    name: "NYT DealBook"
+    topics: [M&A, private equity, venture capital, banking, corporate finance]
+    market: us
+    priority: high
+    last_checked: null
+    notes: "Andrew Ross Sorkin's DealBook — US deal flow with strong PE/VC coverage"
+
+  - id: sec-edgar-ma
+    type: ma_news_webpage
+    url: https://efts.sec.gov/LATEST/search-index?q=%22definitive+agreement%22+%22merger%22&forms=8-K&dateRange=custom
+    name: "SEC EDGAR — 8-K Merger Filings"
+    topics: [M&A, mergers, acquisitions, US public companies]
+    market: us
+    priority: medium
+    last_checked: null
+    notes: >
+      Most authoritative source for US public company deals — actual SEC filings.
+      Append &startdt={YYYY-MM-DD}&enddt={YYYY-MM-DD} for date range.
+      Extract deal parties and terms directly from the filing text.
+
+  - id: ec-merger-decisions
+    type: ma_news_webpage
+    url: https://competition-policy.ec.europa.eu/mergers/cases_en
+    name: "European Commission — Merger Decisions"
+    topics: [M&A, EU regulatory, merger control, antitrust, cross-border deals]
+    market: europe
+    priority: high
+    last_checked: null
+    notes: >
+      Authoritative source for all significant EU cross-border deals requiring EC clearance.
+      Captures deals that may not appear in RSS feeds — especially large industrial, tech,
+      and financial services transactions involving European parties.
+      Extract: parties, decision type (approved/blocked/remedies), sector, date.
+
+  - id: lse-rns-deals
+    type: ma_news_webpage
+    url: https://www.londonstockexchange.com/news?categories=Main%20Market%20News
+    name: "London Stock Exchange — Regulatory News (RNS)"
+    topics: [M&A, UK listed companies, takeovers, City of London, deal announcements]
+    market: uk
+    priority: high
+    last_checked: null
+    notes: >
+      Official RNS announcements from UK listed companies — highest-authority source
+      for UK public company M&A. Covers firm offers, scheme of arrangement announcements,
+      and offer lapsing notices under the UK Takeover Code.
+
+  - id: financial-news-deals
+    type: ma_news_webpage
+    url: https://www.fnlondon.com/sections/deals
+    name: "Financial News — Deals"
+    topics: [M&A, European banking, City of London, private equity, investment banking]
+    market: europe
+    priority: medium
+    last_checked: null
+    notes: "FN (owned by Dow Jones) focuses on European financial services M&A and City of London deal flow — strong on bank, asset manager, and fintech transactions"
+
+  # Premium sources (require subscription — add credentials to .env if available):
+  # - id: bloomberg-deals
+  #   type: ma_news_rss
+  #   url: https://feeds.bloomberg.com/markets/news.rss
+  #   name: "Bloomberg Markets"
+  #   priority: high
+  # - id: mergermarket
+  #   type: ma_news_webpage
+  #   url: https://www.mergermarket.com/intelligence
+  #   name: "Mergermarket"
+  #   priority: high
+  #   notes: "Subscription required — highest deal rumor coverage globally; especially strong on European PE"
+  # - id: unquote
+  #   type: ma_news_webpage
+  #   url: https://www.unquote.com
+  #   name: "Unquote"
+  #   priority: medium
+  #   notes: "Subscription required — definitive European PE deal database"
+
 settings:
-  max_items_per_run: 5
+  max_items_per_run: 3           # max NEW items to ingest per source per run
+  max_sources_per_run: 8         # max sources to actively ingest from per run (prevents 4-hour runs)
+                                 # sources are selected in priority order; set to null for no cap
   force_extraction_enabled: true
+  ma_extraction_enabled: true    # set to false to skip M&A extraction
+  ma_min_value_usd_mn: null      # set to e.g. 500 to only capture deals >$500mn
   output_dir: knowledge-base/
   priority_filter: high          # set to null to process all sources regardless of priority
   market_filter: null            # set to "us", "europe", "uk", or "global" to restrict ingestion by market
   speaker_filter_enabled: false  # set to true to only ingest episodes with named speakers listed
+  supabase_sync: true            # run sync_supabase.py after each ingest (requires SUPABASE_SERVICE_ROLE_KEY in .env)
 
 # ─────────────────────────────────────────────
 # MARKET VALUES REFERENCE

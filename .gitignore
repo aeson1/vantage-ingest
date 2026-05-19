@@ -3,11 +3,18 @@
 .AppleDouble
 .LSOverride
 
-# Raw VTT caption files (parsed into .md — keep only the clean transcripts)
-knowledge-base/transcripts/raw/*.vtt
-knowledge-base/transcripts/raw/*.en.vtt
+# ── Knowledge base generated content ─────────────────────────────
+# Transcripts, forces, indexes and logs live on the SSD and in
+# Supabase — they are not tracked in git.
+# Only sources.yaml (source config) is tracked.
+knowledge-base/transcripts/
+knowledge-base/forces/
+knowledge-base/ma_events/
+knowledge-base/index/
+knowledge-base/logs/
+knowledge-base/.obsidian/
 
-# Python
+# ── Python ────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
@@ -15,19 +22,12 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Logs — keep the log file but not OS noise
-*.log.bak
-
-# Editor
+# ── Editor ────────────────────────────────────────────────────────
 .vscode/
 *.swp
 *.swo
 
-# Secrets (never commit keys)
+# ── Secrets (never commit) ────────────────────────────────────────
 .env
 .env.local
 secrets.sh
-
-# Obsidian workspace state (local only — not worth syncing)
-knowledge-base/.obsidian/workspace.json
-knowledge-base/.obsidian/workspace-mobile.json
